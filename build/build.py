@@ -46,6 +46,7 @@ def org_schema():
                     "addressLocality": ADDRESS[2], "addressRegion": "Provence-Alpes-Côte d’Azur", "addressCountry": "FR"},
         "areaServed": [{"@type": "City", "name": "Nice"}, {"@type": "AdministrativeArea", "name": "Côte d’Azur"},
                        {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}, {"@type": "Country", "name": "Monaco"}],
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"}],
         "founder": {"@id": PERSON_ID},
         "employee": {"@id": PERSON_ID},
         "foundingDate": "2025",
@@ -282,6 +283,27 @@ def marquee():
     dup = track.replace('<a class="mq-pill"', '<a tabindex="-1" class="mq-pill"')
     return f'<section class="marquee" aria-label="Nos missions"><div class="mq-track"><div class="mq-group">{track}</div><div class="mq-group" aria-hidden="true">{dup}</div></div></section>'
 
+STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
+def reviews_html():
+    g = GOOGLE
+    stars = f'<span class="stars" role="img" aria-label="Note {g["rating"]} sur 5">' + STAR * 5 + '</span>'
+    cards = "".join(
+        f'<figure class="rev-card"><span class="stars stars-sm" aria-hidden="true">{STAR * 5}</span>'
+        f'<blockquote>« {esc(t)} »</blockquote>'
+        f'<figcaption><span class="rev-av" aria-hidden="true">{esc(n[0])}</span><span><b>{esc(n)}</b><small>{esc(tag)} · Avis Google</small></span></figcaption></figure>'
+        for n, tag, t in g["reviews"])
+    return f"""<section class="reviews" aria-labelledby="avis-titre"><div class="wrap reviews-grid">
+<div class="rev-score rv">
+<p class="rev-kicker" id="avis-titre">Avis clients Google</p>
+<p class="rev-note"><b data-count-dec="{g["rating"]}">{g["rating"]}</b><span>/5</span></p>
+{stars}
+<p class="rev-count">Note moyenne des {g["count"]} avis publiés sur la fiche Google du cabinet.</p>
+<div class="rev-links"><a class="btn btn-white btn-sm" href="{g["url"]}" target="_blank" rel="noopener" data-cta="reviews-google">Voir les avis {ICON_ARROW}</a><a class="rev-write" href="{g["write_url"]}" target="_blank" rel="noopener">Laisser un avis</a></div>
+</div>
+<div class="rev-list rv-group">{cards}</div>
+</div></section>
+"""
+
 def band(title, text, key=None):
     href = "contact.html" + (f"#{key}" if key else "")
     return f"""<section class="band-wrap"><div class="wrap"><div class="band rv">
@@ -411,6 +433,7 @@ def home_page():
 </div>
 </div></div></section>
 
+{reviews_html()}
 <section class="section tex-tri" id="projet"><div class="wrap">
 <div class="sec-split"><span class="tag-pill">Toutes nos missions</span><h2>Votre situation n’est pas dans la liste ?</h2></div>
 <div class="cards cards-4">{router}</div>

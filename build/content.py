@@ -459,3 +459,17 @@ SERVICE_PHOTOS = {
     "division-en-volumes": ("monaco", None, "Là où la ville se construit en hauteur",
         "Sur la Riviera, le foncier rare pousse à superposer logements, commerces, parkings et équipements. La division en volumes organise ces propriétés empilées, chacune avec ses propres limites en plan et en altitude."),
 }
+
+# ---------------------------------------------------------------------------
+# Avis Google (fiche « GE Metric - Géomètre-Expert », relevés le 6 décembre 2026, textes d'origine)
+# ---------------------------------------------------------------------------
+GOOGLE = dict(
+    rating="5,0", rating_num=5.0, count=3,
+    url="https://www.google.com/maps/place/?q=place_id:ChIJZTFscd3PzRIRuPmeCSSNZ4M",
+    write_url="https://search.google.com/local/writereview?placeid=ChIJZTFscd3PzRIRuPmeCSSNZ4M",
+    reviews=[
+        ("Thomas O.", "Projet urgent", "J’avais une urgence sur un projet et j’ai contacté Adrien. Il a été très réactif et très détaillé dans son travail. Merci beaucoup pour le temps que tu as passé chez moi."),
+        ("Sylvain M.", "Copropriété", "GE METRIC est intervenu dans ma copropriété et je recommande chaudement. Très professionnel et réactif ! Merci beaucoup !"),
+        ("Mathieu M.", "Local Guide", "Excellent géomètre-expert je recommande"),
+    ],
+)

@@ -519,3 +519,35 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
   -webkit-mask-image:radial-gradient(ellipse 85% 110% at 0% 0%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 85% 110% at 0% 0%,#000 10%,transparent 75%)}
 .section-alt:nth-of-type(even)::before{-webkit-mask-image:radial-gradient(ellipse 85% 110% at 100% 100%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 85% 110% at 100% 100%,#000 10%,transparent 75%)}
 .tex-tri::after{opacity:.15}
+
+/* ===== Avis Google (sous le hero) ===== */
+.reviews{padding-block:clamp(.5rem,2vw,1rem) clamp(2.5rem,6vw,4.5rem)}
+.reviews-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.2fr);gap:14px;align-items:stretch}
+.rev-score{background:var(--dark);color:var(--on-dark);border-radius:var(--r-xl);padding:clamp(1.5rem,3vw,2.25rem);display:grid;gap:.7rem;align-content:start;position:relative;overflow:hidden;isolation:isolate}
+.rev-score::after{content:"";position:absolute;right:-70px;bottom:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--red) 40%,transparent),transparent 70%);z-index:-1}
+.rev-kicker{font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--on-dark-2)}
+.rev-note{display:flex;align-items:baseline;gap:.25rem;line-height:1}
+.rev-note b{font-size:clamp(3.4rem,6vw,4.6rem);font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.rev-note span{font-size:1.2rem;color:var(--on-dark-2);font-weight:600}
+.stars{display:inline-flex;gap:3px}
+.stars svg{width:22px;height:22px;fill:#FFB400}
+.stars-sm svg{width:16px;height:16px}
+.rev-count{font-size:.88rem;color:var(--on-dark-2);max-width:30ch}
+.rev-links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:.6rem}
+.rev-write{font-size:.88rem;font-weight:600;color:var(--on-dark);text-underline-offset:3px}
+.rev-write:hover{color:#FF6B70}
+.rev-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rev-card{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);padding:1.4rem;display:flex;flex-direction:column;gap:.9rem;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.rev-card:hover{transform:translateY(-5px);box-shadow:0 22px 40px -26px rgba(0,0,0,.45)}
+.rev-card blockquote{margin:0;flex:1;font-size:1rem;line-height:1.55;color:var(--ink);letter-spacing:-.005em}
+.rev-card figcaption{display:flex;align-items:center;gap:.7rem;padding-top:.9rem;border-top:1px solid var(--rule)}
+.rev-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:var(--on-red);font-weight:700;flex:none}
+.rev-card figcaption b{display:block;font-size:.92rem}
+.rev-card figcaption small{font-size:.76rem;color:var(--ink-3)}
+@media (max-width:1020px){.reviews-grid{grid-template-columns:1fr}.rev-score{grid-template-columns:auto 1fr;column-gap:1.5rem;align-items:center}.rev-kicker,.rev-count,.rev-links{grid-column:1/-1}}
+@media (max-width:760px){.rev-list{grid-template-columns:1fr}.rev-score{grid-template-columns:1fr}}
+/* étoiles qui s'allument une à une */
+@keyframes starpop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.25)}100%{transform:none}}
+.js .rev-score.in .stars svg,.js .rev-list.in .stars svg{animation:starpop .5s var(--ease) both}
+.js .stars svg:nth-child(2){animation-delay:.08s}.js .stars svg:nth-child(3){animation-delay:.16s}.js .stars svg:nth-child(4){animation-delay:.24s}.js .stars svg:nth-child(5){animation-delay:.32s}
+.js .rev-list.in .rev-card:nth-child(2) .stars svg{animation-delay:calc(.2s + var(--d,0s))}
