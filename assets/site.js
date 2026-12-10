@@ -14,9 +14,20 @@
   // Formulaire de devis
   var form=document.getElementById('devis-form');
   if(!form) return;
+  var t0=Date.now();
+  var showMailto=function(body,service){
+    var done=document.getElementById('devis-done');
+    document.getElementById('devis-text').textContent=body;
+    var mail=document.getElementById('devis-mailto');
+    mail.href='mailto:contact@gemetric.fr?subject='+encodeURIComponent('Demande de devis — '+service)+'&body='+encodeURIComponent(body);
+    form.hidden=true; done.hidden=false;
+    try{(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',service:service,method:'mailto'});}catch(err){}
+    done.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  var sending=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(!form.reportValidity()) return;
+    if(sending || !form.reportValidity()) return;
     var v=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
     var body=[
       'Demande de devis — site gemetric.fr','',
@@ -28,14 +39,24 @@
       'Échéance : '+v('f-delai'),'',
       'Message :',v('f-message')
     ].join('\n');
-    var done=document.getElementById('devis-done');
-    document.getElementById('devis-text').textContent=body;
-    var mail=document.getElementById('devis-mailto');
-    mail.href='mailto:contact@gemetric.fr?subject='+encodeURIComponent('Demande de devis — '+v('f-service'))+'&body='+encodeURIComponent(body);
-    form.hidden=true; done.hidden=false;
-    // Point d'accroche analytics : window.dataLayer
-    try{(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',service:v('f-service')});}catch(err){}
-    done.scrollIntoView({behavior:'smooth',block:'start'});
+    var service=v('f-service');
+    var t=document.getElementById('f-t'); if(t) t.value=String(Math.round((Date.now()-t0)/1000));
+    var btn=form.querySelector('button[type=submit]'); sending=true; if(btn) btn.disabled=true;
+    var finish=function(){ sending=false; if(btn) btn.disabled=false; };
+    // Envoi direct par devis.php ; si le serveur ne répond pas (préversion sans PHP, panne), repli sur l'e-mail pré-rempli
+    var fallback=function(){ finish(); showMailto(body,service); };
+    if(!window.fetch || !window.FormData){ fallback(); return; }
+    fetch(form.getAttribute('action')||'devis.php',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if(!j || !j.ok){ fallback(); return; }
+        finish(); form.hidden=true;
+        var sent=document.getElementById('devis-sent'); sent.hidden=false;
+        sent.scrollIntoView({behavior:'smooth',block:'start'});
+        // Point d'accroche analytics : window.dataLayer (lead envoyé)
+        try{(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',service:service,method:'form'});}catch(err){}
+      })
+      .catch(fallback);
   });
   var copy=document.getElementById('devis-copy');
   if(copy) copy.addEventListener('click',function(){
