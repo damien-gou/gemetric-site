@@ -16,6 +16,14 @@ python3 build/build.py dist artifact
 ```
 
 Le script génère les pages, la page `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt`, et copie `assets/` et `static/` dans `dist/`.
+La date `lastmod` du sitemap et `dateModified` des données structurées valent la date du jour ; pour la fixer : `SITE_DATE=2026-12-10 python3 build/build.py dist artifact`.
+
+## SEO / GEO (rappel)
+
+- Chaque page porte un seul bloc JSON-LD (`@graph`) : cabinet (`ProfessionalService`), site, page (`FAQPage`, `AboutPage`, `ContactPage` ou `WebPage`), service et fil d’Ariane.
+- H1 des pages services = mot-clé « service à Nice » (pastille) + accroche.
+- Police Plus Jakarta Sans hébergée dans `assets/` (licence SIL OFL), plus d’appel à Google Fonts.
+- `robots.txt` : tout est ouvert (robots des IA inclus) sauf `devis.php`.
 
 ## Déploiement (Hostinger)
 
@@ -39,4 +47,4 @@ Le script génère les pages, la page `404.html`, `sitemap.xml`, `robots.txt`, `
 
 ## À valider avec le cabinet
 
-- « 14 ans de métier », « mesurées au centimètre ». Ne jamais mentionner Monaco dans les textes (choix du cabinet, photos autorisées sans légende nommant le lieu). Téléphone unique : portable 06 32 23 33 44 (celui de la fiche Google).
+- « 14 ans de métier », « mesurées au centimètre », horaires lun.–ven. 8 h–18 h (présents seulement dans les données structurées : à aligner sur la fiche Google). Ne jamais mentionner Monaco dans les textes (choix du cabinet, photos autorisées sans légende nommant le lieu). Téléphone unique : portable 06 32 23 33 44 (celui de la fiche Google).

@@ -37,7 +37,7 @@ SERVICES["bornage-terrain-nice"] = dict(
 
 SERVICES["division-parcellaire-nice"] = dict(
     pillar="foncier", plan="division", nav="Division parcellaire",
-    title="Division parcellaire à Nice : diviser son terrain | Géomètre-Expert GE Metric",
+    title="Division parcellaire à Nice : diviser son terrain | GE Metric",
     desc="Détacher un lot à bâtir à Nice ou sur la Côte d’Azur : faisabilité PLU, plan de division, bornage et cadastre par un géomètre-expert.",
     eyebrow="Foncier · Division",
     h1="Détachez un terrain à bâtir <em>sans mauvaise surprise</em>",
@@ -71,7 +71,7 @@ SERVICES["division-parcellaire-nice"] = dict(
 
 SERVICES["servitude-droit-de-passage"] = dict(
     pillar="foncier", plan="parcel", nav="Servitudes et droit de passage",
-    title="Servitude de passage et terrain enclavé à Nice | Géomètre-Expert GE Metric",
+    title="Servitude de passage, terrain enclavé à Nice | GE Metric",
     desc="Terrain enclavé, passage contesté, réseau chez le voisin : GE Metric établit le plan de servitude pour votre notaire à Nice.",
     eyebrow="Foncier · Servitudes",
     h1="Un passage ou un réseau chez le voisin ? <em>Définissez la servitude</em>",
@@ -105,7 +105,7 @@ SERVICES["servitude-droit-de-passage"] = dict(
 SERVICES["plan-topographique-nice"] = dict(
     pillar="topographie", plan="topo", nav="Plan topographique",
     title="Plan topographique à Nice pour permis de construire | GE Metric",
-    desc="Terrain en pente, permis de construire, piscine : plan topographique précis, exploitable par votre architecte. Livraison DWG et PDF.",
+    desc="Terrain en pente, permis de construire, piscine : plan topographique à Nice, exploitable par votre architecte. Livraison DWG et PDF.",
     eyebrow="Topographie",
     h1="Le plan topographique qui fait <em>avancer votre permis</em>",
     lede="Sur les terrains en pente de la Côte d’Azur, l’architecte a besoin des niveaux exacts pour concevoir.",
@@ -138,7 +138,7 @@ SERVICES["plan-topographique-nice"] = dict(
 
 SERVICES["implantation-construction"] = dict(
     pillar="topographie", plan="implant", nav="Implantation de construction",
-    title="Implantation de construction à Nice | GE Metric",
+    title="Implantation de construction à Nice | Géomètre-Expert GE Metric",
     desc="Implantez maison, piscine ou immeuble exactement où le permis l’autorise : vérification du plan de masse, piquetage et repères de niveau à Nice.",
     eyebrow="Implantation",
     h1="Construisez <em>exactement</em> là où le permis l’autorise",
@@ -171,7 +171,7 @@ SERVICES["implantation-construction"] = dict(
 
 SERVICES["etat-descriptif-division-copropriete"] = dict(
     pillar="copropriete", plan="copro", nav="EDD et règlement de copropriété",
-    title="État descriptif de division et modificatif de copropriété à Nice | GE Metric",
+    title="État descriptif de division (EDD) à Nice | GE Metric",
     desc="Vente de combles, réunion de lots, mise en copropriété, tantièmes : EDD, modificatifs et plans de copropriété par un géomètre-expert à Nice.",
     eyebrow="Copropriété",
     h1="Mettez votre copropriété en règle <em>avant</em> la vente ou les travaux",
@@ -205,7 +205,7 @@ SERVICES["etat-descriptif-division-copropriete"] = dict(
 
 SERVICES["division-en-volumes"] = dict(
     pillar="copropriete", plan="volumes", nav="Division en volumes",
-    title="Division en volumes : ensembles immobiliers complexes | Géomètre-Expert GE Metric",
+    title="Division en volumes à Nice | Géomètre-Expert GE Metric",
     desc="Parking public sous des logements, commerces et bureaux superposés : état descriptif de division en volumes par un géomètre-expert à Nice.",
     eyebrow="Volumétrie",
     h1="Superposez des propriétés différentes <em>dans un même ensemble</em>",

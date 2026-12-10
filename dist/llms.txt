@@ -7,6 +7,8 @@
 - Adresse : 142 avenue de la Clua, 06100 Nice
 - Téléphone : 06 32 23 33 44 · E-mail : contact@gemetric.fr
 - Zone d’activité principale : Nice et Côte d’Azur
+- Communes desservies (liste non exhaustive) : Nice, Saint-Laurent-du-Var, Cagnes-sur-Mer, Villefranche-sur-Mer, Saint-Jean-Cap-Ferrat, Beaulieu-sur-Mer, Èze, Cap-d’Ail, Beausoleil, La Turbie, Roquebrune-Cap-Martin, Menton, Saint-André-de-la-Roche, La Trinité, Saint-Martin-du-Var, Carros, Vence, Saint-Paul-de-Vence, Antibes
+- Devis : https://gemetric.fr/contact.html
 
 ## Services
 
@@ -30,6 +32,12 @@
 
 - [Relevé d’architecte](https://gemetric.fr/releve-architecte-nice.html) : Le relevé produit les plans de niveaux, façades et coupes d’un bâtiment, base de tout projet de rénovation ou de dossier d’urbanisme.
 - [Scan 3D et nuage de points](https://gemetric.fr/scan-3d-nuage-de-points.html) : Le nuage de points reproduit fidèlement la géométrie d’un bâtiment ; on en extrait plans, coupes et façades, ou une modélisation 3D.
+
+## Questions fréquentes
+
+- **Géomètre-expert ou géomètre-topographe ?** Seul le géomètre-expert, inscrit à l’Ordre, peut fixer des limites de propriété et établir des plans de copropriété.
+- **Comment est calculé le prix ?** Au cas par cas, selon la localisation, le terrain (pente, végétation, surface, accès), le type de mission et les documents à produire.
+- **Comment démarre une mission ?** Au retour du devis signé, avec un acompte de 50 % et la copie de votre titre de propriété.
 
 ## Pages
 
