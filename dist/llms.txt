@@ -19,7 +19,7 @@
 ### Topographie / Implantation
 
 - [Plan topographique](https://gemetric.fr/plan-topographique-nice.html) : Le plan topographique représente le terrain existant (altitudes, murs, arbres, réseaux visibles) et sert de base au plan de masse et aux coupes du permis.
-- [Implantation et suivi de chantier](https://gemetric.fr/implantation-construction.html) : Le géomètre reporte sur le terrain la position et les niveaux de l’ouvrage prévus au permis, puis contrôle les étapes clés du chantier.
+- [Implantation de construction](https://gemetric.fr/implantation-construction.html) : Le géomètre reporte sur le terrain la position et les niveaux de l’ouvrage prévus au permis, avant le terrassement.
 
 ### Copropriété / Volumétrie
 
