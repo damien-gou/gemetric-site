@@ -543,7 +543,8 @@ def contact_page():
 <section class="hero"><div class="wrap hero-grid">
 <div class="panel hero-copy"><span class="eyebrow">Demander un devis</span><h1>Contactez-nous</h1>
 <p class="lede">N'hésitez pas à nous contacter ! Nous sommes disponibles pour toutes questions et estimations.</p>
-<form class="form" id="devis-form" novalidate>
+<form class="form" id="devis-form" action="devis.php" method="post" novalidate>
+<div class="form-trap" aria-hidden="true"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
 <div class="row"><div class="field"><label for="f-nom">Nom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
 <div class="field"><label for="f-tel">Numéro de téléphone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div></div>
 <div class="row"><div class="field"><label for="f-email">E-mail *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -554,6 +555,10 @@ def contact_page():
 <p class="legal">Les informations recueillies par nos formulaires nous sont transmises par mail et sont destinées à un usage interne uniquement.</p>
 <div class="cta-row"><button class="btn btn-red" type="submit" data-cta="form-submit">Envoyer ma demande {ICON_ARROW}</button><span class="cta-note">* champs obligatoires</span></div>
 </form>
+<div class="form-done" id="devis-sent" hidden role="status">
+<h2 class="h3">Merci, votre demande est envoyée</h2>
+<p>Nous vous répondons rapidement, en général sous 48 h ouvrées. Pour une urgence, appelez le <a href="tel:{PHONE_INTL}">{PHONE}</a>.</p>
+</div>
 <div class="form-done" id="devis-done" hidden>
 <h2 class="h3">Votre demande est prête</h2>
 <p>Envoyez-la à <b style="user-select:all">{EMAIL}</b> : ouvrez votre messagerie avec le bouton ci-dessous, ou copiez le texte. Vous pouvez aussi appeler le <b style="user-select:all">{PHONE}</b>.</p>
@@ -585,9 +590,36 @@ def build(out, artifact):
     for sl, (t, d, sc, b) in pages.items():
         with open(os.path.join(out, sl + ".html"), "w", encoding="utf-8") as f:
             f.write(doc(sl, t, d, sc, b, artifact=artifact))
+    if not artifact:
+        with open(os.path.join(out, "404.html"), "w", encoding="utf-8") as f:
+            f.write(not_found_page())
     return pages
 
+def not_found_page():
+    """Page 404 : hors sitemap, non indexée, liens résolus depuis la racine (servie à n'importe quelle profondeur)."""
+    body = f"""<section class="hero"><div class="wrap"><div class="panel hero-copy"><span class="eyebrow">Erreur 404</span><h1>Cette page n’existe pas ou a été déplacée</h1>
+<p class="lede">Le site de GE Metric a été refait : l’adresse que vous cherchez a peut-être changé. Voici les pages les plus demandées.</p>
+<div class="cta-row"><a class="btn btn-red" href="contact.html">Demander un devis {ICON_ARROW}</a><a class="btn btn-line" href="index.html">Retour à l’accueil</a><a class="btn btn-line" href="tel:{PHONE_INTL}">{PHONE}</a></div>
+</div></div></section>"""
+    html = doc("index", "Page introuvable | GE Metric, Géomètre-Expert à Nice", "Cette page n’existe pas ou a été déplacée.", "", body)
+    import re
+    html = re.sub(r'<link rel="canonical"[^>]*>\n', "", html)
+    html = re.sub(r'<meta property="og:url"[^>]*>', "", html)
+    html = html.replace('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex,follow">')
+    return html.replace("<head>\n", '<head>\n<base href="/">\n', 1)
+
+def copy_static(out):
+    """Copie assets/ dans dist/assets/ et static/ (.htaccess, devis.php) à la racine de dist/."""
+    import shutil
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    os.makedirs(os.path.join(out, "assets"), exist_ok=True)
+    for name in os.listdir(os.path.join(root, "assets")):
+        shutil.copy2(os.path.join(root, "assets", name), os.path.join(out, "assets", name))
+    for name in os.listdir(os.path.join(root, "static")):
+        shutil.copy2(os.path.join(root, "static", name), os.path.join(out, name))
+
 pages = build(OUT_PROD, False)
+copy_static(OUT_PROD)
 build(OUT_ART, True)
 
 # SEO / GEO files (prod)

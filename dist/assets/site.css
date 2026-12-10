@@ -325,6 +325,8 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 18%,transparent)}
 .form .legal{font-size:.8rem;color:var(--ink-3)}
 .form-done{background:var(--surface);border:1px solid var(--ink);border-radius:var(--r-lg);padding:1.5rem;display:grid;gap:1rem}
+.form-trap{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+[hidden]{display:none!important}
 .form-done pre{white-space:pre-wrap;font:400 .85rem/1.5 ui-monospace,Menlo,monospace;background:var(--paper);padding:1rem;border-radius:12px;margin:0;overflow-x:auto}
 .answer{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden;min-width:0}
 .answer-head{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--rule);padding:.8rem 1.25rem;font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}

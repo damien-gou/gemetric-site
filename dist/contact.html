@@ -39,7 +39,8 @@
 <section class="hero"><div class="wrap hero-grid">
 <div class="panel hero-copy"><span class="eyebrow">Demander un devis</span><h1>Contactez-nous</h1>
 <p class="lede">N'hésitez pas à nous contacter ! Nous sommes disponibles pour toutes questions et estimations.</p>
-<form class="form" id="devis-form" novalidate>
+<form class="form" id="devis-form" action="devis.php" method="post" novalidate>
+<div class="form-trap" aria-hidden="true"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
 <div class="row"><div class="field"><label for="f-nom">Nom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
 <div class="field"><label for="f-tel">Numéro de téléphone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div></div>
 <div class="row"><div class="field"><label for="f-email">E-mail *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -50,6 +51,10 @@
 <p class="legal">Les informations recueillies par nos formulaires nous sont transmises par mail et sont destinées à un usage interne uniquement.</p>
 <div class="cta-row"><button class="btn btn-red" type="submit" data-cta="form-submit">Envoyer ma demande <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button><span class="cta-note">* champs obligatoires</span></div>
 </form>
+<div class="form-done" id="devis-sent" hidden role="status">
+<h2 class="h3">Merci, votre demande est envoyée</h2>
+<p>Nous vous répondons rapidement, en général sous 48 h ouvrées. Pour une urgence, appelez le <a href="tel:+33493162960">04 93 16 29 60</a>.</p>
+</div>
 <div class="form-done" id="devis-done" hidden>
 <h2 class="h3">Votre demande est prête</h2>
 <p>Envoyez-la à <b style="user-select:all">contact@gemetric.fr</b> : ouvrez votre messagerie avec le bouton ci-dessous, ou copiez le texte. Vous pouvez aussi appeler le <b style="user-select:all">04 93 16 29 60</b>.</p>
