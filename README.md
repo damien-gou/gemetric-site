@@ -1,6 +1,6 @@
 # GE Metric — site web
 
-Refonte du site de GE Metric, géomètre-expert à Nice (Côte d'Azur & Monaco). Optimisé SEO / GEO, 14 pages statiques.
+Refonte du site de GE Metric, géomètre-expert à Nice (Nice et Côte d'Azur). Optimisé SEO / GEO, 14 pages statiques.
 
 ## Structure
 
@@ -39,4 +39,4 @@ Le script génère les pages, la page `404.html`, `sitemap.xml`, `robots.txt`, `
 
 ## À valider avec le cabinet
 
-- « 14 ans de métier », « mesurées au centimètre », intervention à Monaco.
+- « 14 ans de métier », « mesurées au centimètre ». Ne jamais mentionner Monaco dans les textes (choix du cabinet, photos autorisées sans légende nommant le lieu). Téléphone unique : portable 06 32 23 33 44 (celui de la fiche Google).

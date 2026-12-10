@@ -45,7 +45,7 @@ def org_schema():
         "address": {"@type": "PostalAddress", "streetAddress": ADDRESS[0], "postalCode": ADDRESS[1],
                     "addressLocality": ADDRESS[2], "addressRegion": "Provence-Alpes-Côte d’Azur", "addressCountry": "FR"},
         "areaServed": [{"@type": "City", "name": "Nice"}, {"@type": "AdministrativeArea", "name": "Côte d’Azur"},
-                       {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}, {"@type": "Country", "name": "Monaco"}],
+                       {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}],
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"}],
         "founder": {"@id": PERSON_ID},
         "employee": {"@id": PERSON_ID},
@@ -90,7 +90,7 @@ def service_schema(slug, s):
     return {"@context": "https://schema.org", "@type": "Service", "@id": url(slug) + "#service",
             "name": s["nav"], "serviceType": s["nav"], "description": s["answer"],
             "provider": {"@id": ORG_ID}, "url": url(slug),
-            "areaServed": [{"@type": "City", "name": "Nice"}, {"@type": "AdministrativeArea", "name": "Côte d’Azur"}, {"@type": "Country", "name": "Monaco"}],
+            "areaServed": [{"@type": "City", "name": "Nice"}, {"@type": "AdministrativeArea", "name": "Côte d’Azur"}],
             "category": PILLAR[s["pillar"]]["name"]}
 
 def ld(*objs):
@@ -260,7 +260,7 @@ def crumbs_html(items):
     lis = "".join(f'<li><a href="{"index" if s=="index" else s}.html">{esc(n)}</a></li>' if i < len(items) - 1 else f'<li aria-current="page">{esc(n)}</li>' for i, (n, s) in enumerate(items))
     return f'<nav class="crumbs wrap" aria-label="Fil d’Ariane"><ol>{lis}</ol></nav>'
 
-VARIANTS = ["dark", "red", "light", "photo:port", "light", "dark", "photo:monaco", "light"]
+VARIANTS = ["dark", "red", "light", "photo:port", "light", "dark", "photo:riviera", "light"]
 def card(href, tag, title, sub="", variant="light", eager=False):
     bg = ""
     cls = variant
@@ -272,7 +272,7 @@ def card(href, tag, title, sub="", variant="light", eager=False):
 
 def marquee():
     items = []
-    photos = ["nice", "port", "monaco", "nice"]
+    photos = ["nice", "port", "riviera", "nice"]
     i = 0
     for p in PILLARS:
         for s in p["pages"]:
@@ -425,8 +425,8 @@ def home_page():
 <div class="hl-scene"><img src="assets/station-totale-geometre-expert.jpg" alt="Station totale de géomètre-expert en train de relever les bornes d’une parcelle" width="1024" height="434" fetchpriority="high" decoding="async">{scene}
 <span class="hl-status"><i></i>Relevé en cours</span></div>
 <div class="hl-copy">
-<span class="eyebrow">Géomètre-Expert · Côte d'Azur &amp; Monaco</span>
-<h1><span class="nw">Géomètre-expert</span> à <em>Nice</em> et Monaco</h1>
+<span class="eyebrow">Géomètre-Expert · Nice &amp; Côte d'Azur</span>
+<h1><span class="nw">Géomètre-expert</span> à <em>Nice</em> et sur la Côte d’Azur</h1>
 <p class="hl-sub">Vos limites, mesurées au centimètre. <span>Dites-nous votre projet :</span></p>
 <div class="hp-grid">{pill_html}</div>
 <div class="hl-foot"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="link-phone" href="tel:{PHONE_INTL}" data-cta="hero-phone">{ICON_PHONE}{PHONE}</a><a class="hl-more" href="#projet">Autre projet ↓</a></div>
@@ -460,7 +460,7 @@ def home_page():
 <section class="section section-alt"><div class="wrap split">
 <div class="callout rv"><h3>Pourquoi choisir un géomètre-expert ?</h3>
 <p>Lui seul peut fixer les limites de propriété (loi du 7 mai 1946) et établir les plans de copropriété (Cass., 29 juin 2022).</p></div>
-<div class="rv"><div class="sec-head" style="margin-bottom:1rem"><h3 style="font-size:1.5rem">Basé à Nice, sur toute la Côte d’Azur et à Monaco</h3></div>
+<div class="rv"><div class="sec-head" style="margin-bottom:1rem"><h3 style="font-size:1.5rem">Basé à Nice, sur toute la Côte d’Azur</h3></div>
 {figure("nice", "60% 40%", "photo photo-card", sizes="(max-width: 860px) 100vw, 560px")}
 <a class="btn btn-white" href="geometre-expert-nice.html">Voir la zone d’intervention {ICON_ARROW}</a></div>
 </div></section>
@@ -472,8 +472,8 @@ def home_page():
 {band("Un projet à nous confier ?", "Décrivez-le avec l’adresse du bien : nous revenons vers vous avec un devis.")}"""
     schema = ld(org_schema(), person_schema(), faq_schema(HOME_FAQ),
                 {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "GE Metric", "inLanguage": "fr-FR", "publisher": {"@id": ORG_ID}})
-    return ("Géomètre-Expert à Nice, Côte d’Azur & Monaco | GE Metric",
-            "GE Metric, géomètre-expert à Nice : bornage, division parcellaire, plan topographique, copropriété, relevé d’architecte et 3D sur la Côte d’Azur et à Monaco. Devis : 04 93 16 29 60.",
+    return ("Géomètre-Expert à Nice et sur la Côte d’Azur | GE Metric",
+            "GE Metric, géomètre-expert à Nice : bornage, division parcellaire, plan topographique, copropriété, relevé d’architecte et 3D à Nice et sur toute la Côte d’Azur. Devis : 06 32 23 33 44.",
             schema, body)
 
 def zone_page():
@@ -487,7 +487,7 @@ def zone_page():
 <img class="hero-photo-img" src="assets/nice-baie-des-anges-1600.jpg" srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w" sizes="100vw" alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château" width="1600" height="1067" fetchpriority="high" decoding="async">
 <div class="wrap hero-photo-inner">
 <div class="hero-copy"><span class="eyebrow">Zone d’intervention</span>
-<h1>Géomètre-expert à <em>Nice</em>, sur la Côte d’Azur et à Monaco</h1>
+<h1>Géomètre-expert à <em>Nice</em> et sur toute la Côte d’Azur</h1>
 <p class="lede">Un cabinet local, qui connaît les pentes, les restanques et les règles d’urbanisme de la Riviera.</p>
 <div class="cta-row"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}" data-cta="hero-phone">{ICON_PHONE}{PHONE}</a></div>
 <p class="hero-addr">GE Metric · {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}</p>
@@ -498,16 +498,16 @@ def zone_page():
 <p class="cta-note" style="margin-top:1rem">Liste non exhaustive.</p>
 </div></section>
 <section class="section section-alt"><div class="wrap">
-<div class="sec-head rv"><h2>Du port de Nice à Monaco</h2></div>
-<div class="gallery gallery-2">{figure("port", None, "photo", sizes="(max-width: 860px) 50vw, 580px")}{figure("monaco", None, "photo", sizes="(max-width: 860px) 50vw, 580px")}</div>
+<div class="sec-head rv"><h2>Du port de Nice à la Riviera</h2></div>
+<div class="gallery gallery-2">{figure("port", None, "photo", sizes="(max-width: 860px) 50vw, 580px")}{figure("riviera", None, "photo", sizes="(max-width: 860px) 50vw, 580px")}</div>
 </div></section>
 <section class="section section-alt"><div class="wrap">
 <div class="sec-head rv"><h2>Nos missions à Nice et sur la Côte d’Azur</h2></div>
 <div class="cards cards-3">{svc}</div></div></section>
 <section class="section"><div class="wrap"><div class="sec-head rv"><h2>Questions fréquentes</h2></div>{faq_html(faq)}</div></section>
 {band("Un projet sur la Côte d’Azur ?", "Indiquez l’adresse du bien : nous vous rappelons.")}"""
-    return ("Géomètre-Expert Nice, Côte d’Azur et Monaco | Cabinet GE Metric",
-            "Cabinet de géomètre-expert basé 142 avenue de la Clua à Nice. Interventions sur la Côte d’Azur et à Monaco : bornage, topographie, copropriété, relevés. 04 93 16 29 60.",
+    return ("Géomètre-Expert à Nice et sur la Côte d’Azur | Cabinet GE Metric",
+            "Cabinet de géomètre-expert basé 142 avenue de la Clua à Nice. Interventions à Nice et sur toute la Côte d’Azur : bornage, topographie, copropriété, relevés. 06 32 23 33 44.",
             ld(org_schema(), faq_schema(faq), crumbs_schema(items)), body)
 
 def cabinet_page():
@@ -530,7 +530,7 @@ def cabinet_page():
 <div><dt>RCS</dt><dd>992 581 470 NICE – SIRET 992 581 470 00018</dd></div>
 </dl></div></section>
 <section class="section section-alt"><div class="wrap"><div class="sec-head rv"><h2>Quatre domaines d’intervention</h2></div>
-<div class="cards cards-4">{''.join(card(f'{p["pages"][0]}.html', "Pôle", p["name"], variant=["dark","red","light","photo:monaco"][k]) for k, p in enumerate(PILLARS))}</div></div></section>
+<div class="cards cards-4">{''.join(card(f'{p["pages"][0]}.html', "Pôle", p["name"], variant=["dark","red","light","photo:riviera"][k]) for k, p in enumerate(PILLARS))}</div></div></section>
 {band("Parlons de votre projet", "Nous prenons le temps d’expliquer les enjeux.")}"""
     return ("Adrien Arnal, Géomètre-Expert à Nice | Le cabinet GE Metric",
             "Adrien Arnal, géomètre-expert diplômé de l’ESGT, assermenté auprès de l’Ordre en 2020, fondateur de GE Metric à Nice en 2025. Rigueur, écoute et pédagogie.",
@@ -567,11 +567,11 @@ def contact_page():
 </div>
 </div>
 <aside class="answer"><div class="answer-head"><span>Coordonnées</span><span>GE Metric</span></div>
-<div class="answer-body"><dl><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}" style="user-select:all">{PHONE}</a></dd><dt>E-mail</dt><dd><a href="mailto:{EMAIL}" style="user-select:all">{EMAIL}</a></dd><dt>Adresse</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2].upper()}</dd><dt>Zone</dt><dd>Côte d'Azur &amp; Monaco</dd></dl>
+<div class="answer-body"><dl><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}" style="user-select:all">{PHONE}</a></dd><dt>E-mail</dt><dd><a href="mailto:{EMAIL}" style="user-select:all">{EMAIL}</a></dd><dt>Adresse</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2].upper()}</dd><dt>Zone</dt><dd>Nice &amp; Côte d'Azur</dd></dl>
 </div></aside>
 </div></section>"""
     return ("Contact et devis | GE Metric, Géomètre-Expert à Nice",
-            "Contactez GE Metric, géomètre-expert à Nice : 04 93 16 29 60, contact@gemetric.fr, 142 avenue de la Clua 06100 Nice. Demande de devis en ligne.",
+            "Contactez GE Metric, géomètre-expert à Nice : 06 32 23 33 44, contact@gemetric.fr, 142 avenue de la Clua 06100 Nice. Demande de devis en ligne.",
             ld(org_schema(), crumbs_schema(items)), body)
 
 def legal_page():
@@ -631,7 +631,7 @@ with open(os.path.join(OUT_PROD, "robots.txt"), "w", encoding="utf-8") as f:
     f.write(f"User-agent: *\nAllow: /\n\n# Moteurs de réponse IA autorisés (GEO)\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 with open(os.path.join(OUT_PROD, "llms.txt"), "w", encoding="utf-8") as f:
     f.write(f"# GE Metric — Géomètre-Expert à Nice\n\n> {TAGLINE} {CABINET}\n\n")
-    f.write(f"- Géomètre-expert : Adrien Arnal (ESGT 2012, serment auprès de l’Ordre des Géomètres-Experts en mars 2020), fondateur en 2025\n- Société : SASU GE METRIC, Ordre des Géomètres-Experts n° STR_00000186, RCS 992 581 470 Nice\n- Adresse : {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}\n- Téléphone : {PHONE} · E-mail : {EMAIL}\n- Zone d’activité principale : Côte d’Azur & Monaco\n\n## Services\n\n")
+    f.write(f"- Géomètre-expert : Adrien Arnal (ESGT 2012, serment auprès de l’Ordre des Géomètres-Experts en mars 2020), fondateur en 2025\n- Société : SASU GE METRIC, Ordre des Géomètres-Experts n° STR_00000186, RCS 992 581 470 Nice\n- Adresse : {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}\n- Téléphone : {PHONE} · E-mail : {EMAIL}\n- Zone d’activité principale : Nice et Côte d’Azur\n\n## Services\n\n")
     for p in PILLARS:
         f.write(f"### {p['name']}\n\n")
         for s in p["pages"]:

@@ -5,7 +5,7 @@ SERVICES = {}
 SERVICES["bornage-terrain-nice"] = dict(
     pillar="foncier", plan="parcel", nav="Bornage de terrain",
     title="Bornage de terrain à Nice | Géomètre-Expert GE Metric",
-    desc="Limite contestée, vente, clôture : faites borner votre terrain par un géomètre-expert à Nice. Procès-verbal opposable. 04 93 16 29 60.",
+    desc="Limite contestée, vente, clôture : faites borner votre terrain par un géomètre-expert à Nice. Procès-verbal opposable. 06 32 23 33 44.",
     eyebrow="Foncier · Bornage",
     h1="Fixez la limite de votre terrain <em>une fois pour toutes</em>",
     lede="Vente, clôture, construction en limite ou désaccord avec un voisin : le bornage fixe la limite de façon définitive.",
@@ -197,7 +197,7 @@ SERVICES["etat-descriptif-division-copropriete"] = dict(
                paras=["Arrêt du 29 juin 2022 (n° 20-18.136) : des plans établis par un autre intervenant sont irréguliers et inopposables aux copropriétaires successifs."]),
     faq=[("Qui décide de la vente d’une partie commune ?", "L’assemblée générale, à la majorité prévue par la loi du 10 juillet 1965."),
          ("Comment sont calculés les tantièmes ?", "Selon la valeur relative de chaque lot : consistance, superficie et situation (art. 5 de la loi de 1965)."),
-         ("Intervenez-vous à Monaco ?", "Notre zone principale est la Côte d’Azur et Monaco : contactez-nous pour examiner votre projet.")],
+         ("Intervenez-vous en dehors de Nice ?", "Oui, sur toute la Côte d’Azur : contactez-nous pour examiner votre projet.")],
     related=["division-en-volumes", "releve-architecte-nice", "bornage-terrain-nice"],
     cta_title="Une vente ou une réunion de lots ?",
     cta_text="Indiquez l’adresse et l’opération envisagée.",
@@ -269,7 +269,7 @@ SERVICES["releve-architecte-nice"] = dict(
 SERVICES["scan-3d-nuage-de-points"] = dict(
     pillar="releve", plan="scan", nav="Scan 3D et nuage de points",
     title="Scan 3D et nuage de points à Nice | Acquisition 3D GE Metric",
-    desc="Façades complexes, bâtiments patrimoniaux, sites industriels : acquisition 3D par nuage de points à Nice et Monaco.",
+    desc="Façades complexes, bâtiments patrimoniaux, sites industriels : acquisition 3D par nuage de points à Nice et sur la Côte d’Azur.",
     eyebrow="Acquisition 3D",
     h1="Le bâtiment entier en 3D, <em>mesurable depuis votre bureau</em>",
     lede="Quand l’existant est complexe, le scan 3D enregistre des millions de points en quelques heures sur site.",
@@ -308,7 +308,7 @@ SERVICE_PHOTOS = {
         "Divisés, réunis ou surélevés : les immeubles anciens de Nice se régularisent souvent au moment de la vente."),
     "releve-architecte-nice": ("port", None, "Façades anciennes, plans introuvables",
         "Le relevé donne à l’architecte une base mesurée, pièce par pièce."),
-    "division-en-volumes": ("monaco", None, "Là où la ville se construit en hauteur",
+    "division-en-volumes": ("riviera", None, "Là où la ville se construit en hauteur",
         "Logements, commerces et parkings superposés, chacun avec ses limites en plan et en altitude."),
 }
 
