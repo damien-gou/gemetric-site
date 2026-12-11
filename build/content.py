@@ -2,15 +2,15 @@
 # Contenu du site GE Metric. Les textes marqués VERBATIM sont repris mot pour mot du site gemetric.fr.
 
 SITE = "https://gemetric.fr"
-PHONE = "04 93 16 29 60"
-PHONE_INTL = "+33493162960"
+PHONE = "06 32 23 33 44"
+PHONE_INTL = "+33632233344"
 EMAIL = "contact@gemetric.fr"
 ADDRESS = ("142 avenue de la Clua", "06100", "Nice")
 LINKEDIN = "https://www.linkedin.com/in/adrien-arnal-1a89b749"
 
 # VERBATIM
 TAGLINE = "La précision au service de vos projets."
-CABINET = ("Basé à Nice, GE Metric intervient sur la Côte d’Azur et Monaco dans les domaines de la topographie, "
+CABINET = ("Basé à Nice, GE Metric intervient à Nice et sur toute la Côte d’Azur dans les domaines de la topographie, "
            "de l’urbanisme, du foncier, de la copropriété et du relevé d’architecte. Chaque projet est conduit avec "
            "exigence, précision et discrétion, au service de la fiabilité des mesures et de la valeur du patrimoine.")
 BIO = [
@@ -25,7 +25,7 @@ PILLARS = [
      "desc": "Délimitation, bornage, servitudes, établissement de plans de propriété et de documents d’urbanisme. GE Metric garantit la <strong>sécurité juridique des limites</strong> et la <strong>fiabilité des documents fonciers</strong>, en conformité avec la réglementation et les exigences de l’<strong>Ordre des Géomètres-Experts</strong>.",
      "pages": ["bornage-terrain-nice", "division-parcellaire-nice", "servitude-droit-de-passage"]},
     {"key": "topographie", "name": "Topographie / Implantation", "option": "Topographie / Implantation",
-     "desc": "Relevés topographiques, nivellements, implantations et suivis de chantier. GE Metric met en œuvre des <strong>outils de mesure de haute précision</strong> pour offrir des <strong>plans fiables et exploitables</strong>, adaptés à chaque <strong>phase du projet de construction</strong>.",
+     "desc": "Relevés topographiques, nivellements et implantations. GE Metric met en œuvre des <strong>outils de mesure de haute précision</strong> pour offrir des <strong>plans fiables et exploitables</strong>, adaptés à chaque <strong>phase du projet de construction</strong>.",
      "pages": ["plan-topographique-nice", "implantation-construction"]},
     {"key": "copropriete", "name": "Copropriété / Volumétrie", "option": "Copropriété / Volumétrie",
      "desc": "Élaboration et <strong>mise à jour des règlements de copropriété, états descriptifs de division</strong> et <strong>plans annexés</strong>. GE Metric accompagne les notaires, syndics, marchands de biens et promoteurs dans la création ou la réorganisation des immeubles en copropriété. Conformément à l’arrêt de la <strong>Cour de cassation (29 juin 2022, n° 20-18.136), le géomètre-expert est seul habilité à établir les plans de copropriété.</strong>",
@@ -43,7 +43,7 @@ SERVICES = {}
 SERVICES["bornage-terrain-nice"] = dict(
     pillar="foncier", plan="parcel", nav="Bornage de terrain",
     title="Bornage de terrain à Nice et sur la Côte d’Azur | Géomètre-Expert GE Metric",
-    desc="Limite contestée, vente, clôture ou construction : faites borner votre terrain par un géomètre-expert à Nice. Procès-verbal de bornage opposable. Devis : 04 93 16 29 60.",
+    desc="Limite contestée, vente, clôture ou construction : faites borner votre terrain par un géomètre-expert à Nice. Procès-verbal de bornage opposable. Devis : 06 32 23 33 44.",
     eyebrow="Foncier · Bornage",
     h1="Fixez la limite de votre terrain <em>une fois pour toutes</em>",
     lede="Vous vendez, vous clôturez, vous construisez en limite ou votre voisin conteste la séparation : le bornage contradictoire fixe la limite de propriété de façon définitive. À Nice et sur la Côte d’Azur, GE Metric le réalise dans le respect des règles de l’Ordre des Géomètres-Experts.",
@@ -208,17 +208,17 @@ SERVICES["plan-topographique-nice"] = dict(
 )
 
 SERVICES["implantation-construction"] = dict(
-    pillar="topographie", plan="implant", nav="Implantation et suivi de chantier",
-    title="Implantation de construction et suivi de chantier à Nice | Géomètre GE Metric",
-    desc="Implantez votre maison, piscine ou immeuble exactement là où le permis l’autorise. Piquetage, contrôle des niveaux et suivi de chantier par un géomètre-expert à Nice.",
+    pillar="topographie", plan="implant", nav="Implantation de construction",
+    title="Implantation de construction à Nice | Géomètre GE Metric",
+    desc="Implantez votre maison, piscine ou immeuble exactement là où le permis l’autorise. Vérification du plan de masse, piquetage et repères de niveau par un géomètre-expert à Nice.",
     eyebrow="Topographie · Implantation",
     h1="Construisez <em>exactement</em> là où le permis l’autorise",
     lede="Quelques dizaines de centimètres de décalage suffisent pour sortir des reculs autorisés ou dépasser une hauteur. L’implantation par un géomètre-expert positionne votre construction conformément au permis, avant que le béton ne soit coulé.",
     answer_title="L’implantation en bref",
-    answer="L’implantation consiste à reporter sur le terrain la position exacte d’un futur ouvrage (angles du bâtiment, axes, niveaux) à partir des plans du permis de construire. Le géomètre matérialise ces points pour l’entreprise de gros œuvre et peut contrôler les ouvrages au fil du chantier.",
+    answer="L’implantation consiste à reporter sur le terrain la position exacte d’un futur ouvrage (angles du bâtiment, axes, niveaux) à partir des plans du permis de construire. Le géomètre matérialise ces points pour l’entreprise de gros œuvre avant le terrassement.",
     answer_dl=[("Pour qui", "Maîtres d’ouvrage, constructeurs, entreprises de gros œuvre"),
-               ("Moment", "Avant terrassement, puis aux étapes clés"),
-               ("Contrôle", "Positions et niveaux des ouvrages réalisés"),
+               ("Moment", "Avant terrassement"),
+               ("Objet", "Positions et niveaux de l’ouvrage projeté"),
                ("Enjeu", "Conformité au permis de construire")],
     pains_title="Ce que l’implantation vous évite",
     pains=[("Recul", "Une construction trop proche de la limite", "Le non-respect des reculs du PLU peut conduire à un refus de conformité, voire à un contentieux avec le voisin."),
@@ -230,19 +230,18 @@ SERVICES["implantation-construction"] = dict(
     deliver_title="Ce que comprend la mission",
     deliverables=[("Vérification des plans", "Contrôle de cohérence du plan de masse avec le terrain réel et les limites."),
                   ("Piquetage de l’ouvrage", "Matérialisation des angles, axes et repères de niveau sur le terrain."),
-                  ("Contrôles en cours de chantier", "Vérification des fondations, des niveaux de plancher, des élévations."),
-                  ("Compte rendu", "Document attestant les positions mesurées, utile en cas de contestation.")],
+                  ("Compte rendu", "Document attestant les positions implantées, utile en cas de contestation.")],
     steps=[("Analyse du permis", "Plans de masse, reculs, cotes de niveau autorisées."),
            ("Repères de référence", "Mise en place de points stables autour du chantier."),
            ("Implantation", "Piquetage de l’ouvrage avant terrassement."),
-           ("Suivi", "Contrôles aux étapes clés selon le planning de l’entreprise.")],
+           ("Remise", "Points et repères transmis à l’entreprise de gros œuvre.")],
     legal=dict(label="Conseil", title="Commencez par connaître vos limites",
                paras=["L’implantation se calcule à partir des limites de propriété. Si elles n’ont jamais été bornées, les reculs mesurés depuis une clôture ou un mur ancien peuvent être faux.",
                       "Lorsque la construction est proche d’une limite, GE Metric recommande un bornage préalable : c’est la base la plus sûre pour une implantation conforme."]),
     faq=[("Quand faire appel au géomètre pour l’implantation ?", "Avant le début du terrassement, une fois le permis de construire obtenu et purgé des recours. Contactez-nous dès que le planning de chantier est connu."),
          ("L’entreprise de maçonnerie peut-elle implanter elle-même ?", "Elle le peut techniquement, mais l’implantation par un géomètre apporte une mesure indépendante et rattachée aux limites, qui protège le maître d’ouvrage en cas d’écart."),
-         ("Combien de passages faut-il prévoir ?", "Au minimum l’implantation initiale. Pour les projets en pente ou en limite, des contrôles aux fondations et au premier plancher sont recommandés."),
-         ("Intervenez-vous pour les promoteurs et constructeurs ?", "Oui. GE Metric intervient pour les particuliers comme pour les professionnels de la construction sur la Côte d’Azur et Monaco.")],
+         ("Faut-il borner le terrain avant d’implanter ?", "Lorsque la construction est proche d’une limite, c’est recommandé : les reculs se mesurent depuis la limite réelle, pas depuis une clôture ou un mur ancien."),
+         ("Intervenez-vous pour les promoteurs et constructeurs ?", "Oui. GE Metric intervient pour les particuliers comme pour les professionnels de la construction à Nice et sur toute la Côte d’Azur.")],
     related=["plan-topographique-nice", "bornage-terrain-nice", "division-en-volumes"],
     cta_title="Votre chantier démarre bientôt ?",
     cta_text="Envoyez-nous le plan de masse et la date prévisionnelle de terrassement.",
@@ -251,7 +250,7 @@ SERVICES["implantation-construction"] = dict(
 SERVICES["etat-descriptif-division-copropriete"] = dict(
     pillar="copropriete", plan="copro", nav="EDD et règlement de copropriété",
     title="État descriptif de division et modificatif de copropriété à Nice | Géomètre-Expert",
-    desc="Création de lots, vente de combles ou de parties communes, réunion d’appartements, calcul des tantièmes : GE Metric établit EDD, modificatifs et plans de copropriété à Nice et Monaco.",
+    desc="Création de lots, vente de combles ou de parties communes, réunion d’appartements, calcul des tantièmes : GE Metric établit EDD, modificatifs et plans de copropriété à Nice et sur la Côte d’Azur.",
     eyebrow="Copropriété · EDD",
     h1="Mettez votre copropriété en règle <em>avant</em> la vente ou les travaux",
     lede="Vente de combles ou d’un couloir commun, réunion de deux appartements, transformation d’un local, mise en copropriété d’un immeuble : chaque changement impose de mettre à jour l’état descriptif de division et ses plans. Depuis 2022, la Cour de cassation réserve ces plans au géomètre-expert.",
@@ -284,7 +283,7 @@ SERVICES["etat-descriptif-division-copropriete"] = dict(
          ("Qui décide de la vente d’une partie commune ?", "L’assemblée générale des copropriétaires, à la majorité prévue par la loi du 10 juillet 1965. Le modificatif et ses plans sont généralement présentés lors de ce vote."),
          ("Comment sont calculés les tantièmes ?", "La quote-part de parties communes de chaque lot est proportionnelle à sa valeur relative, qui résulte de sa consistance, de sa superficie et de sa situation (article 5 de la loi du 10 juillet 1965)."),
          ("Travaillez-vous avec les notaires et syndics ?", "Oui. GE Metric accompagne les notaires, syndics, marchands de biens et promoteurs, et échange directement avec eux pour fournir des documents conformes à leurs attentes."),
-         ("Intervenez-vous à Monaco ?", "La zone d’activité principale de GE Metric est la Côte d’Azur et Monaco. Contactez-nous pour examiner votre projet monégasque.")],
+         ("Intervenez-vous en dehors de Nice ?", "Oui : la zone d’activité principale de GE Metric couvre Nice et toute la Côte d’Azur. Contactez-nous pour examiner votre projet.")],
     related=["division-en-volumes", "releve-architecte-nice", "bornage-terrain-nice"],
     cta_title="Une vente ou une réunion de lots en préparation ?",
     cta_text="Indiquez l’adresse de l’immeuble et l’opération envisagée : nous vous disons quels documents réunir.",
@@ -369,7 +368,7 @@ SERVICES["releve-architecte-nice"] = dict(
 SERVICES["scan-3d-nuage-de-points"] = dict(
     pillar="releve", plan="scan", nav="Scan 3D et nuage de points",
     title="Scan 3D et nuage de points à Nice : acquisition 3D de bâtiments | GE Metric",
-    desc="Façades complexes, bâtiments patrimoniaux, sites industriels : GE Metric réalise l’acquisition 3D par nuage de points pour vos projets de rénovation, réhabilitation et modélisation à Nice et Monaco.",
+    desc="Façades complexes, bâtiments patrimoniaux, sites industriels : GE Metric réalise l’acquisition 3D par nuage de points pour vos projets de rénovation, réhabilitation et modélisation à Nice et sur la Côte d’Azur.",
     eyebrow="Acquisition 3D",
     h1="Le bâtiment entier en 3D, <em>mesurable depuis votre bureau</em>",
     lede="Quand l’existant est complexe, un relevé point par point ne suffit plus. L’acquisition 3D enregistre des millions de points en quelques heures sur site : façades ornées, charpentes, locaux techniques, tout devient mesurable depuis le bureau.",
@@ -428,7 +427,7 @@ ZONES = [("Nice", "06"), ("Saint-Laurent-du-Var", "06"), ("Cagnes-sur-Mer", "06"
          ("Saint-Jean-Cap-Ferrat", "06"), ("Beaulieu-sur-Mer", "06"), ("Èze", "06"), ("Cap-d’Ail", "06"),
          ("Beausoleil", "06"), ("La Turbie", "06"), ("Roquebrune-Cap-Martin", "06"), ("Menton", "06"),
          ("Saint-André-de-la-Roche", "06"), ("La Trinité", "06"), ("Saint-Martin-du-Var", "06"), ("Carros", "06"),
-         ("Vence", "06"), ("Saint-Paul-de-Vence", "06"), ("Antibes", "06"), ("Monaco", "MC")]
+         ("Vence", "06"), ("Saint-Paul-de-Vence", "06"), ("Antibes", "06")]
 
 # ---------------------------------------------------------------------------
 # Photos (fournies par le client)
@@ -440,9 +439,9 @@ PHOTOS = {
     "port": dict(src="assets/nice-port-lympia.jpg", srcset=None, w=500, h=889,
                  alt="Le port Lympia de Nice et les immeubles anciens qui l’entourent",
                  caption="Nice · le port Lympia et ses immeubles anciens"),
-    "monaco": dict(src="assets/monaco-riviera.jpg", srcset=None, w=563, h=750,
-                   alt="Immeubles de Monaco en bord de mer sur la Riviera",
-                   caption="Monaco · une ville construite en hauteur"),
+    "riviera": dict(src="assets/riviera-cote-azur.jpg", srcset=None, w=563, h=750,
+                   alt="Immeubles en bord de mer sur la Côte d’Azur",
+                   caption="Côte d’Azur · un bâti construit en hauteur"),
 }
 
 SERVICE_PHOTOS = {
@@ -456,7 +455,7 @@ SERVICE_PHOTOS = {
         "Autour du port et dans les quartiers anciens de Nice, les immeubles ont souvent été divisés, réunis ou surélevés au fil du temps. Les états descriptifs de division n’ont pas toujours suivi : la mise à jour se fait au moment de la vente ou des travaux."),
     "releve-architecte-nice": ("port", None, "Façades niçoises, plans d’origine introuvables",
         "Les immeubles anciens de Nice ont rarement des plans fiables. Le relevé de l’existant donne à l’architecte et aux entreprises une base mesurée, pièce par pièce et façade par façade."),
-    "division-en-volumes": ("monaco", None, "Là où la ville se construit en hauteur",
+    "division-en-volumes": ("riviera", None, "Là où la ville se construit en hauteur",
         "Sur la Riviera, le foncier rare pousse à superposer logements, commerces, parkings et équipements. La division en volumes organise ces propriétés empilées, chacune avec ses propres limites en plan et en altitude."),
 }
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import json, os, random, sys, html as H
+import datetime, json, os, random, sys, html as H
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 from services_short import SERVICES, SERVICE_PHOTOS, FLOW
@@ -8,6 +8,9 @@ OUT_PROD = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/site/dist"
 OUT_ART = sys.argv[2] if len(sys.argv) > 2 else "/home/claude/site/artifact"
 
 ORG_ID = SITE + "/#cabinet"
+SITE_ID = SITE + "/#site"
+BUILD_DATE = os.environ.get("SITE_DATE") or datetime.date.today().isoformat()
+OG_IMAGE = (SITE + "/assets/nice-baie-des-anges-1600.jpg", 1600, 1067)
 PERSON_ID = SITE + "/#adrien-arnal"
 OPT = {p["key"]: p["option"] for p in PILLARS}
 PILLAR = {p["key"]: p for p in PILLARS}
@@ -29,7 +32,6 @@ def strip_tags(s):
 # ---------------------------------------------------------------- schema
 def org_schema():
     return {
-        "@context": "https://schema.org",
         "@type": "ProfessionalService",
         "@id": ORG_ID,
         "name": "GE Metric",
@@ -44,11 +46,11 @@ def org_schema():
         "email": EMAIL,
         "address": {"@type": "PostalAddress", "streetAddress": ADDRESS[0], "postalCode": ADDRESS[1],
                     "addressLocality": ADDRESS[2], "addressRegion": "Provence-Alpes-Côte d’Azur", "addressCountry": "FR"},
-        "areaServed": [{"@type": "City", "name": "Nice"}, {"@type": "AdministrativeArea", "name": "Côte d’Azur"},
-                       {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}, {"@type": "Country", "name": "Monaco"}],
+        "areaServed": [{"@type": "AdministrativeArea", "name": "Côte d’Azur"}, {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}]
+                      + [{"@type": "City", "name": n} for n, _ in ZONES],
+        "hasMap": GOOGLE["url"],
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"}],
-        "founder": {"@id": PERSON_ID},
-        "employee": {"@id": PERSON_ID},
+        "founder": {"@type": "Person", "@id": PERSON_ID, "name": "Adrien Arnal", "jobTitle": "Géomètre-Expert"},
         "foundingDate": "2025",
         "vatID": "FR10992581470",
         "taxID": "992 581 470",
@@ -67,7 +69,7 @@ def org_schema():
 
 def person_schema():
     return {
-        "@context": "https://schema.org", "@type": "Person", "@id": PERSON_ID,
+        "@type": "Person", "@id": PERSON_ID,
         "name": "Adrien Arnal", "jobTitle": "Géomètre-Expert",
         "image": SITE + "/assets/adrien-arnal-geometre-expert.jpg",
         "worksFor": {"@id": ORG_ID},
@@ -79,22 +81,37 @@ def person_schema():
     }
 
 def crumbs_schema(items):
-    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+    return {"@type": "BreadcrumbList", "@id": url(items[-1][1]) + "#breadcrumb",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": url(s)} for i, (n, s) in enumerate(items)]}
 
-def faq_schema(faq):
-    return {"@context": "https://schema.org", "@type": "FAQPage",
-            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+def faq_entities(faq):
+    return [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]
 
 def service_schema(slug, s):
-    return {"@context": "https://schema.org", "@type": "Service", "@id": url(slug) + "#service",
+    return {"@type": "Service", "@id": url(slug) + "#service",
             "name": s["nav"], "serviceType": s["nav"], "description": s["answer"],
             "provider": {"@id": ORG_ID}, "url": url(slug),
-            "areaServed": [{"@type": "City", "name": "Nice"}, {"@type": "AdministrativeArea", "name": "Côte d’Azur"}, {"@type": "Country", "name": "Monaco"}],
+            "areaServed": [{"@type": "City", "name": "Nice"}, {"@type": "AdministrativeArea", "name": "Côte d’Azur"}],
             "category": PILLAR[s["pillar"]]["name"]}
 
+def website_schema():
+    return {"@type": "WebSite", "@id": SITE_ID, "url": SITE + "/", "name": "GE Metric", "inLanguage": "fr-FR", "publisher": {"@id": ORG_ID}}
+
+def webpage_schema(slug, title, desc, kind="WebPage", crumbs=True, main=None, faq=None):
+    """Nœud WebPage : relie chaque page au site, au cabinet et à son fil d’Ariane (lecture par les moteurs et les IA)."""
+    o = {"@type": kind, "@id": url(slug) + "#webpage", "url": url(slug), "name": title, "description": desc,
+         "inLanguage": "fr-FR", "isPartOf": {"@id": SITE_ID}, "about": {"@id": main or ORG_ID},
+         "publisher": {"@id": ORG_ID}, "dateModified": BUILD_DATE,
+         "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE[0], "width": OG_IMAGE[1], "height": OG_IMAGE[2]}}
+    if crumbs: o["breadcrumb"] = {"@id": url(slug) + "#breadcrumb"}
+    if faq:  # page de questions-réponses : FAQPage est un sous-type de WebPage
+        o["@type"] = "FAQPage"; o["mainEntity"] = faq_entities(faq)
+    return o
+
 def ld(*objs):
-    return "\n".join('<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False) + "</script>" for o in objs)
+    """Un seul bloc JSON-LD par page (@graph) : le cabinet y figure toujours, les références @id se résolvent dans la page."""
+    graph = [o for o in objs if o]
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>"
 
 # ---------------------------------------------------------------- plans (illustrations)
 def plan_svg(kind, label):
@@ -204,17 +221,17 @@ def terrain_section(slug):
     return f'<section class="section section-photo"><div class="wrap photo-split">{txt}{figure(key, None, "photo photo-tall", sizes="(max-width: 860px) 100vw, 420px")}</div></section>'
 
 # ---------------------------------------------------------------- layout pieces
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">'
+# Police hébergée sur le site (plus de requête vers Google Fonts : affichage plus rapide, pas de transfert d’IP des visiteurs à Google)
+FONTS = '<link rel="preload" href="assets/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>'
 
 def head_tags(slug, title, desc, schema, short_title):
     return f"""<title>{esc(title)}</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url(slug)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="GE Metric — Géomètre-Expert">
 <meta property="og:title" content="{esc(short_title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url(slug)}">
-<meta property="og:image" content="{SITE}/assets/nice-baie-des-anges-1600.jpg"><meta property="og:image:alt" content="Vue sur la baie des Anges à Nice"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{OG_IMAGE[0]}"><meta property="og:image:width" content="{OG_IMAGE[1]}"><meta property="og:image:height" content="{OG_IMAGE[2]}"><meta property="og:image:alt" content="Vue sur la baie des Anges à Nice"><meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="FR-06"><meta name="geo.placename" content="Nice">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 {FONTS}
@@ -260,7 +277,7 @@ def crumbs_html(items):
     lis = "".join(f'<li><a href="{"index" if s=="index" else s}.html">{esc(n)}</a></li>' if i < len(items) - 1 else f'<li aria-current="page">{esc(n)}</li>' for i, (n, s) in enumerate(items))
     return f'<nav class="crumbs wrap" aria-label="Fil d’Ariane"><ol>{lis}</ol></nav>'
 
-VARIANTS = ["dark", "red", "light", "photo:port", "light", "dark", "photo:monaco", "light"]
+VARIANTS = ["dark", "red", "light", "photo:port", "light", "dark", "photo:riviera", "light"]
 def card(href, tag, title, sub="", variant="light", eager=False):
     bg = ""
     cls = variant
@@ -272,7 +289,7 @@ def card(href, tag, title, sub="", variant="light", eager=False):
 
 def marquee():
     items = []
-    photos = ["nice", "port", "monaco", "nice"]
+    photos = ["nice", "port", "riviera", "nice"]
     i = 0
     for p in PILLARS:
         for s in p["pages"]:
@@ -328,9 +345,9 @@ def doc(slug, title, desc, schema, body, artifact=False, short=None):
 
 # ---------------------------------------------------------------- pages
 def service_page(slug, s):
-    p = PILLAR[s["pillar"]]
-    items = [("Accueil", "index"), (p["name"], p["pages"][0]), (s["nav"], slug)]
-    if p["pages"][0] == slug: items = [("Accueil", "index"), (s["nav"], slug)]
+    # Fil d’Ariane à deux niveaux : les pôles n’ont pas de page propre (l’ancien niveau « Foncier » pointait vers le bornage)
+    items = [("Accueil", "index"), (s["nav"], slug)]
+    kw = s.get("kw") or f'{s["nav"]} à Nice' 
     dl = "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in s["answer_dl"])
     pains = "".join(f'<div class="pain"><span class="tag">{esc(t)}</span><h3>{esc(h)}</h3><p>{esc(x)}</p></div>' for t, h, x in s["pains"])
     deliv = "".join(f"<li><div><b>{esc(b)}</b><span>{esc(x)}</span></div></li>" for b, x in s["deliverables"])
@@ -346,8 +363,7 @@ def service_page(slug, s):
     body = f"""{crumbs_html(items)}
 <section class="hero hero-lp"><div class="wrap hero-split">
 <div class="panel hero-copy">
-<span class="eyebrow">{esc(s["eyebrow"])} · Nice</span>
-<h1>{s["h1"]}</h1>
+<h1 class="h1-lp"><span class="eyebrow">{esc(kw)}</span><span class="sr-only"> : </span><span class="h1-hook">{s["h1"]}</span></h1>
 <p class="lede">{esc(s["lede"])}</p>
 <div class="cta-row"><a class="btn btn-red" href="contact.html#{s["pillar"]}" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a></div>
 </div>
@@ -380,7 +396,8 @@ def service_page(slug, s):
 <div class="cards cards-3">{rel}</div>
 </div></section>
 {band(s["cta_title"], s["cta_text"], s["pillar"])}"""
-    schema = ld(service_schema(slug, s), faq_schema(s["faq"]), crumbs_schema(items))
+    schema = ld(org_schema(), website_schema(), webpage_schema(slug, s["title"], s["desc"], main=url(slug) + "#service", faq=s["faq"]),
+                service_schema(slug, s), crumbs_schema(items))
     return s["title"], s["desc"], schema, body
 
 def home_page():
@@ -425,8 +442,8 @@ def home_page():
 <div class="hl-scene"><img src="assets/station-totale-geometre-expert.jpg" alt="Station totale de géomètre-expert en train de relever les bornes d’une parcelle" width="1024" height="434" fetchpriority="high" decoding="async">{scene}
 <span class="hl-status"><i></i>Relevé en cours</span></div>
 <div class="hl-copy">
-<span class="eyebrow">Géomètre-Expert · Côte d'Azur &amp; Monaco</span>
-<h1><span class="nw">Géomètre-expert</span> à <em>Nice</em> et Monaco</h1>
+<span class="eyebrow">Géomètre-Expert · Nice &amp; Côte d'Azur</span>
+<h1><span class="nw">Géomètre-expert</span> à <em>Nice</em> et sur la Côte d’Azur</h1>
 <p class="hl-sub">Vos limites, mesurées au centimètre. <span>Dites-nous votre projet :</span></p>
 <div class="hp-grid">{pill_html}</div>
 <div class="hl-foot"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="link-phone" href="tel:{PHONE_INTL}" data-cta="hero-phone">{ICON_PHONE}{PHONE}</a><a class="hl-more" href="#projet">Autre projet ↓</a></div>
@@ -441,7 +458,7 @@ def home_page():
 {marquee()}
 
 <section class="section"><div class="wrap">
-<div class="sec-split"><span class="tag-pill">Le cabinet</span><h2>Notre géomètre expert : Adrien Arnal</h2></div>
+<div class="sec-split"><span class="tag-pill">Le cabinet</span><h2>Votre géomètre-expert : Adrien Arnal</h2></div>
 <div class="expert rv">
 <figure><img src="assets/adrien-arnal-geometre-expert.jpg" alt="Adrien Arnal, géomètre-expert, fondateur de GE Metric à Nice" width="300" height="300" loading="lazy"><figcaption>Adrien Arnal · Géomètre-Expert · Fondateur</figcaption></figure>
 <div class="prose"><p class="lede">Géomètre-expert diplômé de l’ESGT, assermenté depuis 2020, fondateur de GE Metric à Nice.</p><p><a href="cabinet-adrien-arnal.html">Découvrir le cabinet →</a></p></div>
@@ -449,7 +466,7 @@ def home_page():
 </div></section>
 
 <section class="stats">
-<img class="stats-bg" src="assets/nice-baie-des-anges-1600.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async">
+<img class="stats-bg" src="assets/nice-baie-des-anges-1600.jpg" srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async">
 <div class="wrap stats-grid">
 <div class="stat rv"><span class="stat-n"><b data-count="14">14</b><sup>ans</sup></span><span class="stat-l">dans la profession, depuis l’ESGT</span></div>
 <div class="stat rv"><span class="stat-n"><b>2020</b></span><span class="stat-l">serment auprès de l’Ordre des Géomètres-Experts</span></div>
@@ -460,7 +477,7 @@ def home_page():
 <section class="section section-alt"><div class="wrap split">
 <div class="callout rv"><h3>Pourquoi choisir un géomètre-expert ?</h3>
 <p>Lui seul peut fixer les limites de propriété (loi du 7 mai 1946) et établir les plans de copropriété (Cass., 29 juin 2022).</p></div>
-<div class="rv"><div class="sec-head" style="margin-bottom:1rem"><h3 style="font-size:1.5rem">Basé à Nice, sur toute la Côte d’Azur et à Monaco</h3></div>
+<div class="rv"><div class="sec-head" style="margin-bottom:1rem"><h3 style="font-size:1.5rem">Basé à Nice, sur toute la Côte d’Azur</h3></div>
 {figure("nice", "60% 40%", "photo photo-card", sizes="(max-width: 860px) 100vw, 560px")}
 <a class="btn btn-white" href="geometre-expert-nice.html">Voir la zone d’intervention {ICON_ARROW}</a></div>
 </div></section>
@@ -470,11 +487,10 @@ def home_page():
 {faq_html(HOME_FAQ)}
 </div></section>
 {band("Un projet à nous confier ?", "Décrivez-le avec l’adresse du bien : nous revenons vers vous avec un devis.")}"""
-    schema = ld(org_schema(), person_schema(), faq_schema(HOME_FAQ),
-                {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "GE Metric", "inLanguage": "fr-FR", "publisher": {"@id": ORG_ID}})
-    return ("Géomètre-Expert à Nice, Côte d’Azur & Monaco | GE Metric",
-            "GE Metric, géomètre-expert à Nice : bornage, division parcellaire, plan topographique, copropriété, relevé d’architecte et 3D sur la Côte d’Azur et à Monaco. Devis : 04 93 16 29 60.",
-            schema, body)
+    title = "Géomètre-Expert à Nice et sur la Côte d’Azur | GE Metric"
+    desc = "GE Metric, géomètre-expert à Nice : bornage, division parcellaire, topographie, copropriété, relevé d’architecte et scan 3D sur la Côte d’Azur. 06 32 23 33 44."
+    schema = ld(org_schema(), person_schema(), website_schema(), webpage_schema("index", title, desc, crumbs=False, faq=HOME_FAQ))
+    return title, desc, schema, body
 
 def zone_page():
     items = [("Accueil", "index"), ("Géomètre-expert à Nice", "geometre-expert-nice")]
@@ -487,7 +503,7 @@ def zone_page():
 <img class="hero-photo-img" src="assets/nice-baie-des-anges-1600.jpg" srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w" sizes="100vw" alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château" width="1600" height="1067" fetchpriority="high" decoding="async">
 <div class="wrap hero-photo-inner">
 <div class="hero-copy"><span class="eyebrow">Zone d’intervention</span>
-<h1>Géomètre-expert à <em>Nice</em>, sur la Côte d’Azur et à Monaco</h1>
+<h1>Géomètre-expert à <em>Nice</em> et dans les communes voisines</h1>
 <p class="lede">Un cabinet local, qui connaît les pentes, les restanques et les règles d’urbanisme de la Riviera.</p>
 <div class="cta-row"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}" data-cta="hero-phone">{ICON_PHONE}{PHONE}</a></div>
 <p class="hero-addr">GE Metric · {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}</p>
@@ -498,17 +514,17 @@ def zone_page():
 <p class="cta-note" style="margin-top:1rem">Liste non exhaustive.</p>
 </div></section>
 <section class="section section-alt"><div class="wrap">
-<div class="sec-head rv"><h2>Du port de Nice à Monaco</h2></div>
-<div class="gallery gallery-2">{figure("port", None, "photo", sizes="(max-width: 860px) 50vw, 580px")}{figure("monaco", None, "photo", sizes="(max-width: 860px) 50vw, 580px")}</div>
+<div class="sec-head rv"><h2>Du port de Nice à la Riviera</h2></div>
+<div class="gallery gallery-2">{figure("port", None, "photo", sizes="(max-width: 860px) 50vw, 580px")}{figure("riviera", None, "photo", sizes="(max-width: 860px) 50vw, 580px")}</div>
 </div></section>
 <section class="section section-alt"><div class="wrap">
 <div class="sec-head rv"><h2>Nos missions à Nice et sur la Côte d’Azur</h2></div>
 <div class="cards cards-3">{svc}</div></div></section>
 <section class="section"><div class="wrap"><div class="sec-head rv"><h2>Questions fréquentes</h2></div>{faq_html(faq)}</div></section>
 {band("Un projet sur la Côte d’Azur ?", "Indiquez l’adresse du bien : nous vous rappelons.")}"""
-    return ("Géomètre-Expert Nice, Côte d’Azur et Monaco | Cabinet GE Metric",
-            "Cabinet de géomètre-expert basé 142 avenue de la Clua à Nice. Interventions sur la Côte d’Azur et à Monaco : bornage, topographie, copropriété, relevés. 04 93 16 29 60.",
-            ld(org_schema(), faq_schema(faq), crumbs_schema(items)), body)
+    title = "Zone d’intervention : géomètre-expert autour de Nice | GE Metric"
+    desc = "Géomètre-expert basé à Nice : missions à Saint-Laurent-du-Var, Cagnes-sur-Mer, Villefranche, Èze, Menton, Vence, Antibes et sur la Côte d’Azur."
+    return (title, desc, ld(org_schema(), website_schema(), webpage_schema("geometre-expert-nice", title, desc, faq=faq), crumbs_schema(items)), body)
 
 def cabinet_page():
     items = [("Accueil", "index"), ("Le cabinet", "cabinet-adrien-arnal")]
@@ -516,7 +532,7 @@ def cabinet_page():
     body = f"""{crumbs_html(items)}
 <section class="hero"><div class="wrap"><div class="panel expert">
 <figure><img src="assets/adrien-arnal-geometre-expert.jpg" alt="Portrait d’Adrien Arnal, géomètre-expert à Nice" width="300" height="300"><figcaption>Adrien Arnal · Géomètre-Expert</figcaption></figure>
-<div class="hero-copy"><span class="eyebrow">Le cabinet</span><h1>Notre géomètre expert : <em>Adrien Arnal</em></h1>
+<div class="hero-copy"><span class="eyebrow">Le cabinet</span><h1>Adrien Arnal, <em>géomètre-expert</em> à Nice</h1>
 <div class="prose">{bio}</div>
 <div class="cta-row"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="btn btn-white" href="{LINKEDIN}" target="_blank" rel="noopener">Profil LinkedIn</a></div>
 </div></div></div></section>
@@ -530,20 +546,21 @@ def cabinet_page():
 <div><dt>RCS</dt><dd>992 581 470 NICE – SIRET 992 581 470 00018</dd></div>
 </dl></div></section>
 <section class="section section-alt"><div class="wrap"><div class="sec-head rv"><h2>Quatre domaines d’intervention</h2></div>
-<div class="cards cards-4">{''.join(card(f'{p["pages"][0]}.html', "Pôle", p["name"], variant=["dark","red","light","photo:monaco"][k]) for k, p in enumerate(PILLARS))}</div></div></section>
+<div class="cards cards-4">{''.join(card(f'{p["pages"][0]}.html', "Pôle", p["name"], variant=["dark","red","light","photo:riviera"][k]) for k, p in enumerate(PILLARS))}</div></div></section>
 {band("Parlons de votre projet", "Nous prenons le temps d’expliquer les enjeux.")}"""
-    return ("Adrien Arnal, Géomètre-Expert à Nice | Le cabinet GE Metric",
-            "Adrien Arnal, géomètre-expert diplômé de l’ESGT, assermenté auprès de l’Ordre en 2020, fondateur de GE Metric à Nice en 2025. Rigueur, écoute et pédagogie.",
-            ld(person_schema(), org_schema(), crumbs_schema(items)), body)
+    title = "Adrien Arnal, Géomètre-Expert à Nice | Le cabinet GE Metric"
+    desc = "Adrien Arnal, géomètre-expert diplômé de l’ESGT, assermenté auprès de l’Ordre en 2020, fondateur de GE Metric à Nice en 2025. Rigueur, écoute et pédagogie."
+    return (title, desc, ld(org_schema(), person_schema(), website_schema(), webpage_schema("cabinet-adrien-arnal", title, desc, kind="AboutPage"), crumbs_schema(items)), body)
 
 def contact_page():
     items = [("Accueil", "index"), ("Contactez-nous", "contact")]
     opts = "".join(f'<option data-key="{p["key"]}" value="{esc(p["option"])}">{esc(p["option"])}</option>' for p in PILLARS)
     body = f"""{crumbs_html(items)}
 <section class="hero"><div class="wrap hero-grid">
-<div class="panel hero-copy"><span class="eyebrow">Demander un devis</span><h1>Contactez-nous</h1>
+<div class="panel hero-copy"><span class="eyebrow">Demander un devis</span><h1>Contactez votre géomètre-expert à Nice</h1>
 <p class="lede">N'hésitez pas à nous contacter ! Nous sommes disponibles pour toutes questions et estimations.</p>
-<form class="form" id="devis-form" novalidate>
+<form class="form" id="devis-form" action="devis.php" method="post" novalidate>
+<div class="form-trap" aria-hidden="true"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
 <div class="row"><div class="field"><label for="f-nom">Nom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
 <div class="field"><label for="f-tel">Numéro de téléphone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div></div>
 <div class="row"><div class="field"><label for="f-email">E-mail *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -554,6 +571,10 @@ def contact_page():
 <p class="legal">Les informations recueillies par nos formulaires nous sont transmises par mail et sont destinées à un usage interne uniquement.</p>
 <div class="cta-row"><button class="btn btn-red" type="submit" data-cta="form-submit">Envoyer ma demande {ICON_ARROW}</button><span class="cta-note">* champs obligatoires</span></div>
 </form>
+<div class="form-done" id="devis-sent" hidden role="status">
+<h2 class="h3">Merci, votre demande est envoyée</h2>
+<p>Nous vous répondons rapidement, en général sous 48 h ouvrées. Pour une urgence, appelez le <a href="tel:{PHONE_INTL}">{PHONE}</a>.</p>
+</div>
 <div class="form-done" id="devis-done" hidden>
 <h2 class="h3">Votre demande est prête</h2>
 <p>Envoyez-la à <b style="user-select:all">{EMAIL}</b> : ouvrez votre messagerie avec le bouton ci-dessous, ou copiez le texte. Vous pouvez aussi appeler le <b style="user-select:all">{PHONE}</b>.</p>
@@ -562,19 +583,19 @@ def contact_page():
 </div>
 </div>
 <aside class="answer"><div class="answer-head"><span>Coordonnées</span><span>GE Metric</span></div>
-<div class="answer-body"><dl><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}" style="user-select:all">{PHONE}</a></dd><dt>E-mail</dt><dd><a href="mailto:{EMAIL}" style="user-select:all">{EMAIL}</a></dd><dt>Adresse</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2].upper()}</dd><dt>Zone</dt><dd>Côte d'Azur &amp; Monaco</dd></dl>
+<div class="answer-body"><dl><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}" style="user-select:all">{PHONE}</a></dd><dt>E-mail</dt><dd><a href="mailto:{EMAIL}" style="user-select:all">{EMAIL}</a></dd><dt>Adresse</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2].upper()}</dd><dt>Zone</dt><dd>Nice &amp; Côte d'Azur</dd></dl>
 </div></aside>
 </div></section>"""
-    return ("Contact et devis | GE Metric, Géomètre-Expert à Nice",
-            "Contactez GE Metric, géomètre-expert à Nice : 04 93 16 29 60, contact@gemetric.fr, 142 avenue de la Clua 06100 Nice. Demande de devis en ligne.",
-            ld(org_schema(), crumbs_schema(items)), body)
+    title = "Contact et devis | GE Metric, Géomètre-Expert à Nice"
+    desc = "Contactez GE Metric, géomètre-expert à Nice : 06 32 23 33 44, contact@gemetric.fr, 142 avenue de la Clua 06100 Nice. Demande de devis en ligne."
+    return (title, desc, ld(org_schema(), website_schema(), webpage_schema("contact", title, desc, kind="ContactPage"), crumbs_schema(items)), body)
 
 def legal_page():
     items = [("Accueil", "index"), ("Mentions légales", "mentions-legales")]
     L = open(os.path.join(os.path.dirname(__file__), "mentions.html"), encoding="utf-8").read()
     body = f"""{crumbs_html(items)}<section class="section"><div class="wrap"><div class="sec-head"><h1>Mentions légales</h1></div><div class="legal-doc">{L}</div></div></section>"""
-    return ("Mentions légales et CGV | GE Metric", "Mentions légales et conditions générales de vente de la SASU GE METRIC, société de géomètres-experts à Nice.",
-            ld(crumbs_schema(items)), body)
+    title, desc = "Mentions légales et CGV | GE Metric", "Mentions légales et conditions générales de vente de la SASU GE METRIC, société de géomètres-experts à Nice."
+    return (title, desc, ld(org_schema(), website_schema(), webpage_schema("mentions-legales", title, desc), crumbs_schema(items)), body)
 
 # ---------------------------------------------------------------- write
 def build(out, artifact):
@@ -585,25 +606,62 @@ def build(out, artifact):
     for sl, (t, d, sc, b) in pages.items():
         with open(os.path.join(out, sl + ".html"), "w", encoding="utf-8") as f:
             f.write(doc(sl, t, d, sc, b, artifact=artifact))
+    if not artifact:
+        with open(os.path.join(out, "404.html"), "w", encoding="utf-8") as f:
+            f.write(not_found_page())
     return pages
 
+def not_found_page():
+    """Page 404 : hors sitemap, non indexée, liens résolus depuis la racine (servie à n'importe quelle profondeur)."""
+    body = f"""<section class="hero"><div class="wrap"><div class="panel hero-copy"><span class="eyebrow">Erreur 404</span><h1>Cette page n’existe pas ou a été déplacée</h1>
+<p class="lede">Le site de GE Metric a été refait : l’adresse que vous cherchez a peut-être changé. Voici les pages les plus demandées.</p>
+<div class="cta-row"><a class="btn btn-red" href="contact.html">Demander un devis {ICON_ARROW}</a><a class="btn btn-line" href="index.html">Retour à l’accueil</a><a class="btn btn-line" href="tel:{PHONE_INTL}">{PHONE}</a></div>
+</div></div></section>"""
+    html = doc("index", "Page introuvable | GE Metric, Géomètre-Expert à Nice", "Cette page n’existe pas ou a été déplacée.", "", body)
+    import re
+    html = re.sub(r'<link rel="canonical"[^>]*>\n', "", html)
+    html = re.sub(r'<meta property="og:url"[^>]*>', "", html)
+    html = html.replace('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex,follow">')
+    return html.replace("<head>\n", '<head>\n<base href="/">\n', 1)
+
+def copy_static(out):
+    """Copie assets/ dans dist/assets/ et static/ (.htaccess, devis.php) à la racine de dist/."""
+    import shutil
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    os.makedirs(os.path.join(out, "assets"), exist_ok=True)
+    for name in os.listdir(os.path.join(root, "assets")):
+        shutil.copy2(os.path.join(root, "assets", name), os.path.join(out, "assets", name))
+    for name in os.listdir(os.path.join(root, "static")):
+        shutil.copy2(os.path.join(root, "static", name), os.path.join(out, name))
+
 pages = build(OUT_PROD, False)
+copy_static(OUT_PROD)
 build(OUT_ART, True)
 
 # SEO / GEO files (prod)
 with open(os.path.join(OUT_PROD, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-    for sl in pages: f.write(f"  <url><loc>{url(sl)}</loc><lastmod>2026-10-17</lastmod></url>\n")
+    for sl in pages: f.write(f"  <url><loc>{url(sl)}</loc><lastmod>{BUILD_DATE}</lastmod></url>\n")
     f.write("</urlset>\n")
+
+# Un seul groupe de règles pour tous les robots (les robots nommés lisent uniquement leur groupe) :
+# tout est ouvert, sauf le script du formulaire. Les robots des moteurs de réponse IA sont listés pour être explicitement autorisés (GEO).
+AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+           "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
 with open(os.path.join(OUT_PROD, "robots.txt"), "w", encoding="utf-8") as f:
-    f.write(f"User-agent: *\nAllow: /\n\n# Moteurs de réponse IA autorisés (GEO)\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    f.write("User-agent: *\n" + "".join(f"User-agent: {b}\n" for b in AI_BOTS)
+            + f"Allow: /\nDisallow: /devis.php\n\nSitemap: {SITE}/sitemap.xml\n")
+
 with open(os.path.join(OUT_PROD, "llms.txt"), "w", encoding="utf-8") as f:
     f.write(f"# GE Metric — Géomètre-Expert à Nice\n\n> {TAGLINE} {CABINET}\n\n")
-    f.write(f"- Géomètre-expert : Adrien Arnal (ESGT 2012, serment auprès de l’Ordre des Géomètres-Experts en mars 2020), fondateur en 2025\n- Société : SASU GE METRIC, Ordre des Géomètres-Experts n° STR_00000186, RCS 992 581 470 Nice\n- Adresse : {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}\n- Téléphone : {PHONE} · E-mail : {EMAIL}\n- Zone d’activité principale : Côte d’Azur & Monaco\n\n## Services\n\n")
+    f.write(f"- Géomètre-expert : Adrien Arnal (ESGT 2012, serment auprès de l’Ordre des Géomètres-Experts en mars 2020), fondateur en 2025\n- Société : SASU GE METRIC, Ordre des Géomètres-Experts n° STR_00000186, RCS 992 581 470 Nice\n- Adresse : {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}\n- Téléphone : {PHONE} · E-mail : {EMAIL}\n- Zone d’activité principale : Nice et Côte d’Azur\n- Communes desservies (liste non exhaustive) : {', '.join(n for n, _ in ZONES)}\n- Devis : {url('contact')}\n\n## Services\n\n")
     for p in PILLARS:
         f.write(f"### {p['name']}\n\n")
         for s in p["pages"]:
             f.write(f"- [{SERVICES[s]['nav']}]({url(s)}) : {SERVICES[s]['answer']}\n")
         f.write("\n")
-    f.write(f"## Pages\n\n- [Accueil]({url('index')})\n- [Zone d’intervention]({url('geometre-expert-nice')})\n- [Le cabinet]({url('cabinet-adrien-arnal')})\n- [Contact]({url('contact')})\n- [Mentions légales]({url('mentions-legales')})\n")
+    f.write("## Questions fréquentes\n\n")
+    for q, a in HOME_FAQ:
+        f.write(f"- **{q}** {a}\n")
+    f.write(f"\n## Pages\n\n- [Accueil]({url('index')})\n- [Zone d’intervention]({url('geometre-expert-nice')})\n- [Le cabinet]({url('cabinet-adrien-arnal')})\n- [Contact]({url('contact')})\n- [Mentions légales]({url('mentions-legales')})\n")
 print("ok", len(pages), "pages")

@@ -1,0 +1,37 @@
+# Publie le contenu de dist/ à la racine de la branche « hostinger ».
+# Hostinger (hPanel > Avancé > Git) déploie cette branche dans public_html : il ne lance aucun build.
+name: Publier dist/ sur la branche hostinger
+
+on:
+  push:
+    branches: [main]
+    paths: ['dist/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Vérifier les fichiers indispensables
+        run: |
+          for f in index.html 404.html .htaccess devis.php sitemap.xml robots.txt assets/site.css; do
+            test -f "dist/$f" || { echo "::error::dist/$f manquant"; exit 1; }
+          done
+
+      - name: Extraire dist/ (historique linéaire, sans force-push)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898694+github-actions[bot]@users.noreply.github.com"
+          git subtree split --prefix=dist -b hostinger
+          git push origin hostinger

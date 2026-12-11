@@ -1,23 +1,50 @@
 # GE Metric — site web
 
-Refonte du site de GE Metric, géomètre-expert à Nice (Côte d'Azur & Monaco). Optimisé SEO / GEO, 14 pages statiques.
+Refonte du site de GE Metric, géomètre-expert à Nice (Nice et Côte d'Azur). Optimisé SEO / GEO, 14 pages statiques.
 
 ## Structure
 
 - `dist/` — le site prêt à déployer (HTML statique, `sitemap.xml`, `robots.txt`, `llms.txt`).
 - `build/` — le générateur : `content.py` (infos du cabinet, reprises du site d'origine), `services_short.py` (contenu des 9 landing pages), `mentions.html` (mentions légales et CGV), `build.py` (gabarits).
-- `assets/` — styles, script, logo et photos (sources copiées dans `dist/assets/` à la génération).
+- `assets/` — styles, script, logo et photos (copiés dans `dist/assets/` à la génération).
+- `static/` — fichiers serveur copiés à la racine de `dist/` : `.htaccess` (HTTPS, domaines, redirections 301 de l'ancien WordPress, cache) et `devis.php` (envoi du formulaire de devis).
 
 ## Regénérer le site
 
 ```bash
 python3 build/build.py dist artifact
-mkdir -p dist/assets && cp assets/* dist/assets/
 ```
 
-## Avant la mise en ligne
+Le script génère les pages, la page `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt`, et copie `assets/` et `static/` dans `dist/`.
+La date `lastmod` du sitemap et `dateModified` des données structurées valent la date du jour ; pour la fixer : `SITE_DATE=2026-12-10 python3 build/build.py dist artifact`.
 
-- Redirections 301 : `/contactez-nous/` → `/contact.html`, `/mentions-legales/` → `/mentions-legales.html`.
-- Vérifier que le format d'URL de l'hébergement correspond aux canoniques (`.html`) ; sinon adapter `url()` dans `build/build.py` et regénérer.
-- Brancher le formulaire de contact sur un vrai envoi (actuellement : préparation d'un e-mail).
-- À valider avec le cabinet : « 14 ans de métier », « mesurées au centimètre », intervention à Monaco.
+## SEO / GEO (rappel)
+
+- Chaque page porte un seul bloc JSON-LD (`@graph`) : cabinet (`ProfessionalService`), site, page (`FAQPage`, `AboutPage`, `ContactPage` ou `WebPage`), service et fil d’Ariane.
+- H1 des pages services = mot-clé « service à Nice » (pastille) + accroche.
+- Police Plus Jakarta Sans hébergée dans `assets/` (licence SIL OFL), plus d’appel à Google Fonts.
+- `robots.txt` : tout est ouvert (robots des IA inclus) sauf `devis.php`.
+
+## Déploiement (Hostinger)
+
+- Hébergement : Hostinger (Apache/LiteSpeed + PHP). hPanel > Avancé > Git déploie la branche **`hostinger`** dans `public_html`, sans build.
+- La branche `hostinger` est produite automatiquement par `.github/workflows/deploy-hostinger.yml` à chaque push sur `main` qui modifie `dist/` : elle contient exactement `dist/` à la racine. Ne pas la modifier à la main.
+- Donc : modifier les sources, regénérer `dist/`, committer sur `main` ; GitHub met à jour `hostinger`, puis Hostinger redéploie.
+- Formulaire : `devis.php` envoie à `contact@gemetric.fr` (expéditeur `site@gemetric.fr`, réponse au client via Reply-To). Anti-spam : champ piège, délai minimal, contrôle d'origine, 5 envois/heure/IP. Chaque demande est aussi journalisée hors du dossier public dans `../devis-demandes/`. Si le serveur ne répond pas (préversion Netlify, panne), le site retombe sur l'e-mail pré-rempli.
+- `netlify.toml` ne sert qu'à la préversion gemetric.netlify.app.
+
+## Redirections de l'ancien site WordPress (`static/.htaccess`)
+
+| Ancienne adresse | Nouvelle |
+|---|---|
+| `/contactez-nous/` | `/contact.html` |
+| `/mentions-legales/` | `/mentions-legales.html` |
+| `/home/`, `/?p=…`, `/?page_id=…`, `/feed/` | `/` |
+| `/wp-sitemap.xml`, `/page-sitemap.xml`, `/sitemap_index.xml` | `/sitemap.xml` |
+| `/wp-admin/`, `/wp-content/…`, `/wp-login.php`, `/xmlrpc.php` | 410 (supprimé) |
+| `geometre-nice.fr`, `www.*`, `http://` | `https://gemetric.fr` (même chemin) |
+| `/page` ou `/page/` | `/page.html` ; `/index.html` → `/` |
+
+## À valider avec le cabinet
+
+- « 14 ans de métier », « mesurées au centimètre », horaires lun.–ven. 8 h–18 h (présents seulement dans les données structurées : à aligner sur la fiche Google). Ne jamais mentionner Monaco dans les textes (choix du cabinet, photos autorisées sans légende nommant le lieu). Téléphone unique : portable 06 32 23 33 44 (celui de la fiche Google).

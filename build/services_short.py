@@ -5,7 +5,7 @@ SERVICES = {}
 SERVICES["bornage-terrain-nice"] = dict(
     pillar="foncier", plan="parcel", nav="Bornage de terrain",
     title="Bornage de terrain à Nice | Géomètre-Expert GE Metric",
-    desc="Limite contestée, vente, clôture : faites borner votre terrain par un géomètre-expert à Nice. Procès-verbal opposable. 04 93 16 29 60.",
+    desc="Limite contestée, vente, clôture : faites borner votre terrain par un géomètre-expert à Nice. Procès-verbal opposable. 06 32 23 33 44.",
     eyebrow="Foncier · Bornage",
     h1="Fixez la limite de votre terrain <em>une fois pour toutes</em>",
     lede="Vente, clôture, construction en limite ou désaccord avec un voisin : le bornage fixe la limite de façon définitive.",
@@ -37,7 +37,7 @@ SERVICES["bornage-terrain-nice"] = dict(
 
 SERVICES["division-parcellaire-nice"] = dict(
     pillar="foncier", plan="division", nav="Division parcellaire",
-    title="Division parcellaire à Nice : diviser son terrain | Géomètre-Expert GE Metric",
+    title="Division parcellaire à Nice : diviser son terrain | GE Metric",
     desc="Détacher un lot à bâtir à Nice ou sur la Côte d’Azur : faisabilité PLU, plan de division, bornage et cadastre par un géomètre-expert.",
     eyebrow="Foncier · Division",
     h1="Détachez un terrain à bâtir <em>sans mauvaise surprise</em>",
@@ -71,7 +71,7 @@ SERVICES["division-parcellaire-nice"] = dict(
 
 SERVICES["servitude-droit-de-passage"] = dict(
     pillar="foncier", plan="parcel", nav="Servitudes et droit de passage",
-    title="Servitude de passage et terrain enclavé à Nice | Géomètre-Expert GE Metric",
+    title="Servitude de passage, terrain enclavé à Nice | GE Metric",
     desc="Terrain enclavé, passage contesté, réseau chez le voisin : GE Metric établit le plan de servitude pour votre notaire à Nice.",
     eyebrow="Foncier · Servitudes",
     h1="Un passage ou un réseau chez le voisin ? <em>Définissez la servitude</em>",
@@ -105,7 +105,7 @@ SERVICES["servitude-droit-de-passage"] = dict(
 SERVICES["plan-topographique-nice"] = dict(
     pillar="topographie", plan="topo", nav="Plan topographique",
     title="Plan topographique à Nice pour permis de construire | GE Metric",
-    desc="Terrain en pente, permis de construire, piscine : plan topographique précis, exploitable par votre architecte. Livraison DWG et PDF.",
+    desc="Terrain en pente, permis de construire, piscine : plan topographique à Nice, exploitable par votre architecte. Livraison DWG et PDF.",
     eyebrow="Topographie",
     h1="Le plan topographique qui fait <em>avancer votre permis</em>",
     lede="Sur les terrains en pente de la Côte d’Azur, l’architecte a besoin des niveaux exacts pour concevoir.",
@@ -137,15 +137,15 @@ SERVICES["plan-topographique-nice"] = dict(
 )
 
 SERVICES["implantation-construction"] = dict(
-    pillar="topographie", plan="implant", nav="Implantation et suivi de chantier",
-    title="Implantation de construction et suivi de chantier à Nice | GE Metric",
-    desc="Implantez maison, piscine ou immeuble exactement où le permis l’autorise : piquetage, contrôle des niveaux, suivi de chantier à Nice.",
+    pillar="topographie", plan="implant", nav="Implantation de construction",
+    title="Implantation de construction à Nice | Géomètre-Expert GE Metric",
+    desc="Implantez maison, piscine ou immeuble exactement où le permis l’autorise : vérification du plan de masse, piquetage et repères de niveau à Nice.",
     eyebrow="Implantation",
     h1="Construisez <em>exactement</em> là où le permis l’autorise",
     lede="Quelques centimètres d’écart suffisent à sortir des reculs ou à dépasser une hauteur. Nous implantons avant le béton.",
     answer_title="En bref",
-    answer="Le géomètre reporte sur le terrain la position et les niveaux de l’ouvrage prévus au permis, puis contrôle les étapes clés du chantier.",
-    answer_dl=[("Moment", "Avant terrassement"), ("Contrôle", "Positions et niveaux"), ("Enjeu", "Conformité au permis")],
+    answer="Le géomètre reporte sur le terrain la position et les niveaux de l’ouvrage prévus au permis, avant le terrassement.",
+    answer_dl=[("Moment", "Avant terrassement"), ("Objet", "Positions et niveaux"), ("Enjeu", "Conformité au permis")],
     pains_title="Ce que l’implantation vous évite",
     pains=[("Recul", "Une construction trop proche de la limite", "Risque de refus de conformité ou de litige."),
            ("Hauteur", "Un dépassement de hauteur", "Tout part du niveau du premier plancher."),
@@ -154,16 +154,16 @@ SERVICES["implantation-construction"] = dict(
     deliver_title="Ce que comprend la mission",
     deliverables=[("Vérification des plans", "Plan de masse confronté au terrain."),
                   ("Piquetage", "Angles, axes, repères de niveau."),
-                  ("Contrôles", "Fondations, planchers, élévations.")],
+                  ("Repères de référence", "Points stables remis à l’entreprise.")],
     steps=[("Analyse du permis", "Reculs et cotes autorisés."),
            ("Repères", "Points stables autour du chantier."),
            ("Implantation", "Avant terrassement."),
-           ("Suivi", "Contrôles aux étapes clés.")],
+           ("Remise", "Points et repères transmis à l’entreprise.")],
     legal=dict(label="Conseil", title="Commencez par connaître vos limites",
                paras=["Mesurés depuis une clôture ancienne, les reculs peuvent être faux. Près d’une limite, un bornage préalable sécurise l’implantation."]),
     faq=[("Quand faire appel au géomètre ?", "Une fois le permis obtenu et purgé, avant le terrassement."),
          ("Le maçon peut-il implanter lui-même ?", "Oui, mais l’implantation par un géomètre est indépendante et rattachée aux limites."),
-         ("Combien de passages prévoir ?", "Au minimum l’implantation ; en pente ou en limite, des contrôles aux fondations et au premier plancher.")],
+         ("Faut-il borner avant d’implanter ?", "Près d’une limite, oui : les reculs se mesurent depuis la limite réelle, pas depuis la clôture.")],
     related=["plan-topographique-nice", "bornage-terrain-nice", "division-en-volumes"],
     cta_title="Votre chantier démarre ?",
     cta_text="Envoyez le plan de masse et la date de terrassement.",
@@ -171,7 +171,7 @@ SERVICES["implantation-construction"] = dict(
 
 SERVICES["etat-descriptif-division-copropriete"] = dict(
     pillar="copropriete", plan="copro", nav="EDD et règlement de copropriété",
-    title="État descriptif de division et modificatif de copropriété à Nice | GE Metric",
+    title="État descriptif de division (EDD) à Nice | GE Metric",
     desc="Vente de combles, réunion de lots, mise en copropriété, tantièmes : EDD, modificatifs et plans de copropriété par un géomètre-expert à Nice.",
     eyebrow="Copropriété",
     h1="Mettez votre copropriété en règle <em>avant</em> la vente ou les travaux",
@@ -197,7 +197,7 @@ SERVICES["etat-descriptif-division-copropriete"] = dict(
                paras=["Arrêt du 29 juin 2022 (n° 20-18.136) : des plans établis par un autre intervenant sont irréguliers et inopposables aux copropriétaires successifs."]),
     faq=[("Qui décide de la vente d’une partie commune ?", "L’assemblée générale, à la majorité prévue par la loi du 10 juillet 1965."),
          ("Comment sont calculés les tantièmes ?", "Selon la valeur relative de chaque lot : consistance, superficie et situation (art. 5 de la loi de 1965)."),
-         ("Intervenez-vous à Monaco ?", "Notre zone principale est la Côte d’Azur et Monaco : contactez-nous pour examiner votre projet.")],
+         ("Intervenez-vous en dehors de Nice ?", "Oui, sur toute la Côte d’Azur : contactez-nous pour examiner votre projet.")],
     related=["division-en-volumes", "releve-architecte-nice", "bornage-terrain-nice"],
     cta_title="Une vente ou une réunion de lots ?",
     cta_text="Indiquez l’adresse et l’opération envisagée.",
@@ -205,7 +205,7 @@ SERVICES["etat-descriptif-division-copropriete"] = dict(
 
 SERVICES["division-en-volumes"] = dict(
     pillar="copropriete", plan="volumes", nav="Division en volumes",
-    title="Division en volumes : ensembles immobiliers complexes | Géomètre-Expert GE Metric",
+    title="Division en volumes à Nice | Géomètre-Expert GE Metric",
     desc="Parking public sous des logements, commerces et bureaux superposés : état descriptif de division en volumes par un géomètre-expert à Nice.",
     eyebrow="Volumétrie",
     h1="Superposez des propriétés différentes <em>dans un même ensemble</em>",
@@ -269,7 +269,7 @@ SERVICES["releve-architecte-nice"] = dict(
 SERVICES["scan-3d-nuage-de-points"] = dict(
     pillar="releve", plan="scan", nav="Scan 3D et nuage de points",
     title="Scan 3D et nuage de points à Nice | Acquisition 3D GE Metric",
-    desc="Façades complexes, bâtiments patrimoniaux, sites industriels : acquisition 3D par nuage de points à Nice et Monaco.",
+    desc="Façades complexes, bâtiments patrimoniaux, sites industriels : acquisition 3D par nuage de points à Nice et sur la Côte d’Azur.",
     eyebrow="Acquisition 3D",
     h1="Le bâtiment entier en 3D, <em>mesurable depuis votre bureau</em>",
     lede="Quand l’existant est complexe, le scan 3D enregistre des millions de points en quelques heures sur site.",
@@ -308,7 +308,7 @@ SERVICE_PHOTOS = {
         "Divisés, réunis ou surélevés : les immeubles anciens de Nice se régularisent souvent au moment de la vente."),
     "releve-architecte-nice": ("port", None, "Façades anciennes, plans introuvables",
         "Le relevé donne à l’architecte une base mesurée, pièce par pièce."),
-    "division-en-volumes": ("monaco", None, "Là où la ville se construit en hauteur",
+    "division-en-volumes": ("riviera", None, "Là où la ville se construit en hauteur",
         "Logements, commerces et parkings superposés, chacun avec ses limites en plan et en altitude."),
 }
 
@@ -333,7 +333,7 @@ FLOW = {
     "implantation-construction": [("Analyse du permis", "Reculs et cotes autorisés.", ["Vérification des plans"]),
         ("Repères", "Points stables autour du chantier.", []),
         ("Implantation", "Avant terrassement.", ["Piquetage de l’ouvrage"]),
-        ("Suivi", "Aux étapes clés du chantier.", ["Contrôles et compte rendu"])],
+        ("Remise", "Points et repères transmis à l’entreprise.", [])],
     "etat-descriptif-division-copropriete": [("Analyse", "Règlement, EDD et modificatifs.", []),
         ("Relevé", "Mesure des lots concernés.", ["Relevé des lots"]),
         ("Projet", "Transmis au syndic et au notaire.", ["EDD ou modificatif", "Tantièmes"]),

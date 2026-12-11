@@ -1,0 +1,94 @@
+# GE Metric — configuration Apache / LiteSpeed (Hostinger)
+# Ce fichier remplace le .htaccess de l'ancien WordPress.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# ---------------------------------------------------------------- 1. Domaines
+# geometre-nice.fr (avec ou sans www) → gemetric.fr, même chemin
+RewriteCond %{HTTP_HOST} ^(www\.)?geometre-nice\.fr$ [NC]
+RewriteRule ^ https://gemetric.fr%{REQUEST_URI} [R=301,L,NE]
+
+# www.gemetric.fr → gemetric.fr
+RewriteCond %{HTTP_HOST} ^www\.gemetric\.fr$ [NC]
+RewriteRule ^ https://gemetric.fr%{REQUEST_URI} [R=301,L,NE]
+
+# HTTP → HTTPS (uniquement sur le vrai domaine : l'adresse temporaire Hostinger reste testable)
+RewriteCond %{HTTP_HOST} ^gemetric\.fr$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://gemetric.fr%{REQUEST_URI} [R=301,L,NE]
+
+# ---------------------------------------------------------------- 2. Anciennes adresses WordPress
+# Pages indexées de l'ancien site (sitemap WordPress du 31/12/2025)
+RewriteRule ^contactez-nous(/.*)?$ /contact.html [R=301,L]
+RewriteRule ^mentions-legales/?$ /mentions-legales.html [R=301,L]
+RewriteRule ^(home|accueil)/?$ / [R=301,L]
+
+# Anciens sitemaps → nouveau sitemap
+RewriteRule ^(wp-sitemap.*|page-sitemap|post-sitemap|sitemap_index|sitemap-index)\.xml$ /sitemap.xml [R=301,L]
+
+# Liens WordPress par identifiant (?p=12, ?page_id=34) et flux RSS → accueil
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id|attachment_id)=[0-9]+(&|$) [NC]
+RewriteRule ^(index\.php)?$ / [R=301,L,QSD]
+RewriteRule ^(comments/)?feed/?$ / [R=301,L]
+
+# Fichiers propres à WordPress : supprimés définitivement (410), ce qui accélère leur sortie de l'index Google
+RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/.*)?$ - [G,L]
+RewriteRule ^(wp-login|xmlrpc|wp-cron|wp-signup|wp-trackback)\.php$ - [G,L]
+
+# ---------------------------------------------------------------- 3. Adresses canoniques des nouvelles pages
+# /index.html → /
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+# /bornage-terrain-nice ou /bornage-terrain-nice/ → /bornage-terrain-nice.html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)/?$ /$1.html [R=301,L]
+</IfModule>
+
+# ---------------------------------------------------------------- 4. Fichiers à ne jamais servir
+RedirectMatch 404 /\.git
+<FilesMatch "^(README\.md|netlify\.toml|.*\.(jsonl|log|py|sh))$">
+  Require all denied
+</FilesMatch>
+
+# ---------------------------------------------------------------- 5. En-têtes de sécurité
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # HSTS : à décommenter une fois le HTTPS vérifié depuis une semaine (difficile à annuler ensuite)
+  # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# ---------------------------------------------------------------- 6. Cache navigateur et compression
+AddType font/woff2 .woff2
+AddType text/plain .txt
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/plain "access plus 1 hour"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript image/svg+xml application/json
+</IfModule>
