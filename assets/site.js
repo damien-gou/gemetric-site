@@ -34,7 +34,7 @@
       'Nom : '+v('f-nom'),
       'E-mail : '+v('f-email'),
       'Téléphone : '+v('f-tel'),
-      'Vous êtes intéressé pour : '+v('f-service'),
+      'Type de mission : '+v('f-service'),
       'Adresse du bien : '+v('f-adresse'),
       'Échéance : '+v('f-delai'),'',
       'Message :',v('f-message')
@@ -69,7 +69,7 @@
   if(edit) edit.addEventListener('click',function(){form.hidden=false;document.getElementById('devis-done').hidden=true;});
 })();
 
-/* ===== Motion : révélations, compteurs, en-tête, parallaxe ===== */
+/* ===== Motion : révélations, en-tête ===== */
 (function(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
@@ -89,30 +89,9 @@
   // Filet de sécurité : tout est révélé au bout de 4 s quoi qu'il arrive
   setTimeout(function(){ targets.forEach(function(el){ el.classList.add('in'); }); }, 4000);
 
-  // Compteurs (la valeur finale est dans le HTML)
-  var cio = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting) return; cio.unobserve(e.target);
-      var el = e.target, end = parseInt(el.dataset.count,10), t0 = null, dur = 1400;
-      function step(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/dur); el.textContent = Math.round(end*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); }
-      requestAnimationFrame(step);
-    });
-  }, {threshold:0.6});
-  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
-
-  // En-tête compact au scroll + parallaxe légère des fonds photo
-  var bgs = document.querySelectorAll('.stats-bg');
+  // En-tête compact au scroll
   var ticking = false;
-  function onScroll(){
-    root.classList.toggle('is-scrolled', scrollY > 30);
-    bgs.forEach(function(img){
-      var r = img.parentNode.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      var p = (r.top + r.height/2 - innerHeight/2) / innerHeight;
-      img.style.transform = 'scale(1.12) translateY(' + (p * -40).toFixed(1) + 'px)';
-    });
-    ticking = false;
-  }
+  function onScroll(){ root.classList.toggle('is-scrolled', scrollY > 30); ticking = false; }
   addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
   onScroll();
 })();
