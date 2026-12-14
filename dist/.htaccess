@@ -83,6 +83,7 @@ RedirectMatch 404 /\.git
 # ---------------------------------------------------------------- 6. Cache navigateur et compression
 AddType font/woff2 .woff2
 AddType text/plain .txt
+AddType image/avif .avif
 
 <IfModule mod_expires.c>
   ExpiresActive On
@@ -95,6 +96,7 @@ AddType text/plain .txt
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
   ExpiresByType application/xml "access plus 1 hour"
   ExpiresByType text/plain "access plus 1 hour"
