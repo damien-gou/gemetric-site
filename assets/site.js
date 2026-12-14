@@ -8,6 +8,9 @@
     if(e.key!=='Escape') return;
     document.querySelectorAll('details.dd[open],details.menu-btn[open]').forEach(function(d){ d.removeAttribute('open'); var s=d.querySelector('summary'); if(s) s.focus(); });
   });
+  // Menu mobile : fige la page pendant l'ouverture
+  var mb=document.querySelector('details.menu-btn');
+  if(mb) mb.addEventListener('toggle',function(){ document.documentElement.classList.toggle('menu-open', mb.open); });
   document.querySelectorAll('details.dd,details.menu-btn').forEach(function(d){
     d.addEventListener('focusout',function(e){ if(d.open && e.relatedTarget && !d.contains(e.relatedTarget)) d.removeAttribute('open'); });
   });

@@ -253,12 +253,17 @@ def head_tags(slug, title, desc, schema, short_title):
 <link rel="stylesheet" href="assets/site.css?v={asset_v('site.css')}">
 {schema}"""
 
-def nav_html():
+def nav_html(slug=""):
     cols = []
     for p in PILLARS:
         links = "".join(f'<a href="{s}.html">{esc(SERVICES[s]["nav"])}</a>' for s in p["pages"])
         cols.append(f'<div><p class="nav-h">{esc(p["name"])}</p>{links}</div>')
-    mob = "".join(f'<p class="nav-h">{esc(p["name"])}</p>' + "".join(f'<a href="{s}.html">{esc(SERVICES[s]["nav"])}</a>' for s in p["pages"]) for p in PILLARS)
+    CHEV = '<svg class="mp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
+    def row(href, label):
+        cur = ' aria-current="page"' if href == f"{slug}.html" else ""
+        return f'<li><a href="{href}"{cur}><span>{esc(label)}</span>{CHEV}</a></li>'
+    mob = "".join(f'<p class="nav-h">{esc(p["name"])}</p><ul class="mp-group">' + "".join(row(f"{s}.html", SERVICES[s]["nav"]) for s in p["pages"]) + "</ul>" for p in PILLARS)
+    mob += '<p class="nav-h">Le cabinet</p><ul class="mp-group">' + row("index.html", "Accueil") + row("cabinet-adrien-arnal.html", "Adrien Arnal, géomètre-expert") + row("geometre-expert-nice.html", "Zone d’intervention") + row("contact.html", "Contact et devis") + "</ul>"
     return f"""<header class="site-header"><div class="wrap"><div class="header-pill">
 <a class="logo" href="index.html" aria-label="GE Metric, accueil"><img src="assets/logo.svg" alt="GE Metric Géomètre-Expert" width="62" height="64"></a>
 <nav class="nav" aria-label="Navigation principale">
@@ -269,10 +274,10 @@ def nav_html():
 <a class="phone" href="tel:{PHONE_INTL}" data-cta="header-phone">{PHONE}</a>
 <a class="btn btn-red btn-sm" href="contact.html" data-cta="header-devis">Devis {ICON_ARROW}</a>
 </nav>
-<details class="menu-btn"><summary>Menu</summary><div class="menu-panel">
-<a href="contact.html"><b>Demander un devis</b></a><a href="tel:{PHONE_INTL}">Appeler le {PHONE}</a>{mob}
-<p class="nav-h">Le cabinet</p><a href="cabinet-adrien-arnal.html">Adrien Arnal, géomètre-expert</a><a href="geometre-expert-nice.html">Zone d’intervention</a><a href="contact.html">Contact</a>
-</div></details>
+<details class="menu-btn"><summary><span class="burger" aria-hidden="true"><i></i><i></i></span><span class="mb-open">Menu</span><span class="mb-close">Fermer</span></summary><nav class="menu-panel" aria-label="Menu">
+<div class="mp-actions"><a class="btn btn-red" href="contact.html" data-cta="menu-devis">Demander un devis</a><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="menu-phone">{ICON_PHONE}Appeler</a></div>
+{mob}
+</nav></details>
 </div></div></header>"""
 
 def footer_html(slug=""):
@@ -340,7 +345,7 @@ def faq_html(faq):
 
 def doc(slug, title, desc, schema, body, artifact=False, short=None):
     head = head_tags(slug, title, desc, schema, short or title)
-    main = f'<a class="skip" href="#contenu">Aller au contenu</a>\n{nav_html()}\n<main id="contenu">{body}</main>\n{footer_html(slug)}'
+    main = f'<a class="skip" href="#contenu">Aller au contenu</a>\n{nav_html(slug)}\n<main id="contenu">{body}</main>\n{footer_html(slug)}'
     if artifact and slug == "index":
         return head + "\n" + main + "\n"
     return f'<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n{head}\n</head>\n<body>\n{main}\n</body>\n</html>\n'
