@@ -17,7 +17,7 @@ PILLAR = {p["key"]: p for p in PILLARS}
 
 ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
 ICON_ARROW = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
-CORNER = '<span class="corner" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>'
+CORNER = '<span class="ic card-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 
 def url(slug):
     return SITE + "/" if slug == "index" else f"{SITE}/{slug}.html"
@@ -205,8 +205,16 @@ def img_tag(key, pos=None, cls="", eager=False, sizes="(max-width: 860px) 100vw,
     ph = PHOTOS[key]
     ss = f' srcset="{ph["srcset"]}" sizes="{sizes}"' if ph["srcset"] else ""
     st = f' style="object-position:{pos}"' if pos else ""
-    return (f'<img src="{ph["src"]}"{ss} alt="{esc(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}"'
-            f' loading="{"eager" if eager else "lazy"}" decoding="async"{st}{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>')
+    img = (f'<img src="{ph["src"]}"{ss} alt="{esc(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}"'
+           f' loading="{"eager" if eager else "lazy"}" decoding="async"{st}{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>')
+    return picture(ph.get("modern"), sizes, img)
+
+def picture(base, sizes, img):
+    """AVIF puis WebP (fichiers aux noms distincts du JPEG, compatibles avec le cache immuable), JPEG en repli."""
+    if not base: return img
+    src = lambda ext: f"assets/{base}-900.{ext} 900w, assets/{base}-1600.{ext} 1600w"
+    return (f'<picture><source type="image/avif" srcset="{src("avif")}" sizes="{sizes}">'
+            f'<source type="image/webp" srcset="{src("webp")}" sizes="{sizes}">{img}</picture>')
 
 def figure(key, pos=None, cls="photo", caption=True, eager=False, sizes="(max-width: 860px) 100vw, 1180px"):
     cap = f'<figcaption>{esc(PHOTOS[key]["caption"])}</figcaption>' if caption else ""
@@ -245,12 +253,17 @@ def head_tags(slug, title, desc, schema, short_title):
 <link rel="stylesheet" href="assets/site.css?v={asset_v('site.css')}">
 {schema}"""
 
-def nav_html():
+def nav_html(slug=""):
     cols = []
     for p in PILLARS:
         links = "".join(f'<a href="{s}.html">{esc(SERVICES[s]["nav"])}</a>' for s in p["pages"])
         cols.append(f'<div><p class="nav-h">{esc(p["name"])}</p>{links}</div>')
-    mob = "".join(f'<p class="nav-h">{esc(p["name"])}</p>' + "".join(f'<a href="{s}.html">{esc(SERVICES[s]["nav"])}</a>' for s in p["pages"]) for p in PILLARS)
+    CHEV = '<svg class="mp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'
+    def row(href, label):
+        cur = ' aria-current="page"' if href == f"{slug}.html" else ""
+        return f'<li><a href="{href}"{cur}><span>{esc(label)}</span>{CHEV}</a></li>'
+    mob = "".join(f'<p class="nav-h">{esc(p["name"])}</p><ul class="mp-group">' + "".join(row(f"{s}.html", SERVICES[s]["nav"]) for s in p["pages"]) + "</ul>" for p in PILLARS)
+    mob += '<p class="nav-h">Le cabinet</p><ul class="mp-group">' + row("index.html", "Accueil") + row("cabinet-adrien-arnal.html", "Adrien Arnal, géomètre-expert") + row("geometre-expert-nice.html", "Zone d’intervention") + row("contact.html", "Contact et devis") + "</ul>"
     return f"""<header class="site-header"><div class="wrap"><div class="header-pill">
 <a class="logo" href="index.html" aria-label="GE Metric, accueil"><img src="assets/logo.svg" alt="GE Metric Géomètre-Expert" width="62" height="64"></a>
 <nav class="nav" aria-label="Navigation principale">
@@ -261,13 +274,13 @@ def nav_html():
 <a class="phone" href="tel:{PHONE_INTL}" data-cta="header-phone">{PHONE}</a>
 <a class="btn btn-red btn-sm" href="contact.html" data-cta="header-devis">Devis {ICON_ARROW}</a>
 </nav>
-<details class="menu-btn"><summary>Menu</summary><div class="menu-panel">
-<a href="contact.html"><b>Demander un devis</b></a><a href="tel:{PHONE_INTL}">Appeler le {PHONE}</a>{mob}
-<p class="nav-h">Le cabinet</p><a href="cabinet-adrien-arnal.html">Adrien Arnal, géomètre-expert</a><a href="geometre-expert-nice.html">Zone d’intervention</a><a href="contact.html">Contact</a>
-</div></details>
+<details class="menu-btn"><summary><span class="burger" aria-hidden="true"><i></i><i></i></span><span class="mb-open">Menu</span><span class="mb-close">Fermer</span></summary><nav class="menu-panel" aria-label="Menu">
+<div class="mp-actions"><a class="btn btn-red" href="contact.html" data-cta="menu-devis">Demander un devis</a><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="menu-phone">{ICON_PHONE}Appeler</a></div>
+{mob}
+</nav></details>
 </div></div></header>"""
 
-def footer_html():
+def footer_html(slug=""):
     svc = "".join(f'<li><a href="{s}.html">{esc(SERVICES[s]["nav"])}</a></li>' for p in PILLARS for s in p["pages"])
     return f"""<footer class="site-footer"><div class="wrap"><div class="footer-card">
 <div><a class="logo" href="index.html" style="display:inline-block"><img src="assets/logo.svg" alt="GE Metric Géomètre-Expert" width="80" height="84"></a>
@@ -277,7 +290,7 @@ def footer_html():
 </div></div>
 <div class="foot-legal"><div class="wrap"><span>SASU GE METRIC · Société de Géomètres-Experts · Ordre des Géomètres-Experts n° STR_00000186 · RCS 992 581 470 NICE</span><span>Copyright © 2026 Gemetric</span></div></div>
 </footer>
-<div class="mbar"><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="mbar-phone">{ICON_PHONE}Appeler</a><a class="btn btn-red" href="contact.html" data-cta="mbar-devis">Demander un devis</a></div>
+<div class="mbar"><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="mbar-phone">{ICON_PHONE}Appeler</a><a class="btn btn-red" href="{'#devis-form' if slug == 'contact' else 'contact.html'}" data-cta="mbar-devis">Demander un devis</a></div>
 <script src="assets/site.js?v={asset_v('site.js')}" defer></script>"""
 
 def crumbs_html(items):
@@ -292,20 +305,7 @@ def card(href, tag, title, sub="", variant="light", eager=False):
         key = variant.split(":")[1]; cls = "photo"
         bg = img_tag(key, cls="card-bg", sizes="(max-width: 760px) 100vw, 300px")
     sub_html = f'<span class="card-sub">{esc(sub)}</span>' if sub else ""
-    return f'<a class="card card-{cls} rv" href="{href}">{bg}<span class="card-tag">{esc(tag)}</span><span class="card-body"><b class="card-title">{esc(title)}</b>{sub_html}</span>{CORNER}</a>'
-
-def marquee():
-    items = []
-    photos = ["nice", "port", "riviera", "nice"]
-    i = 0
-    for p in PILLARS:
-        for s in p["pages"]:
-            items.append(f'<a class="mq-pill" href="{s}.html">{esc(SERVICES[s]["nav"])}</a>')
-            if len(items) % 3 == 2:
-                items.append(f'<span class="mq-photo">{img_tag(photos[i % 4], sizes="140px")}</span>'); i += 1
-    track = "".join(items)
-    dup = track.replace('<a class="mq-pill"', '<a tabindex="-1" class="mq-pill"')
-    return f'<section class="marquee" aria-label="Nos missions"><div class="mq-track"><div class="mq-group">{track}</div><div class="mq-group" aria-hidden="true">{dup}</div></div></section>'
+    return f'<a class="card card-{cls} rv" href="{href}">{bg}<span class="card-body"><b class="card-title">{esc(title)}</b>{sub_html}</span>{CORNER}</a>'
 
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
 def reviews_html():
@@ -345,7 +345,7 @@ def faq_html(faq):
 
 def doc(slug, title, desc, schema, body, artifact=False, short=None):
     head = head_tags(slug, title, desc, schema, short or title)
-    main = f'<a class="skip" href="#contenu">Aller au contenu</a>\n{nav_html()}\n<main id="contenu">{body}</main>\n{footer_html()}'
+    main = f'<a class="skip" href="#contenu">Aller au contenu</a>\n{nav_html(slug)}\n<main id="contenu">{body}</main>\n{footer_html(slug)}'
     if artifact and slug == "index":
         return head + "\n" + main + "\n"
     return f'<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n{head}\n</head>\n<body>\n{main}\n</body>\n</html>\n'
@@ -382,7 +382,7 @@ def service_page(slug, s):
 <dl class="brief-dl">{dlrow}</dl>
 </div></div></section>
 
-<section class="section tex-tri"><div class="wrap">
+<section class="section"><div class="wrap">
 <div class="sec-head rv"><h2>{esc(s["pains_title"])}</h2></div>
 <div class="pain-grid rv-group pains-{3 if len(s["pains"])==3 else 2}">{pains}</div>
 </div></section>
@@ -392,7 +392,7 @@ def service_page(slug, s):
 <ol class="flow rv-group">{flow}</ol>
 </div></section>
 
-<section class="section tex-tri tex-left"><div class="wrap">
+<section class="section"><div class="wrap">
 <div class="sec-head rv"><h2>{esc(s["nav"])} : vos questions</h2></div>
 {faq_html(s["faq"])}
 <div class="callout callout-inline"><h3>{esc(legal["title"])}</h3>{''.join(f"<p>{esc(x)}</p>" for x in legal["paras"])}</div>
@@ -441,10 +441,7 @@ def home_page():
              ("division-parcellaire-nice", "Je divise mon terrain", "Division parcellaire", "nice", "85% 45%"),
              ("plan-topographique-nice", "Je construis ou j’agrandis", "Plan topographique", "station", "75% 40%"),
              ("etat-descriptif-division-copropriete", "Je vends ou réunis des lots", "Copropriété", "port", "50% 70%")]
-    def med(key, pos):
-        src = "assets/station-totale-geometre-expert-960.jpg" if key == "station" else PHOTOS[key]["src"].replace("-1600", "-900")
-        return f'<span class="med"><img src="{src}" alt="" width="88" height="88" style="object-position:{pos}" decoding="async"></span>'
-    pill_html = "".join(f'<a class="hp-pill" href="{sl}.html" data-cta="hero-pill-{sl}">{med(k, pos)}<span class="hp-txt"><b>{esc(t)}</b><small>{esc(sv)}</small></span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>' for sl, t, sv, k, pos in pills)
+    pill_html = "".join(f'<a class="hp-pill" href="{sl}.html" data-cta="hero-pill-{sl}"><span class="hp-txt"><b>{esc(t)}</b></span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>' for sl, t, sv, k, pos in pills)
     body = f"""<section class="hero hero-live"><div class="wrap"><div class="hl-card">
 <div class="hl-scene"><picture><source type="image/avif" srcset="assets/station-totale-geometre-expert-960.avif 960w, assets/station-totale-geometre-expert-1440.avif 1440w, assets/station-totale-geometre-expert-1926.avif 1926w" sizes="(max-width: 900px) 100vw, 1700px"><source type="image/webp" srcset="assets/station-totale-geometre-expert-960.webp 960w, assets/station-totale-geometre-expert-1440.webp 1440w, assets/station-totale-geometre-expert-1926.webp 1926w" sizes="(max-width: 900px) 100vw, 1700px"><img src="assets/station-totale-geometre-expert-1440.jpg" srcset="assets/station-totale-geometre-expert-960.jpg 960w, assets/station-totale-geometre-expert-1440.jpg 1440w, assets/station-totale-geometre-expert-1926.jpg 1926w" sizes="(max-width: 900px) 100vw, 1700px" alt="Station totale de géomètre-expert en train de relever les bornes d’une parcelle" width="1926" height="816" fetchpriority="high" decoding="async"></picture>{scene}
 <span class="hl-status"><i></i>Relevé en cours</span></div>
@@ -458,30 +455,21 @@ def home_page():
 </div></div></section>
 
 {reviews_html()}
-<section class="section tex-tri" id="projet"><div class="wrap">
-<div class="sec-split"><span class="tag-pill">Toutes nos missions</span><h2>Votre situation n’est pas dans la liste ?</h2></div>
+<section class="section" id="projet"><div class="wrap">
+<div class="sec-head rv"><h2>Votre situation n’est pas dans la liste ?</h2></div>
 <div class="cards cards-4">{router}</div>
 </div></section>
-{marquee()}
 
 <section class="section"><div class="wrap">
-<div class="sec-split"><span class="tag-pill">Le cabinet</span><h2>Votre géomètre-expert : Adrien Arnal</h2></div>
+<div class="sec-head rv"><h2>Votre géomètre-expert : Adrien Arnal</h2></div>
 <div class="expert rv">
 <figure><img src="assets/adrien-arnal-geometre-expert.jpg" alt="Adrien Arnal, géomètre-expert, fondateur de GE Metric à Nice" width="300" height="300" loading="lazy"><figcaption>Adrien Arnal · Géomètre-Expert · Fondateur</figcaption></figure>
 <div class="prose"><p class="lede">Géomètre-expert diplômé de l’ESGT, assermenté depuis 2020, fondateur de GE Metric à Nice.</p><p><a href="cabinet-adrien-arnal.html">Découvrir le cabinet →</a></p></div>
 </div>
 </div></section>
 
-<section class="stats">
-<img class="stats-bg" src="assets/nice-baie-des-anges-1600.jpg" srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="1067" loading="lazy" decoding="async">
-<div class="wrap stats-grid">
-<div class="stat rv"><span class="stat-n"><b data-count="14">14</b><sup>ans</sup></span><span class="stat-l">dans la profession, depuis l’ESGT</span></div>
-<div class="stat rv"><span class="stat-n"><b>2020</b></span><span class="stat-l">serment auprès de l’Ordre des Géomètres-Experts</span></div>
-<div class="stat rv"><span class="stat-n"><b data-count="9">9</b></span><span class="stat-l">missions, du bornage au scan 3D</span></div>
-<div class="stat rv"><span class="stat-n"><b data-count="4">4</b></span><span class="stat-l">domaines d’intervention</span></div>
-</div></section>
 
-<section class="section section-alt"><div class="wrap split">
+<section class="section section-alt"><div class="wrap split split-center">
 <div class="callout rv"><h3>Pourquoi choisir un géomètre-expert ?</h3>
 <p>Lui seul peut fixer les limites de propriété (loi du 7 mai 1946) et établir les plans de copropriété (Cass., 29 juin 2022).</p></div>
 <div class="rv"><div class="sec-head" style="margin-bottom:1rem"><h3 style="font-size:1.5rem">Basé à Nice, sur toute la Côte d’Azur</h3></div>
@@ -489,7 +477,7 @@ def home_page():
 <a class="btn btn-white" href="geometre-expert-nice.html">Voir la zone d’intervention {ICON_ARROW}</a></div>
 </div></section>
 
-<section class="section tex-tri tex-left"><div class="wrap">
+<section class="section"><div class="wrap">
 <div class="sec-head rv"><h2>Faire appel à un géomètre-expert</h2></div>
 {faq_html(HOME_FAQ)}
 </div></section>
@@ -507,7 +495,7 @@ def zone_page():
            ("Le déplacement est-il facturé ?", "Le devis tient compte de la localisation de la mission, notamment du temps de trajet depuis le bureau.")]
     body = f"""{crumbs_html(items)}
 <section class="hero-city-wrap"><div class="wrap"><div class="hero-photo hero-city">
-<img class="hero-photo-img" src="assets/nice-baie-des-anges-1600.jpg" srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w" sizes="100vw" alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château" width="1600" height="1067" fetchpriority="high" decoding="async">
+{picture("nice-baie-des-anges", "100vw", '<img class="hero-photo-img" src="assets/nice-baie-des-anges-1600.jpg" srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w" sizes="100vw" alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château" width="1600" height="1067" fetchpriority="high" decoding="async">')}
 <div class="wrap hero-photo-inner">
 <div class="hero-copy"><span class="eyebrow">Zone d’intervention</span>
 <h1>Géomètre-expert à <em>Nice</em> et dans les communes voisines</h1>
@@ -515,7 +503,7 @@ def zone_page():
 <div class="cta-row"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}" data-cta="hero-phone">{ICON_PHONE}{PHONE}</a></div>
 <p class="hero-addr">GE Metric · {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}</p>
 </div></div></div></div></section>
-<section class="section tex-tri"><div class="wrap">
+<section class="section"><div class="wrap">
 <div class="sec-head rv"><h2>Où intervenons-nous ?</h2></div>
 <ul class="zones rv">{zl}</ul>
 <p class="cta-note" style="margin-top:1rem">Liste non exhaustive.</p>
@@ -564,14 +552,14 @@ def contact_page():
     opts = "".join(f'<option data-key="{p["key"]}" value="{esc(p["option"])}">{esc(p["option"])}</option>' for p in PILLARS)
     body = f"""{crumbs_html(items)}
 <section class="hero"><div class="wrap hero-grid">
-<div class="panel hero-copy"><span class="eyebrow">Demander un devis</span><h1>Contactez votre géomètre-expert à Nice</h1>
-<p class="lede">N'hésitez pas à nous contacter ! Nous sommes disponibles pour toutes questions et estimations.</p>
+<div class="hero-copy contact-copy"><span class="eyebrow">Demander un devis</span><h1>Contactez votre géomètre-expert à Nice</h1>
+<p class="lede">Décrivez votre projet et l’adresse du bien : nous revenons vers vous avec un devis.</p>
 <form class="form" id="devis-form" action="devis.php" method="post" novalidate>
 <div class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
 <div class="row"><div class="field"><label for="f-nom">Nom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
 <div class="field"><label for="f-tel">Numéro de téléphone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div></div>
 <div class="row"><div class="field"><label for="f-email">E-mail *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-<div class="field"><label for="f-service">Vous êtes intéressé pour</label><select id="f-service" name="service">{opts}<option data-key="autre" value="Autre / je ne sais pas">Autre / je ne sais pas</option></select></div></div>
+<div class="field"><label for="f-service">Type de mission</label><select id="f-service" name="service">{opts}<option data-key="autre" value="Autre / je ne sais pas">Autre / je ne sais pas</option></select></div></div>
 <div class="row"><div class="field"><label for="f-adresse">Adresse du bien</label><input id="f-adresse" name="adresse" autocomplete="street-address"></div>
 <div class="field"><label for="f-delai">Échéance souhaitée</label><select id="f-delai" name="delai"><option>Dès que possible</option><option>Dans le mois</option><option>Dans les 3 mois</option><option>Pas d’échéance précise</option></select></div></div>
 <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="Ex. : je souhaite vendre une partie de mon terrain à Nice, environ 1 200 m², accès par un chemin privé."></textarea></div>
@@ -580,11 +568,11 @@ def contact_page():
 </form>
 <div class="form-done" id="devis-sent" hidden role="status">
 <h2 class="h3">Merci, votre demande est envoyée</h2>
-<p>Nous vous répondons rapidement, en général sous 48 h ouvrées. Pour une urgence, appelez le <a href="tel:{PHONE_INTL}">{PHONE}</a>.</p>
+<p>Nous vous répondons rapidement, en général sous 48 h ouvrées. Pour une urgence, appelez le <a class="nw" href="tel:{PHONE_INTL}">{PHONE}</a>.</p>
 </div>
 <div class="form-done" id="devis-done" hidden>
 <h2 class="h3">Votre demande est prête</h2>
-<p>Envoyez-la à <b style="user-select:all">{EMAIL}</b> : ouvrez votre messagerie avec le bouton ci-dessous, ou copiez le texte. Vous pouvez aussi appeler le <b style="user-select:all">{PHONE}</b>.</p>
+<p>Envoyez-la à <b style="user-select:all">{EMAIL}</b> : ouvrez votre messagerie avec le bouton ci-dessous, ou copiez le texte. Vous pouvez aussi appeler le <b class="nw" style="user-select:all">{PHONE}</b>.</p>
 <pre id="devis-text"></pre>
 <div class="cta-row"><a class="btn btn-red" id="devis-mailto" href="mailto:{EMAIL}">Ouvrir ma messagerie</a><button class="btn btn-line" type="button" id="devis-copy">Copier la demande</button><button class="btn btn-line" type="button" id="devis-edit">Modifier</button></div>
 </div>
