@@ -1,0 +1,60 @@
+# Déploie dist/ en production (gemetric.fr, Hostinger) par FTPS à chaque modification de dist/ sur main.
+# Indépendant de hPanel > Git, inutilisable tant que le site est déclaré WordPress dans hPanel.
+#
+# Réglages GitHub (Settings > Secrets and variables > Actions) :
+#   Secrets   : FTP_SERVER (ex. ftp.gemetric.fr ou l'IP FTP de hPanel), FTP_USERNAME, FTP_PASSWORD
+#   Variables : FTP_SERVER_DIR (défaut ./ : le compte FTP doit avoir public_html comme racine)
+#               FTP_PROTOCOL   (défaut ftps ; mettre ftp si le serveur refuse le chiffrement)
+name: Déployer en production (FTP Hostinger)
+
+on:
+  push:
+    branches: [main]
+    paths: ['dist/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier que les identifiants FTP sont configurés
+        id: config
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "::warning::Secrets FTP absents : déploiement ignoré. Voir l'en-tête de ce fichier."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.ok == 'true'
+
+      - name: Vérifier les fichiers indispensables
+        if: steps.config.outputs.ok == 'true'
+        run: |
+          for f in index.html 404.html .htaccess devis.php sitemap.xml robots.txt assets/site.css; do
+            test -f "dist/$f" || { echo "::error::dist/$f manquant, déploiement annulé"; exit 1; }
+          done
+
+      - name: Envoyer dist/ sur public_html
+        if: steps.config.outputs.ok == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          # Ne jamais vider le dossier distant : seuls les fichiers modifiés sont envoyés
+          dangerous-clean-slate: false

@@ -56,7 +56,7 @@ RewriteRule ^([a-z0-9-]+)/?$ /$1.html [R=301,L]
 
 # ---------------------------------------------------------------- 4. Fichiers à ne jamais servir
 RedirectMatch 404 /\.git
-<FilesMatch "^(README\.md|netlify\.toml|.*\.(jsonl|log|py|sh))$">
+<FilesMatch "^(README\.md|netlify\.toml|\.ftp-deploy-sync-state\.json|.*\.(jsonl|log|py|sh))$">
   Require all denied
 </FilesMatch>
 
