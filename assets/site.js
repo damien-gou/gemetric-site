@@ -3,6 +3,14 @@
   document.addEventListener('click',function(e){
     document.querySelectorAll('details.dd[open],details.menu-btn[open]').forEach(function(d){ if(!d.contains(e.target)) d.removeAttribute('open'); });
   });
+  // Échap ferme le menu ouvert et rend le focus à son bouton ; quitter le menu au clavier le ferme aussi
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    document.querySelectorAll('details.dd[open],details.menu-btn[open]').forEach(function(d){ d.removeAttribute('open'); var s=d.querySelector('summary'); if(s) s.focus(); });
+  });
+  document.querySelectorAll('details.dd,details.menu-btn').forEach(function(d){
+    d.addEventListener('focusout',function(e){ if(d.open && e.relatedTarget && !d.contains(e.relatedTarget)) d.removeAttribute('open'); });
+  });
 
   // Pré-sélection du service depuis l'ancre (contact.html#bornage)
   var sel=document.getElementById('f-service');

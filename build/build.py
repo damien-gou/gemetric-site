@@ -205,8 +205,16 @@ def img_tag(key, pos=None, cls="", eager=False, sizes="(max-width: 860px) 100vw,
     ph = PHOTOS[key]
     ss = f' srcset="{ph["srcset"]}" sizes="{sizes}"' if ph["srcset"] else ""
     st = f' style="object-position:{pos}"' if pos else ""
-    return (f'<img src="{ph["src"]}"{ss} alt="{esc(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}"'
-            f' loading="{"eager" if eager else "lazy"}" decoding="async"{st}{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>')
+    img = (f'<img src="{ph["src"]}"{ss} alt="{esc(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}"'
+           f' loading="{"eager" if eager else "lazy"}" decoding="async"{st}{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>')
+    return picture(ph.get("modern"), sizes, img)
+
+def picture(base, sizes, img):
+    """AVIF puis WebP (fichiers aux noms distincts du JPEG, compatibles avec le cache immuable), JPEG en repli."""
+    if not base: return img
+    src = lambda ext: f"assets/{base}-900.{ext} 900w, assets/{base}-1600.{ext} 1600w"
+    return (f'<picture><source type="image/avif" srcset="{src("avif")}" sizes="{sizes}">'
+            f'<source type="image/webp" srcset="{src("webp")}" sizes="{sizes}">{img}</picture>')
 
 def figure(key, pos=None, cls="photo", caption=True, eager=False, sizes="(max-width: 860px) 100vw, 1180px"):
     cap = f'<figcaption>{esc(PHOTOS[key]["caption"])}</figcaption>' if caption else ""
@@ -482,7 +490,7 @@ def zone_page():
            ("Le déplacement est-il facturé ?", "Le devis tient compte de la localisation de la mission, notamment du temps de trajet depuis le bureau.")]
     body = f"""{crumbs_html(items)}
 <section class="hero-city-wrap"><div class="wrap"><div class="hero-photo hero-city">
-<img class="hero-photo-img" src="assets/nice-baie-des-anges-1600.jpg" srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w" sizes="100vw" alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château" width="1600" height="1067" fetchpriority="high" decoding="async">
+{picture("nice-baie-des-anges", "100vw", '<img class="hero-photo-img" src="assets/nice-baie-des-anges-1600.jpg" srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w" sizes="100vw" alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château" width="1600" height="1067" fetchpriority="high" decoding="async">')}
 <div class="wrap hero-photo-inner">
 <div class="hero-copy"><span class="eyebrow">Zone d’intervention</span>
 <h1>Géomètre-expert à <em>Nice</em> et dans les communes voisines</h1>

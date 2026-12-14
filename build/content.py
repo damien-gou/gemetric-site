@@ -434,7 +434,7 @@ ZONES = [("Nice", "06"), ("Saint-Laurent-du-Var", "06"), ("Cagnes-sur-Mer", "06"
 # ---------------------------------------------------------------------------
 PHOTOS = {
     "nice": dict(src="assets/nice-baie-des-anges-1600.jpg", srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w",
-                 w=1600, h=1067, alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château",
+                 modern="nice-baie-des-anges", w=1600, h=1067, alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château",
                  caption="Nice · la baie des Anges et les collines depuis la colline du Château"),
     "port": dict(src="assets/nice-port-lympia.jpg", srcset=None, w=500, h=889,
                  alt="Le port Lympia de Nice et les immeubles anciens qui l’entourent",
