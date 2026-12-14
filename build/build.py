@@ -222,6 +222,13 @@ def terrain_section(slug):
 
 # ---------------------------------------------------------------- layout pieces
 # Police hébergée sur le site (plus de requête vers Google Fonts : affichage plus rapide, pas de transfert d’IP des visiteurs à Google)
+def asset_v(name):
+    """Empreinte du fichier, ajoutée en ?v= : chaque modification change l'URL et contourne le cache navigateur."""
+    import hashlib
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", name)
+    with open(path, "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:10]
+
 FONTS = '<link rel="preload" href="assets/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>'
 
 def head_tags(slug, title, desc, schema, short_title):
@@ -235,7 +242,7 @@ def head_tags(slug, title, desc, schema, short_title):
 <meta name="geo.region" content="FR-06"><meta name="geo.placename" content="Nice">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 {FONTS}
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v={asset_v('site.css')}">
 {schema}"""
 
 def nav_html():
@@ -271,7 +278,7 @@ def footer_html():
 <div class="foot-legal"><div class="wrap"><span>SASU GE METRIC · Société de Géomètres-Experts · Ordre des Géomètres-Experts n° STR_00000186 · RCS 992 581 470 NICE</span><span>Copyright © 2026 Gemetric</span></div></div>
 </footer>
 <div class="mbar"><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="mbar-phone">{ICON_PHONE}Appeler</a><a class="btn btn-red" href="contact.html" data-cta="mbar-devis">Demander un devis</a></div>
-<script src="assets/site.js" defer></script>"""
+<script src="assets/site.js?v={asset_v('site.js')}" defer></script>"""
 
 def crumbs_html(items):
     lis = "".join(f'<li><a href="{"index" if s=="index" else s}.html">{esc(n)}</a></li>' if i < len(items) - 1 else f'<li aria-current="page">{esc(n)}</li>' for i, (n, s) in enumerate(items))
@@ -560,7 +567,7 @@ def contact_page():
 <div class="panel hero-copy"><span class="eyebrow">Demander un devis</span><h1>Contactez votre géomètre-expert à Nice</h1>
 <p class="lede">N'hésitez pas à nous contacter ! Nous sommes disponibles pour toutes questions et estimations.</p>
 <form class="form" id="devis-form" action="devis.php" method="post" novalidate>
-<div class="form-trap" aria-hidden="true"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
+<div class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
 <div class="row"><div class="field"><label for="f-nom">Nom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
 <div class="field"><label for="f-tel">Numéro de téléphone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div></div>
 <div class="row"><div class="field"><label for="f-email">E-mail *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>

@@ -16,6 +16,7 @@ python3 build/build.py dist artifact
 ```
 
 Le script génère les pages, la page `404.html`, `sitemap.xml`, `robots.txt`, `llms.txt`, et copie `assets/` et `static/` dans `dist/`.
+`site.css` et `site.js` sont appelés avec une empreinte (`?v=…`) calculée à la génération : comme ces fichiers sont mis en cache longtemps, c'est elle qui force les navigateurs à recharger la nouvelle version. Toujours regénérer `dist/` après avoir modifié `assets/`.
 La date `lastmod` du sitemap et `dateModified` des données structurées valent la date du jour ; pour la fixer : `SITE_DATE=2026-12-10 python3 build/build.py dist artifact`.
 
 ## SEO / GEO (rappel)
