@@ -43,6 +43,10 @@ RewriteRule ^(comments/)?feed/?$ / [R=301,L]
 RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/.*)?$ - [G,L]
 RewriteRule ^(wp-login|xmlrpc|wp-cron|wp-signup|wp-trackback)\.php$ - [G,L]
 
+# Seul devis.php peut s'exécuter : tout autre script PHP déposé dans public_html (oubli, fichier malveillant) est refusé
+RewriteCond %{REQUEST_URI} !^/devis\.php$
+RewriteRule \.(php[0-9]?|phtml|phar)$ - [F,L]
+
 # ---------------------------------------------------------------- 3. Adresses canoniques des nouvelles pages
 # /index.html → /
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
@@ -56,7 +60,7 @@ RewriteRule ^([a-z0-9-]+)/?$ /$1.html [R=301,L]
 
 # ---------------------------------------------------------------- 4. Fichiers à ne jamais servir
 RedirectMatch 404 /\.git
-<FilesMatch "^(README\.md|netlify\.toml|\.ftp-deploy-sync-state\.json|.*\.(jsonl|log|py|sh))$">
+<FilesMatch "^(README\.md|netlify\.toml|\.ftp-deploy-sync-state\.json|\.user\.ini|php\.ini|error_log|.*\.(jsonl|log|py|sh|sql|bak|old|orig|swp|zip|tar|gz))$">
   Require all denied
 </FilesMatch>
 
@@ -65,6 +69,13 @@ RedirectMatch 404 /\.git
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  # CSP : le site n'utilise que ses propres fichiers (aucun script en ligne, aucune ressource externe).
+  # Ajouter un outil tiers (Plausible, Google Tag Manager, carte intégrée…) impose d'ajouter son domaine ici.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
   # HSTS : à décommenter une fois le HTTPS vérifié depuis une semaine (difficile à annuler ensuite)
   # Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>

@@ -36,8 +36,10 @@ jobs:
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         if: steps.config.outputs.ok == 'true'
+        with:
+          persist-credentials: false
 
       - name: Vérifier les fichiers indispensables
         if: steps.config.outputs.ok == 'true'
@@ -48,7 +50,7 @@ jobs:
 
       - name: Envoyer dist/ sur public_html
         if: steps.config.outputs.ok == 'true'
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0, épinglée : cette action reçoit le mot de passe FTP
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
