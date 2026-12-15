@@ -294,6 +294,10 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .zones{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
 .zones li{display:inline-flex;gap:.6rem;align-items:center;padding:.55rem .95rem;border:1px solid var(--rule);border-radius:var(--pill);background:var(--surface);font-weight:500}
 .zones li span{font-size:.72rem;color:var(--ink-3)}
+.zones li a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;transition:color .2s,text-decoration-color .2s}
+.zones li a:hover{color:var(--red-ink);text-decoration-color:currentColor}
+.zones li:has(a){border-color:var(--ink-3)}
+.tbc{display:inline-block;margin-right:.35rem;padding:.1rem .5rem;border-radius:var(--pill);background:#FFF1B8;color:#5C4400;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:.1em}
 
 /* ---------- faq ---------- */
 .faq{display:grid;gap:10px;max-width:900px}
