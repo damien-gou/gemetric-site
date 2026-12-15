@@ -3,7 +3,6 @@ import datetime, json, os, random, sys, html as H
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 from services_short import SERVICES, SERVICE_PHOTOS, FLOW
-from carte import zone_map
 
 OUT_PROD = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/site/dist"
 OUT_ART = sys.argv[2] if len(sys.argv) > 2 else "/home/claude/site/artifact"
@@ -489,6 +488,7 @@ def home_page():
     return title, desc, schema, body
 
 def zone_page():
+    from carte import zone_map  # import local : évite un conflit avec les imports de la PR 9
     items = [("Accueil", "index"), ("Géomètre-expert à Nice", "geometre-expert-nice")]
     zl = "".join(f"<li>{esc(n)}<span>{c}</span></li>" for n, c in ZONES)
     svc = "".join(card(f"{s}.html", p["name"], SERVICES[s]["nav"], variant=["dark","red","light","light"][k % 4]) for k, (p, s) in enumerate((p, s) for p in PILLARS for s in p["pages"]))
