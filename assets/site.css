@@ -295,6 +295,39 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .zones li{display:inline-flex;gap:.6rem;align-items:center;padding:.55rem .95rem;border:1px solid var(--rule);border-radius:var(--pill);background:var(--surface);font-weight:500}
 .zones li span{font-size:.72rem;color:var(--ink-3)}
 
+/* ---------- carte de la zone d'intervention (SVG statique, aucun appel externe) ---------- */
+.zmap-block{margin-top:clamp(2.5rem,5vw,4rem)}
+.zmap-block .sec-head h3{font-size:1.5rem;margin:0}
+.zmap{margin:0;max-width:780px}
+.zmap-canvas{--sea:var(--surface);--land:var(--paper-2);position:relative;aspect-ratio:1000/854;background:var(--sea);border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden}
+.zmap-canvas svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zmap-land{fill:var(--land);stroke:none}
+.zmap-served{fill:var(--red-soft);stroke:var(--sea);stroke-width:2;stroke-linejoin:round}
+.zmap-sea{fill:var(--ink-3);font:italic 500 26px var(--f-body);letter-spacing:.04em;text-anchor:middle}
+.zpin{position:absolute;width:0;height:0;color:var(--ink);text-decoration:none;font-size:.82rem;font-weight:600;line-height:1.2;white-space:nowrap}
+.zpin i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--sea);transition:background-color .2s,box-shadow .2s}
+.zpin>span{position:absolute;padding:.15rem .45rem;border-radius:var(--pill);background:color-mix(in srgb,var(--sea) 82%,transparent);transition:color .2s,background-color .2s}
+.zpin small{font-weight:500;color:var(--ink-3);font-size:.72rem}
+.zpin-t>span{bottom:9px;left:0;transform:translateX(-50%)}
+.zpin-b>span{top:9px;left:0;transform:translateX(-50%)}
+.zpin-r>span{left:9px;top:0;transform:translateY(-50%)}
+.zpin-l>span{right:9px;top:0;transform:translateY(-50%)}
+.zpin-hq i{left:-7px;top:-7px;width:14px;height:14px;background:var(--red-fill);box-shadow:0 0 0 3px var(--sea),0 0 0 5px var(--red-fill)}
+.zpin-hq.zpin-t>span{bottom:13px}
+a.zpin>span{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+a.zpin:hover>span,a.zpin:focus-visible>span{color:var(--red-ink);background:var(--sea);text-decoration-color:currentColor}
+a.zpin:hover i,a.zpin:focus-visible i{background:var(--red-fill)}
+a.zpin:focus-visible{outline:none}
+a.zpin:focus-visible>span{outline:2px solid var(--red);outline-offset:2px}
+.zmap figcaption{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem;font-size:.82rem;color:var(--ink-3)}
+.zmap-key{display:inline-flex;align-items:center;gap:.45rem}
+.zmap-key::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.zmap-key-hq::before{background:var(--red-fill)}
+.zmap-key-area::before{width:14px;border-radius:3px;background:var(--red-soft);border:1px solid var(--rule)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .zmap-canvas{--sea:var(--paper);--land:#262626}}
+:root[data-theme="dark"] .zmap-canvas{--sea:var(--paper);--land:#262626}
+@media (max-width:520px){.zpin{font-size:.72rem}.zpin small{display:none}.zmap-sea{font-size:34px}}
+
 /* ---------- faq ---------- */
 .faq{display:grid;gap:10px;max-width:900px}
 .faq details{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);transition:border-color .25s}

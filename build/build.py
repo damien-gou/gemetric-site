@@ -488,6 +488,7 @@ def home_page():
     return title, desc, schema, body
 
 def zone_page():
+    from carte import zone_map  # import local : évite un conflit avec les imports de la PR 9
     items = [("Accueil", "index"), ("Géomètre-expert à Nice", "geometre-expert-nice")]
     zl = "".join(f"<li>{esc(n)}<span>{c}</span></li>" for n, c in ZONES)
     svc = "".join(card(f"{s}.html", p["name"], SERVICES[s]["nav"], variant=["dark","red","light","light"][k % 4]) for k, (p, s) in enumerate((p, s) for p in PILLARS for s in p["pages"]))
@@ -507,6 +508,10 @@ def zone_page():
 <div class="sec-head rv"><h2>Où intervenons-nous ?</h2></div>
 <ul class="zones rv">{zl}</ul>
 <p class="cta-note" style="margin-top:1rem">Liste non exhaustive.</p>
+<div class="zmap-block">
+<div class="sec-head rv"><h3>Nos principaux secteurs</h3><p>Le cabinet est à Nice. Voici les communes où nous intervenons le plus souvent.</p></div>
+{zone_map(globals().get("COMMUNES"))}
+</div>
 </div></section>
 <section class="section section-alt"><div class="wrap">
 <div class="sec-head rv"><h2>Du port de Nice à la Riviera</h2></div>
