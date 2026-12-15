@@ -446,6 +446,12 @@ PHOTOS = {
                  modern="scanner-laser-balcon-cote-azur", widths=(900, 1146), w=1146, h=864,
                  alt="Scanner laser 3D sur trépied, installé sur un balcon face à la mer sur la Côte d’Azur",
                  caption="Côte d’Azur · scanner laser 3D en station (image d’illustration)"),
+    # Image d’illustration générée par IA (fournie par Damien) : ne pas la présenter comme une photo de chantier réelle.
+    "villefranche": dict(src="assets/scanner-laser-3d-villefranche-sur-mer-1152.jpg",
+                 srcset="assets/scanner-laser-3d-villefranche-sur-mer-600.jpg 600w, assets/scanner-laser-3d-villefranche-sur-mer-1152.jpg 1152w",
+                 modern="scanner-laser-3d-villefranche-sur-mer", widths=(600, 1152), w=1152, h=864,
+                 alt="Illustration : scanner laser 3D sur une terrasse de Villefranche-sur-Mer, la rade et Saint-Jean-Cap-Ferrat en arrière-plan",
+                 caption="Villefranche-sur-Mer · la rade et Saint-Jean-Cap-Ferrat (image d’illustration)"),
     "riviera": dict(src="assets/riviera-cote-azur.jpg", srcset=None, w=563, h=750,
                    alt="Immeubles en bord de mer sur la Côte d’Azur",
                    caption="Côte d’Azur · un bâti construit en hauteur"),
