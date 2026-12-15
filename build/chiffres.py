@@ -10,6 +10,10 @@
 #
 # Format : question, prix, délai, précision (ce qui fait varier le prix).
 
+# Décision de Damien (15/12/2026) : aucun prix sur le site. Tant que AFFICHER vaut False, rien de ce fichier
+# n’est publié (ni page, ni JSON-LD, ni llms.txt) : les FAQ gardent leur réponse « sur devis ».
+AFFICHER = False
+
 CHIFFRES = {
     "bornage-terrain-nice": dict(ok=False,
         q="Combien coûte un bornage et combien de temps faut-il ?",

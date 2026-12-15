@@ -352,7 +352,7 @@ def faq_html(faq):
 def faq_with_prices(slug, faq):
     """Insère la question prix + délai (build/chiffres.py) en tête de FAQ, à la place de l’ancienne question « Combien coûte… ».
     Renvoie (faq affichée, faq des données structurées) : une ligne non validée n’entre pas dans le JSON-LD."""
-    c = chiffres.CHIFFRES.get(slug)
+    c = chiffres.CHIFFRES.get(slug) if chiffres.AFFICHER else None
     base = [e for e in faq if not e[0].startswith("Combien coûte")] if c else list(faq)
     if not c:
         return base, base
@@ -722,7 +722,7 @@ with open(os.path.join(OUT_PROD, "llms.txt"), "w", encoding="utf-8") as f:
     for p in PILLARS:
         f.write(f"### {p['name']}\n\n")
         for s in p["pages"]:
-            c = chiffres.CHIFFRES.get(s)
+            c = chiffres.CHIFFRES.get(s) if chiffres.AFFICHER else None
             extra = f" {chiffres.answer(c)}" if c and c["ok"] else ""
             f.write(f"- [{SERVICES[s]['nav']}]({url(s)}) : {SERVICES[s]['answer']}{extra}\n")
         f.write("\n")
