@@ -3,6 +3,7 @@ import datetime, json, os, random, sys, html as H
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 from services_short import SERVICES, SERVICE_PHOTOS, FLOW
+from carte import zone_map
 
 OUT_PROD = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/site/dist"
 OUT_ART = sys.argv[2] if len(sys.argv) > 2 else "/home/claude/site/artifact"
@@ -507,6 +508,10 @@ def zone_page():
 <div class="sec-head rv"><h2>Où intervenons-nous ?</h2></div>
 <ul class="zones rv">{zl}</ul>
 <p class="cta-note" style="margin-top:1rem">Liste non exhaustive.</p>
+<div class="zmap-block">
+<div class="sec-head rv"><h3>Nos principaux secteurs</h3><p>Le cabinet est à Nice. Voici les communes où nous intervenons le plus souvent.</p></div>
+{zone_map(globals().get("COMMUNES"))}
+</div>
 </div></section>
 <section class="section section-alt"><div class="wrap">
 <div class="sec-head rv"><h2>Du port de Nice à la Riviera</h2></div>
