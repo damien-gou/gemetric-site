@@ -53,6 +53,8 @@ COMMUNES["geometre-expert-villefranche-sur-mer"] = dict(
     missions=[("plan-topographique-nice", "Relever un terrain en restanques pour l’architecte"),
               ("servitude-droit-de-passage", "Définir un accès partagé ou un chemin privé"),
               ("etat-descriptif-division-copropriete", "Mettre à jour un immeuble de la vieille ville")],
+    photo_section=("villefranche", "Au-dessus de la rade",
+                   "Les terrains descendent en restanques jusqu’à la mer : niveaux, murs et accès se relèvent avant tout projet.", "50% 70%"),
     faq=[("La loi Littoral change-t-elle mon projet ?", "Elle encadre l’extension de l’urbanisation près du rivage. Selon la situation de votre terrain, elle peut limiter une division ou une construction nouvelle : nous le vérifions avec le PLU dès l’étude préalable."),
          ("Le relevé est-il plus long sur un terrain en forte pente ?", "Il demande plus de points et plus de temps sur place, surtout avec des murs de restanques et de la végétation. Nous en tenons compte dans le devis et le planning.")],
 )

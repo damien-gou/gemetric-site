@@ -542,11 +542,11 @@ def zone_page():
     return (title, desc, ld(org_schema(), website_schema(), webpage_schema("geometre-expert-nice", title, desc, faq=faq), crumbs_schema(items)), body)
 
 def commune_photo(c):
-    """Photo facultative d’une page commune : c["photo_section"] = (clé PHOTOS, titre, texte)."""
+    """Photo facultative d’une page commune : c["photo_section"] = (clé PHOTOS, titre, texte[, cadrage object-position])."""
     if not c.get("photo_section"): return ""
-    key, title, text = c["photo_section"]
+    key, title, text, *pos = c["photo_section"]
     txt = f'<div class="sec-head" style="margin-bottom:0"><h2>{esc(title)}</h2><p>{esc(text)}</p></div>'
-    return f'<section class="section section-photo"><div class="wrap photo-stack">{txt}{figure(key, None, "photo photo-wide")}</div></section>'
+    return f'<section class="section section-photo"><div class="wrap photo-stack">{txt}{figure(key, pos[0] if pos else None, "photo photo-wide")}</div></section>'
 
 def commune_page(slug, c):
     items = [("Accueil", "index"), ("Zone d’intervention", "geometre-expert-nice"), (c["name"], slug)]
