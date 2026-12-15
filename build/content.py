@@ -6,6 +6,11 @@ PHONE = "06 32 23 33 44"
 PHONE_INTL = "+33632233344"
 EMAIL = "contact@gemetric.fr"
 ADDRESS = ("142 avenue de la Clua", "06100", "Nice")
+# Horaires d’ouverture (confirmés par Damien le 15/12/2026, identiques à la fiche Google) : une seule source pour l’affichage et le JSON-LD.
+HOURS_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+HOURS_OPEN, HOURS_CLOSE = "08:00", "18:00"
+HOURS = "Du lundi au vendredi, de 8 h à 18 h"
+HOURS_SHORT = "Lun.–ven., 8 h–18 h"
 LINKEDIN = "https://www.linkedin.com/in/adrien-arnal-1a89b749"
 
 # VERBATIM
@@ -455,6 +460,12 @@ PHOTOS = {
     "riviera": dict(src="assets/riviera-cote-azur.jpg", srcset=None, w=563, h=750,
                    alt="Immeubles en bord de mer sur la Côte d’Azur",
                    caption="Côte d’Azur · un bâti construit en hauteur"),
+    # Image d’illustration générée par IA : ne pas la présenter comme une photo de chantier du cabinet
+    "scan": dict(src="assets/scanner-laser-3d-collines-nice-1146.jpg",
+                 srcset="assets/scanner-laser-3d-collines-nice-600.jpg 600w, assets/scanner-laser-3d-collines-nice-1146.jpg 1146w",
+                 modern="scanner-laser-3d-collines-nice", widths=(600, 1146), w=1146, h=864,
+                 alt="Illustration : scanner laser 3D sur trépied dans les collines de Nice, la ville et la mer en arrière-plan",
+                 caption="Illustration · un scanner laser 3D sur les hauteurs de Nice"),
 }
 
 SERVICE_PHOTOS = {

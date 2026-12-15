@@ -51,7 +51,7 @@ def org_schema():
         "areaServed": [{"@type": "AdministrativeArea", "name": "Côte d’Azur"}, {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}]
                       + [{"@type": "City", "name": n} for n, _ in ZONES],
         "hasMap": GOOGLE["url"],
-        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"}],
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": HOURS_DAYS, "opens": HOURS_OPEN, "closes": HOURS_CLOSE}],
         "founder": {"@type": "Person", "@id": PERSON_ID, "name": "Adrien Arnal", "jobTitle": "Géomètre-Expert"},
         "foundingDate": "2025",
         "vatID": "FR10992581470",
@@ -286,7 +286,7 @@ def footer_html(slug=""):
     svc = "".join(f'<li><a href="{s}.html">{esc(SERVICES[s]["nav"])}</a></li>' for p in PILLARS for s in p["pages"])
     return f"""<footer class="site-footer"><div class="wrap"><div class="footer-card">
 <div><a class="logo" href="index.html" style="display:inline-block"><img src="assets/logo.svg" alt="GE Metric Géomètre-Expert" width="80" height="84"></a>
-<address><b>GE Metric</b><span>{ADDRESS[0]}</span><span>{ADDRESS[1]} {ADDRESS[2].upper()}</span><a href="tel:{PHONE_INTL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a></address></div>
+<address><b>GE Metric</b><span>{ADDRESS[0]}</span><span>{ADDRESS[1]} {ADDRESS[2].upper()}</span><a href="tel:{PHONE_INTL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a><span>{HOURS_SHORT}</span></address></div>
 <div><p class="nav-h">Services</p><ul>{svc}</ul></div>
 <div><p class="nav-h">Cabinet</p><ul><li><a href="cabinet-adrien-arnal.html">Adrien Arnal</a></li><li><a href="geometre-expert-nice.html">Zone d’intervention</a></li><li><a href="contact.html">Contactez-nous</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a></li></ul></div>
 </div></div>
@@ -646,7 +646,7 @@ def contact_page():
 </div>
 </div>
 <aside class="answer"><div class="answer-head"><span>Coordonnées</span><span>GE Metric</span></div>
-<div class="answer-body"><dl><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}" style="user-select:all">{PHONE}</a></dd><dt>E-mail</dt><dd><a href="mailto:{EMAIL}" style="user-select:all">{EMAIL}</a></dd><dt>Adresse</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2].upper()}</dd><dt>Zone</dt><dd>Nice &amp; Côte d'Azur</dd></dl>
+<div class="answer-body"><dl><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}" style="user-select:all">{PHONE}</a></dd><dt>E-mail</dt><dd><a href="mailto:{EMAIL}" style="user-select:all">{EMAIL}</a></dd><dt>Adresse</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2].upper()}</dd><dt>Horaires</dt><dd>Du lundi au vendredi<br>8 h – 18 h</dd><dt>Zone</dt><dd>Nice &amp; Côte d'Azur</dd></dl>
 </div></aside>
 </div></section>"""
     title = "Contact et devis | GE Metric, Géomètre-Expert à Nice"
@@ -718,7 +718,7 @@ with open(os.path.join(OUT_PROD, "robots.txt"), "w", encoding="utf-8") as f:
 
 with open(os.path.join(OUT_PROD, "llms.txt"), "w", encoding="utf-8") as f:
     f.write(f"# GE Metric — Géomètre-Expert à Nice\n\n> {TAGLINE} {CABINET}\n\n")
-    f.write(f"- Géomètre-expert : Adrien Arnal (ESGT 2012, serment auprès de l’Ordre des Géomètres-Experts en mars 2020), fondateur en 2025\n- Société : SASU GE METRIC, Ordre des Géomètres-Experts n° STR_00000186, RCS 992 581 470 Nice\n- Adresse : {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}\n- Téléphone : {PHONE} · E-mail : {EMAIL}\n- Zone d’activité principale : Nice et Côte d’Azur\n- Communes desservies (liste non exhaustive) : {', '.join(n for n, _ in ZONES)}\n- Devis : {url('contact')}\n\n## Services\n\n")
+    f.write(f"- Géomètre-expert : Adrien Arnal (ESGT 2012, serment auprès de l’Ordre des Géomètres-Experts en mars 2020), fondateur en 2025\n- Société : SASU GE METRIC, Ordre des Géomètres-Experts n° STR_00000186, RCS 992 581 470 Nice\n- Adresse : {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}\n- Téléphone : {PHONE} · E-mail : {EMAIL}\n- Horaires : {HOURS.lower()}\n- Zone d’activité principale : Nice et Côte d’Azur\n- Communes desservies (liste non exhaustive) : {', '.join(n for n, _ in ZONES)}\n- Devis : {url('contact')}\n\n## Services\n\n")
     for p in PILLARS:
         f.write(f"### {p['name']}\n\n")
         for s in p["pages"]:
