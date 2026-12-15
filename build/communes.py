@@ -73,3 +73,22 @@ COMMUNES["geometre-expert-vence"] = dict(
     faq=[("Mon grand terrain peut-il être divisé ?", "Cela dépend de la zone du PLU, de l’accès, des réseaux et des risques, notamment le risque incendie. L’étude de faisabilité répond à cette question avant tout engagement."),
          ("Le débroussaillement a-t-il un lien avec mes limites ?", "Oui : l’obligation de débroussailler s’applique autour des constructions et peut déborder chez le voisin. Connaître la limite exacte évite les désaccords sur qui doit entretenir quoi.")],
 )
+
+COMMUNES["geometre-expert-menton"] = dict(
+    name="Menton", photo="riviera",
+    title="Géomètre-expert à Menton : copropriété, relevé, bornage | GE Metric",
+    desc="Géomètre-expert pour Menton : modificatif de copropriété, relevé d’architecte et scan 3D, plan topographique et bornage. Cabinet basé à Nice. 06 32 23 33 44.",
+    h1="Géomètre-expert à <em>Menton</em>",
+    lede="Anciens palaces divisés en appartements, villas en restanques, vieille ville en pente : à Menton, nous intervenons sur les copropriétés comme sur les terrains.",
+    brief=[("Urbanisme", "PLU de Menton (hors Métropole Nice Côte d’Azur)"),
+           ("Point de vigilance", "Loi Littoral, secteurs patrimoniaux, pentes"),
+           ("Missions fréquentes", "Copropriété, relevé, plan topo")],
+    context="Menton ne fait pas partie de la Métropole Nice Côte d’Azur : c’est le PLU de la commune qui s’applique, pas le PLU métropolitain. Commune littorale, elle est aussi soumise à la loi Littoral. Beaucoup d’immeubles anciens, dont des palaces de la Belle Époque, ont été divisés en appartements : leurs états descriptifs de division doivent souvent être mis à jour au moment d’une vente ou de travaux.",
+    missions=[("etat-descriptif-division-copropriete", "Mettre à jour la copropriété d’un immeuble ancien"),
+              ("releve-architecte-nice", "Relever un appartement ou une façade avant rénovation"),
+              ("plan-topographique-nice", "Relever une villa en restanques pour un permis")],
+    photo_section=("scan_balcon", "Des bâtiments en hauteur, face à la mer",
+                   "Façades, terrasses et balcons se relèvent au scanner laser 3D : tout est mesuré en une seule visite, puis exploité au bureau."),
+    faq=[("Quel PLU s’applique à Menton ?", "Le PLU de la commune de Menton, qui n’est pas couverte par le PLU métropolitain de Nice. Nous vérifions la zone et les règles de votre parcelle dès l’étude préalable."),
+         ("Intervenez-vous jusqu’à Menton depuis Nice ?", "Oui. Menton fait partie de notre zone d’intervention, et le temps de trajet est pris en compte dans le devis.")],
+)

@@ -209,12 +209,12 @@ def img_tag(key, pos=None, cls="", eager=False, sizes="(max-width: 860px) 100vw,
     st = f' style="object-position:{pos}"' if pos else ""
     img = (f'<img src="{ph["src"]}"{ss} alt="{esc(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}"'
            f' loading="{"eager" if eager else "lazy"}" decoding="async"{st}{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>')
-    return picture(ph.get("modern"), sizes, img)
+    return picture(ph.get("modern"), sizes, img, ph.get("widths", (900, 1600)))
 
-def picture(base, sizes, img):
+def picture(base, sizes, img, widths=(900, 1600)):
     """AVIF puis WebP (fichiers aux noms distincts du JPEG, compatibles avec le cache immuable), JPEG en repli."""
     if not base: return img
-    src = lambda ext: f"assets/{base}-900.{ext} 900w, assets/{base}-1600.{ext} 1600w"
+    src = lambda ext: ", ".join(f"assets/{base}-{w}.{ext} {w}w" for w in widths)
     return (f'<picture><source type="image/avif" srcset="{src("avif")}" sizes="{sizes}">'
             f'<source type="image/webp" srcset="{src("webp")}" sizes="{sizes}">{img}</picture>')
 
@@ -541,6 +541,13 @@ def zone_page():
     desc = "Géomètre-expert basé à Nice : missions à Saint-Laurent-du-Var, Cagnes-sur-Mer, Villefranche, Èze, Menton, Vence, Antibes et sur la Côte d’Azur."
     return (title, desc, ld(org_schema(), website_schema(), webpage_schema("geometre-expert-nice", title, desc, faq=faq), crumbs_schema(items)), body)
 
+def commune_photo(c):
+    """Photo facultative d’une page commune : c["photo_section"] = (clé PHOTOS, titre, texte)."""
+    if not c.get("photo_section"): return ""
+    key, title, text = c["photo_section"]
+    txt = f'<div class="sec-head" style="margin-bottom:0"><h2>{esc(title)}</h2><p>{esc(text)}</p></div>'
+    return f'<section class="section section-photo"><div class="wrap photo-stack">{txt}{figure(key, None, "photo photo-wide")}</div></section>'
+
 def commune_page(slug, c):
     items = [("Accueil", "index"), ("Zone d’intervention", "geometre-expert-nice"), (c["name"], slug)]
     dlrow = "".join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in c["brief"])
@@ -559,6 +566,7 @@ def commune_page(slug, c):
 <dl class="brief-dl">{dlrow}</dl>
 </div></div></section>
 
+{commune_photo(c)}
 <section class="section"><div class="wrap">
 <div class="sec-head rv"><h2>Les missions les plus demandées à {esc(c["name"])}</h2></div>
 <div class="cards cards-3">{missions}</div>
