@@ -1,6 +1,6 @@
 # GE Metric — site web
 
-Refonte du site de GE Metric, géomètre-expert à Nice (Nice et Côte d'Azur). Optimisé SEO / GEO, 14 pages statiques.
+Refonte du site de GE Metric, géomètre-expert à Nice (Nice et Côte d'Azur). Optimisé SEO / GEO, 18 pages statiques.
 
 ## Structure
 
@@ -47,5 +47,8 @@ La date `lastmod` du sitemap et `dateModified` des données structurées valent 
 | `/page` ou `/page/` | `/page.html` ; `/index.html` → `/` |
 
 ## À valider avec le cabinet
+
+- Prix et délais des FAQ (`build/chiffres.py`) : désactivés (`AFFICHER = False`), Damien ne veut aucun prix sur le site. Pour les réactiver un jour : `AFFICHER = True`, puis `ok=True` ligne par ligne après validation d’Adrien.
+- Pages par commune (`build/communes.py`) : contraintes locales à relire par Adrien. Chaque page doit rester réellement différente des autres.
 
 - « 14 ans de métier », « mesurées au centimètre », horaires lun.–ven. 8 h–18 h (présents seulement dans les données structurées : à aligner sur la fiche Google). Ne jamais mentionner Monaco dans les textes (choix du cabinet, photos autorisées sans légende nommant le lieu). Téléphone unique : portable 06 32 23 33 44 (celui de la fiche Google).

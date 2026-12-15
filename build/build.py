@@ -3,6 +3,8 @@ import datetime, json, os, random, sys, html as H
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 from services_short import SERVICES, SERVICE_PHOTOS, FLOW
+import chiffres
+from communes import COMMUNES
 
 OUT_PROD = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/site/dist"
 OUT_ART = sys.argv[2] if len(sys.argv) > 2 else "/home/claude/site/artifact"
@@ -341,7 +343,23 @@ def trust_html():
     return '<ul class="trust">' + "".join(f"<li>{t}</li>" for t in TRUST) + "</ul>"
 
 def faq_html(faq):
-    return '<div class="faq rv">' + "".join(f'<details><summary>{esc(q)}</summary><div class="a"><p>{esc(a)}</p></div></details>' for q, a in faq) + "</div>"
+    """faq : liste de (question, réponse) ou (question, réponse, à_confirmer)."""
+    def item(q, a, tbc=False):
+        badge = '<span class="tbc" title="Chiffres en attente de validation par le cabinet">à confirmer</span> ' if tbc else ""
+        return f'<details><summary>{esc(q)}</summary><div class="a"><p>{badge}{esc(a)}</p></div></details>'
+    return '<div class="faq rv">' + "".join(item(*e) for e in faq) + "</div>"
+
+def faq_with_prices(slug, faq):
+    """Insère la question prix + délai (build/chiffres.py) en tête de FAQ, à la place de l’ancienne question « Combien coûte… ».
+    Renvoie (faq affichée, faq des données structurées) : une ligne non validée n’entre pas dans le JSON-LD."""
+    c = chiffres.CHIFFRES.get(slug) if chiffres.AFFICHER else None
+    base = [e for e in faq if not e[0].startswith("Combien coûte")] if c else list(faq)
+    if not c:
+        return base, base
+    entry = (c["q"], chiffres.answer(c))
+    shown = [entry + ((not c["ok"]),)] + base
+    schema = ([entry] if c["ok"] else []) + base
+    return shown, schema
 
 def doc(slug, title, desc, schema, body, artifact=False, short=None):
     head = head_tags(slug, title, desc, schema, short or title)
@@ -363,6 +381,7 @@ def service_page(slug, s):
     rel = "".join(card(f"{r}.html", PILLAR[SERVICES[r]["pillar"]]["name"], SERVICES[r]["nav"], variant=["dark","red","light"][k % 3]) for k, r in enumerate(s["related"]))
     dlrow = "".join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in s["answer_dl"])
     pains = "".join(f'<details class="pain-card"><summary><span class="tag">{esc(t)}</span><span class="pain-q">{esc(h)}</span></summary><p>{esc(x)}</p></details>' for t, h, x in s["pains"])
+    faq_shown, faq_schema = faq_with_prices(slug, s["faq"])
     flow = ""
     for k, (h, x, recv) in enumerate(FLOW[slug]):
         chips = "".join(f'<li>{esc(r)}</li>' for r in recv)
@@ -394,7 +413,7 @@ def service_page(slug, s):
 
 <section class="section"><div class="wrap">
 <div class="sec-head rv"><h2>{esc(s["nav"])} : vos questions</h2></div>
-{faq_html(s["faq"])}
+{faq_html(faq_shown)}
 <div class="callout callout-inline"><h3>{esc(legal["title"])}</h3>{''.join(f"<p>{esc(x)}</p>" for x in legal["paras"])}</div>
 </div></section>
 
@@ -403,7 +422,7 @@ def service_page(slug, s):
 <div class="cards cards-3">{rel}</div>
 </div></section>
 {band(s["cta_title"], s["cta_text"], s["pillar"])}"""
-    schema = ld(org_schema(), website_schema(), webpage_schema(slug, s["title"], s["desc"], main=url(slug) + "#service", faq=s["faq"]),
+    schema = ld(org_schema(), website_schema(), webpage_schema(slug, s["title"], s["desc"], main=url(slug) + "#service", faq=faq_schema),
                 service_schema(slug, s), crumbs_schema(items))
     return s["title"], s["desc"], schema, body
 
@@ -489,7 +508,8 @@ def home_page():
 
 def zone_page():
     items = [("Accueil", "index"), ("Géomètre-expert à Nice", "geometre-expert-nice")]
-    zl = "".join(f"<li>{esc(n)}<span>{c}</span></li>" for n, c in ZONES)
+    town_pages = {c["name"]: sl for sl, c in COMMUNES.items()}
+    zl = "".join((f'<li><a href="{town_pages[n]}.html">{esc(n)}</a><span>{c}</span></li>' if n in town_pages else f"<li>{esc(n)}<span>{c}</span></li>") for n, c in ZONES)
     svc = "".join(card(f"{s}.html", p["name"], SERVICES[s]["nav"], variant=["dark","red","light","light"][k % 4]) for k, (p, s) in enumerate((p, s) for p in PILLARS for s in p["pages"]))
     faq = [("Quel PLU s’applique à Nice ?", "Le PLU métropolitain de la Métropole Nice Côte d’Azur. D’autres communes de la zone ont leur propre document : nous vérifions celui de votre parcelle."),
            ("Le déplacement est-il facturé ?", "Le devis tient compte de la localisation de la mission, notamment du temps de trajet depuis le bureau.")]
@@ -520,6 +540,54 @@ def zone_page():
     title = "Zone d’intervention : géomètre-expert autour de Nice | GE Metric"
     desc = "Géomètre-expert basé à Nice : missions à Saint-Laurent-du-Var, Cagnes-sur-Mer, Villefranche, Èze, Menton, Vence, Antibes et sur la Côte d’Azur."
     return (title, desc, ld(org_schema(), website_schema(), webpage_schema("geometre-expert-nice", title, desc, faq=faq), crumbs_schema(items)), body)
+
+def commune_photo(c):
+    """Photo facultative d’une page commune : c["photo_section"] = (clé PHOTOS, titre, texte[, cadrage object-position])."""
+    if not c.get("photo_section"): return ""
+    key, title, text, *pos = c["photo_section"]
+    txt = f'<div class="sec-head" style="margin-bottom:0"><h2>{esc(title)}</h2><p>{esc(text)}</p></div>'
+    return f'<section class="section section-photo"><div class="wrap photo-stack">{txt}{figure(key, pos[0] if pos else None, "photo photo-wide")}</div></section>'
+
+def commune_page(slug, c):
+    items = [("Accueil", "index"), ("Zone d’intervention", "geometre-expert-nice"), (c["name"], slug)]
+    dlrow = "".join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in c["brief"])
+    missions = "".join(card(f"{s}.html", PILLAR[SERVICES[s]["pillar"]]["name"], SERVICES[s]["nav"], sub, variant=["dark", "red", "light"][k % 3]) for k, (s, sub) in enumerate(c["missions"]))
+    others = "".join(f'<li><a href="{sl}.html">{esc(o["name"])}</a></li>' for sl, o in COMMUNES.items() if sl != slug)
+    body = f"""{crumbs_html(items)}
+<section class="hero"><div class="wrap"><div class="panel hero-copy">
+<span class="eyebrow">Zone d’intervention · Alpes-Maritimes</span>
+<h1>{c["h1"]}</h1>
+<p class="lede">{esc(c["lede"])}</p>
+<div class="cta-row"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="btn btn-line" href="tel:{PHONE_INTL}" data-cta="hero-phone">{ICON_PHONE}{PHONE}</a></div>
+</div></div></section>
+
+<section class="brief-wrap" aria-labelledby="enbref"><div class="wrap"><div class="brief brief-grid rv">
+<p class="brief-text"><b id="enbref">À {esc(c["name"])}.</b> {esc(c["context"])}</p>
+<dl class="brief-dl">{dlrow}</dl>
+</div></div></section>
+
+{commune_photo(c)}
+<section class="section"><div class="wrap">
+<div class="sec-head rv"><h2>Les missions les plus demandées à {esc(c["name"])}</h2></div>
+<div class="cards cards-3">{missions}</div>
+<p class="cta-note" style="margin-top:1rem"><a href="geometre-expert-nice.html">Toutes nos missions et communes desservies →</a></p>
+</div></section>
+
+<section class="section section-alt"><div class="wrap">
+<div class="sec-head rv"><h2>Vos questions</h2></div>
+{faq_html(c["faq"])}
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="sec-head rv"><h2>Nous intervenons aussi à</h2></div>
+<ul class="zones rv">{others}<li><a href="geometre-expert-nice.html">Nice</a></li></ul>
+</div></section>
+{band(f"Un projet à {c['name']} ?", "Indiquez l’adresse du bien : nous vous rappelons avec un devis.")}"""
+    area = {"@type": "City", "name": c["name"], "containedInPlace": {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}}
+    svc = {"@type": "Service", "@id": url(slug) + "#service", "name": f"Géomètre-expert à {c['name']}", "serviceType": "Géomètre-expert",
+           "provider": {"@id": ORG_ID}, "areaServed": area, "url": url(slug)}
+    schema = ld(org_schema(), website_schema(), webpage_schema(slug, c["title"], c["desc"], main=url(slug) + "#service", faq=c["faq"]), svc, crumbs_schema(items))
+    return c["title"], c["desc"], schema, body
 
 def cabinet_page():
     items = [("Accueil", "index"), ("Le cabinet", "cabinet-adrien-arnal")]
@@ -598,6 +666,7 @@ def build(out, artifact):
     pages = {"index": home_page(), "geometre-expert-nice": zone_page(), "cabinet-adrien-arnal": cabinet_page(),
              "contact": contact_page(), "mentions-legales": legal_page()}
     for sl, s in SERVICES.items(): pages[sl] = service_page(sl, s)
+    for sl, c in COMMUNES.items(): pages[sl] = commune_page(sl, c)
     for sl, (t, d, sc, b) in pages.items():
         with open(os.path.join(out, sl + ".html"), "w", encoding="utf-8") as f:
             f.write(doc(sl, t, d, sc, b, artifact=artifact))
@@ -653,8 +722,14 @@ with open(os.path.join(OUT_PROD, "llms.txt"), "w", encoding="utf-8") as f:
     for p in PILLARS:
         f.write(f"### {p['name']}\n\n")
         for s in p["pages"]:
-            f.write(f"- [{SERVICES[s]['nav']}]({url(s)}) : {SERVICES[s]['answer']}\n")
+            c = chiffres.CHIFFRES.get(s) if chiffres.AFFICHER else None
+            extra = f" {chiffres.answer(c)}" if c and c["ok"] else ""
+            f.write(f"- [{SERVICES[s]['nav']}]({url(s)}) : {SERVICES[s]['answer']}{extra}\n")
         f.write("\n")
+    f.write("## Pages par commune\n\n")
+    for sl, c in COMMUNES.items():
+        f.write(f"- [Géomètre-expert à {c['name']}]({url(sl)}) : {c['context']}\n")
+    f.write("\n")
     f.write("## Questions fréquentes\n\n")
     for q, a in HOME_FAQ:
         f.write(f"- **{q}** {a}\n")
