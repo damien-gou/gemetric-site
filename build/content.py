@@ -442,6 +442,12 @@ PHOTOS = {
     "riviera": dict(src="assets/riviera-cote-azur.jpg", srcset=None, w=563, h=750,
                    alt="Immeubles en bord de mer sur la Côte d’Azur",
                    caption="Côte d’Azur · un bâti construit en hauteur"),
+    # Image d’illustration générée par IA : ne pas la présenter comme une photo de chantier du cabinet
+    "scan": dict(src="assets/scanner-laser-3d-collines-nice-1146.jpg",
+                 srcset="assets/scanner-laser-3d-collines-nice-600.jpg 600w, assets/scanner-laser-3d-collines-nice-1146.jpg 1146w",
+                 modern="scanner-laser-3d-collines-nice", widths=(600, 1146), w=1146, h=864,
+                 alt="Illustration : scanner laser 3D sur trépied dans les collines de Nice, la ville et la mer en arrière-plan",
+                 caption="Illustration · un scanner laser 3D sur les hauteurs de Nice"),
 }
 
 SERVICE_PHOTOS = {

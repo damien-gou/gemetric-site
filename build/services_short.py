@@ -308,6 +308,8 @@ SERVICE_PHOTOS = {
         "Divisés, réunis ou surélevés : les immeubles anciens de Nice se régularisent souvent au moment de la vente."),
     "releve-architecte-nice": ("port", None, "Façades anciennes, plans introuvables",
         "Le relevé donne à l’architecte une base mesurée, pièce par pièce."),
+    "scan-3d-nuage-de-points": ("scan", "50% 62%", "Du salon au jardin en restanques",
+        "Le scanner tourne sur lui-même et enregistre tout ce qu’il voit : murs, façades, terrain, végétation. Quelques stations suffisent à couvrir une maison et ses abords."),
     "division-en-volumes": ("riviera", None, "Là où la ville se construit en hauteur",
         "Logements, commerces et parkings superposés, chacun avec ses limites en plan et en altitude."),
 }

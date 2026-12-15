@@ -207,12 +207,12 @@ def img_tag(key, pos=None, cls="", eager=False, sizes="(max-width: 860px) 100vw,
     st = f' style="object-position:{pos}"' if pos else ""
     img = (f'<img src="{ph["src"]}"{ss} alt="{esc(ph["alt"])}" width="{ph["w"]}" height="{ph["h"]}"'
            f' loading="{"eager" if eager else "lazy"}" decoding="async"{st}{(" class=" + chr(34) + cls + chr(34)) if cls else ""}>')
-    return picture(ph.get("modern"), sizes, img)
+    return picture(ph.get("modern"), sizes, img, ph.get("widths", (900, 1600)))
 
-def picture(base, sizes, img):
+def picture(base, sizes, img, widths=(900, 1600)):
     """AVIF puis WebP (fichiers aux noms distincts du JPEG, compatibles avec le cache immuable), JPEG en repli."""
     if not base: return img
-    src = lambda ext: f"assets/{base}-900.{ext} 900w, assets/{base}-1600.{ext} 1600w"
+    src = lambda ext: ", ".join(f"assets/{base}-{w}.{ext} {w}w" for w in widths)
     return (f'<picture><source type="image/avif" srcset="{src("avif")}" sizes="{sizes}">'
             f'<source type="image/webp" srcset="{src("webp")}" sizes="{sizes}">{img}</picture>')
 
