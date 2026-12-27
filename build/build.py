@@ -277,7 +277,7 @@ def nav_html(slug=""):
     return f"""<header class="site-header"><div class="wrap"><div class="header-pill">
 <a class="logo" href="index.html" aria-label="GE Metric, accueil"><img src="assets/logo.svg" alt="GE Metric Géomètre-Expert" width="62" height="64"></a>
 <nav class="nav" aria-label="Navigation principale">
-<details class="dd"><summary>Services</summary><div class="dd-panel">{''.join(cols)}</div></details>
+<details class="dd"><summary>Services<span class="dd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary><div class="dd-panel">{''.join(cols)}</div></details>
 <a href="geometre-expert-nice.html">Zone d’intervention</a>
 <a href="cabinet-adrien-arnal.html">Le cabinet</a>
 <a href="contact.html">Contact</a>
