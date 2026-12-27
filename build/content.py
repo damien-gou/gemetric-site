@@ -489,6 +489,7 @@ SERVICE_PHOTOS = {
 GOOGLE = dict(
     rating="5,0", rating_num=5.0, count=3,
     url="https://www.google.com/maps/place/?q=place_id:ChIJZTFscd3PzRIRuPmeCSSNZ4M",
+    lat=43.7364497, lng=7.2402261,  # position de la fiche Google Maps, relevée le 2026-12-27
     write_url="https://search.google.com/local/writereview?placeid=ChIJZTFscd3PzRIRuPmeCSSNZ4M",
     reviews=[
         ("Thomas O.", "Projet urgent", "J’avais une urgence sur un projet et j’ai contacté Adrien. Il a été très réactif et très détaillé dans son travail. Merci beaucoup pour le temps que tu as passé chez moi."),
