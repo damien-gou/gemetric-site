@@ -14,11 +14,11 @@ HOURS_SHORT = "Lun.–ven., 8 h–18 h"
 LINKEDIN = "https://www.linkedin.com/in/adrien-arnal-1a89b749"
 # Lien WhatsApp vers le portable du cabinet, avec un début de message prérempli.
 WHATSAPP = f"https://wa.me/{PHONE_INTL.lstrip('+')}?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20gemetric.fr%20au%20sujet%20de%20mon%20projet%20%3A%20"
-# Parcours d’Adrien affiché sur l’accueil : uniquement des faits repris de BIO.
+# Repères sur Adrien affichés sur l’accueil (icône, titre, détail) : uniquement des faits repris de BIO.
 PARCOURS = [
-    ("2012", "Diplômé de l’ESGT", "L’École Supérieure des Géomètres et Topographes, puis plusieurs cabinets de géomètre."),
-    ("2020", "Géomètre-expert assermenté", "Il prête serment auprès de l’Ordre des Géomètres-Experts."),
-    ("2025", "Fondateur de GE Metric", "Son cabinet indépendant à Nice, pour les particuliers et les professionnels."),
+    ("diplome", "Diplômé de l’ESGT", "École Supérieure des Géomètres et Topographes"),
+    ("serment", "Géomètre-expert assermenté", "Serment prêté auprès de l’Ordre des Géomètres-Experts"),
+    ("cabinet", "Fondateur de GE Metric", "Cabinet indépendant à Nice, pour les particuliers et les professionnels"),
 ]
 
 # VERBATIM
