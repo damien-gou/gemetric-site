@@ -388,6 +388,10 @@ def service_page(slug, s):
     dlrow = "".join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in s["answer_dl"])
     pains = "".join(f'<details class="pain-card"><summary><span class="tag">{esc(t)}</span><span class="pain-q">{esc(h)}</span></summary><p>{esc(x)}</p></details>' for t, h, x in s["pains"])
     faq_shown, faq_schema = faq_with_prices(slug, s["faq"])
+    # Titres propres à la page (services_short.py) ; sans eux, la page garde les titres communs
+    pains_intro = f'<p>{esc(s["pains_intro"])}</p>' if s.get("pains_intro") else ""
+    steps_head = (f'<h2>{esc(s["steps_title"])}</h2><p>Quatre étapes. Ce que vous recevez est marqué d’un ✓.</p>'
+                  if s.get("steps_title") else "<h2>Les étapes, et ce que vous recevez</h2>")
     flow = ""
     for k, (h, x, recv) in enumerate(FLOW[slug]):
         chips = "".join(f'<li>{esc(r)}</li>' for r in recv)
@@ -408,12 +412,12 @@ def service_page(slug, s):
 </div></div></section>
 
 <section class="section"><div class="wrap">
-<div class="sec-head rv"><h2>{esc(s["pains_title"])}</h2></div>
+<div class="sec-head rv"><h2>{esc(s["pains_title"])}</h2>{pains_intro}</div>
 <div class="pain-grid rv-group pains-{3 if len(s["pains"])==3 else 2}">{pains}</div>
 </div></section>
 {terrain_section(slug)}
 <section class="section section-alt"><div class="wrap">
-<div class="sec-head rv"><h2>Les étapes, et ce que vous recevez</h2></div>
+<div class="sec-head rv">{steps_head}</div>
 <ol class="flow rv-group">{flow}</ol>
 </div></section>
 
@@ -481,7 +485,7 @@ def home_page():
 
 {reviews_html()}
 <section class="section" id="projet"><div class="wrap">
-<div class="sec-head rv"><h2>Votre situation n’est pas dans la liste ?</h2></div>
+<div class="sec-head rv"><h2>Nos prestations de géomètre-expert à Nice</h2><p>Bornage, division, topographie, copropriété, relevé : partez de votre situation.</p></div>
 <div class="cards cards-4">{router}</div>
 </div></section>
 
@@ -503,17 +507,17 @@ def home_page():
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="sec-head rv"><h2>Faire appel à un géomètre-expert</h2></div>
+<div class="sec-head rv"><h2>Faire appel à un <span class="nw">géomètre-expert</span> : vos questions</h2></div>
 {faq_html(HOME_FAQ)}
 </div></section>
-{band("Un projet à nous confier ?", "Décrivez-le avec l’adresse du bien : nous revenons vers vous avec un devis.")}"""
+{band("Un devis de géomètre à Nice ?", "Décrivez votre projet avec l’adresse du bien : nous revenons vers vous avec un devis.")}"""
     title = "Géomètre-Expert à Nice et sur la Côte d’Azur | GE Metric"
     desc = "GE Metric, géomètre-expert à Nice : bornage, division parcellaire, topographie, copropriété, relevé d’architecte et scan 3D sur la Côte d’Azur. 06 32 23 33 44."
     schema = ld(org_schema(), person_schema(), website_schema(), webpage_schema("index", title, desc, crumbs=False, faq=HOME_FAQ))
     return title, desc, schema, body
 
 def zone_page():
-    items = [("Accueil", "index"), ("Géomètre-expert à Nice", "geometre-expert-nice")]
+    items = [("Accueil", "index"), ("Zone d’intervention", "geometre-expert-nice")]
     town_pages = {c["name"]: sl for sl, c in COMMUNES.items()}
     zl = "".join((f'<li><a href="{town_pages[n]}.html">{esc(n)}</a><span>{c}</span></li>' if n in town_pages else f"<li>{esc(n)}<span>{c}</span></li>") for n, c in ZONES)
     svc = "".join(card(f"{s}.html", p["name"], SERVICES[s]["nav"], variant=["dark","red","light","light"][k % 4]) for k, (p, s) in enumerate((p, s) for p in PILLARS for s in p["pages"]))
@@ -524,7 +528,7 @@ def zone_page():
 {picture("nice-baie-des-anges", "100vw", '<img class="hero-photo-img" src="assets/nice-baie-des-anges-1600.jpg" srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w" sizes="100vw" alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château" width="1600" height="1067" fetchpriority="high" decoding="async">')}
 <div class="wrap hero-photo-inner">
 <div class="hero-copy"><span class="eyebrow">Zone d’intervention</span>
-<h1>Géomètre-expert à <em>Nice</em> et dans les communes voisines</h1>
+<h1>Géomètre-expert autour de <em>Nice</em> : nos communes d’intervention</h1>
 <p class="lede">Un cabinet local, qui connaît les pentes, les restanques et les règles d’urbanisme de la Riviera.</p>
 <div class="cta-row"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}" data-cta="hero-phone">{ICON_PHONE}{PHONE}</a></div>
 <p class="hero-addr">GE Metric · {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}</p>
@@ -544,7 +548,7 @@ def zone_page():
 <section class="section"><div class="wrap"><div class="sec-head rv"><h2>Questions fréquentes</h2></div>{faq_html(faq)}</div></section>
 {band("Un projet sur la Côte d’Azur ?", "Indiquez l’adresse du bien : nous vous rappelons.")}"""
     title = "Zone d’intervention : géomètre-expert autour de Nice | GE Metric"
-    desc = "Géomètre-expert basé à Nice : missions à Saint-Laurent-du-Var, Cagnes-sur-Mer, Villefranche, Èze, Menton, Vence, Antibes et sur la Côte d’Azur."
+    desc = "Géomètre-expert basé à Nice : missions à Saint-Laurent-du-Var, Cagnes-sur-Mer, Villefranche, Èze, Menton, Vence, Antibes, Cannes, Mandelieu et sur la Côte d’Azur."
     return (title, desc, ld(org_schema(), website_schema(), webpage_schema("geometre-expert-nice", title, desc, faq=faq), crumbs_schema(items)), body)
 
 def commune_photo(c):
@@ -580,7 +584,7 @@ def commune_page(slug, c):
 </div></section>
 
 <section class="section section-alt"><div class="wrap">
-<div class="sec-head rv"><h2>Vos questions</h2></div>
+<div class="sec-head rv"><h2>Géomètre à {esc(c["name"])} : vos questions</h2></div>
 {faq_html(c["faq"])}
 </div></section>
 
@@ -606,11 +610,11 @@ def cabinet_page():
 <div class="cta-row"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="btn btn-white" href="{LINKEDIN}" target="_blank" rel="noopener">Profil LinkedIn</a></div>
 </div></div></div></section>
 <section class="section"><div class="wrap split">
-<div><div class="sec-head rv"><h2>GE Metric</h2><p>{esc(CABINET)}</p></div>{figure("port", None, "photo photo-card photo-card-tall", sizes="(max-width: 860px) 100vw, 560px")}</div>
+<div><div class="sec-head rv"><h2>GE Metric, cabinet de géomètre-expert à Nice</h2><p>{esc(CABINET)}</p></div>{figure("port", None, "photo photo-card photo-card-tall", sizes="(max-width: 860px) 100vw, 560px")}</div>
 <dl class="nap">
 <div><dt>Société</dt><dd>SASU GE METRIC, Société de Géomètres-Experts au capital de 5 000 euros</dd></div>
 <div><dt>Ordre</dt><dd>Inscrite à l’Ordre des Géomètres-Experts sous le numéro STR_00000186 depuis le 16/10/2025</dd></div>
-<div><dt>Siège</dt><dd>{ADDRESS[0]} – {ADDRESS[1]} {ADDRESS[2].upper()}</dd></div>
+<div><dt>Bureau</dt><dd>{ADDRESS[0]} – {ADDRESS[1]} {ADDRESS[2].upper()}<br>{HOURS}</dd></div>
 <div><dt>Assurance</dt><dd>Responsabilité civile professionnelle et décennale : MMA IARD Assurances Mutuelles / MMA IARD, par le courtier SOPHIASSUR</dd></div>
 <div><dt>RCS</dt><dd>992 581 470 NICE – SIRET 992 581 470 00018</dd></div>
 </dl></div></section>
@@ -626,7 +630,7 @@ def contact_page():
     opts = "".join(f'<option data-key="{p["key"]}" value="{esc(p["option"])}">{esc(p["option"])}</option>' for p in PILLARS)
     body = f"""{crumbs_html(items)}
 <section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy contact-copy"><span class="eyebrow">Demander un devis</span><h1>Contactez votre géomètre-expert à Nice</h1>
+<div class="hero-copy contact-copy"><span class="eyebrow">Contact</span><h1>Devis de <span class="nw">géomètre-expert</span> <span class="nw">à Nice</span></h1>
 <p class="lede">Décrivez votre projet et l’adresse du bien : nous revenons vers vous avec un devis.</p>
 <form class="form" id="devis-form" action="devis.php" method="post" novalidate>
 <div class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
@@ -654,9 +658,13 @@ def contact_page():
 <aside class="answer"><div class="answer-head"><span>Coordonnées</span><span>GE Metric</span></div>
 <div class="answer-body"><dl><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}" style="user-select:all">{PHONE}</a></dd><dt>E-mail</dt><dd><a href="mailto:{EMAIL}" style="user-select:all">{EMAIL}</a></dd><dt>Adresse</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2].upper()}</dd><dt>Horaires</dt><dd>Du lundi au vendredi<br>8 h – 18 h</dd><dt>Zone</dt><dd>Nice &amp; Côte d'Azur</dd></dl>
 </div></aside>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="sec-head rv"><h2>Votre devis : ce qu’il faut savoir</h2></div>
+{faq_html(CONTACT_FAQ)}
 </div></section>"""
-    title = "Contact et devis | GE Metric, Géomètre-Expert à Nice"
-    desc = "Contactez GE Metric, géomètre-expert à Nice : 06 32 23 33 44, contact@gemetric.fr, 142 avenue de la Clua 06100 Nice. Demande de devis en ligne."
+    title = "Devis de géomètre-expert à Nice | Contact GE Metric"
+    desc = "Demandez un devis à GE Metric, géomètre-expert à Nice : bornage, division, plan topographique, copropriété. Formulaire en ligne ou 06 32 23 33 44."
     return (title, desc, ld(org_schema(), website_schema(), webpage_schema("contact", title, desc, kind="ContactPage"), crumbs_schema(items)), body)
 
 def legal_page():
