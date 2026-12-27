@@ -209,7 +209,7 @@ SERVICES["nivellement-nice"] = dict(
          ("Faut-il des altitudes NGF ou un repère local ?", "Un repère local peut suffire pour un petit aménagement. Le NGF devient utile dès que plusieurs intervenants partagent les plans, ou qu’un règlement fixe une altitude."),
          ("Quelle est la précision d’un nivellement ?", "Elle dépend de la méthode, de l’instrument et du terrain. Dites-nous à quoi serviront les mesures : la précision se choisit en fonction de cet usage."),
          ("Combien coûte un nivellement ?", "Selon le nombre de points, la surface, la pente, la végétation et l’accès. Devis au cas par cas."),
-         ("Intervenez-vous en dehors de Nice ?", "Oui, sur la Côte d’Azur, notamment à Saint-Laurent-du-Var, Cagnes-sur-Mer, Villefranche-sur-Mer, Vence et Menton.")],
+         ("Intervenez-vous en dehors de Nice ?", "Oui, sur la Côte d’Azur, notamment à Saint-Laurent-du-Var, Cagnes-sur-Mer, Vence, Cannes, Mandelieu-la-Napoule et Menton.")],
     related=["plan-topographique-nice", "implantation-construction", "scan-3d-nuage-de-points"],
     cta_title="Demandez votre devis de nivellement",
     cta_text="Indiquez l’adresse du terrain et votre projet. Nous revenons vers vous avec un devis.",
