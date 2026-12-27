@@ -8,6 +8,33 @@
     if(e.key!=='Escape') return;
     document.querySelectorAll('details.dd[open],details.menu-btn[open]').forEach(function(d){ d.removeAttribute('open'); var s=d.querySelector('summary'); if(s) s.focus(); });
   });
+  // Menu Services : s'ouvre au survol de la souris ; au doigt et au clavier, il reste au clic
+  var dd=document.querySelector('details.dd');
+  if(dd){
+    var ddSum=dd.querySelector('summary'), ddTimer, ddMouse=false, ddPointer='';
+    dd.addEventListener('pointerenter',function(e){
+      if(e.pointerType!=='mouse') return;
+      clearTimeout(ddTimer);
+      if(!dd.open) ddTimer=setTimeout(function(){ ddMouse=true; dd.open=true; },80);
+    });
+    dd.addEventListener('pointerleave',function(e){
+      if(e.pointerType!=='mouse') return;
+      clearTimeout(ddTimer);
+      // Ouvert au clavier, ou focus dans la liste : la souris ne le referme pas
+      ddTimer=setTimeout(function(){
+        var a=document.activeElement;
+        if(ddMouse && !(a!==ddSum && dd.contains(a))) dd.open=false;
+      },220);
+    });
+    ddSum.addEventListener('pointerdown',function(e){ ddPointer=e.pointerType; });
+    // Un clic de souris ne doit pas refermer ce que le survol vient d'ouvrir (detail vaut 0 au clavier)
+    ddSum.addEventListener('click',function(e){
+      if(!e.detail || ddPointer!=='mouse') return;
+      e.preventDefault(); clearTimeout(ddTimer); ddMouse=true; dd.open=true;
+    });
+    dd.addEventListener('toggle',function(){ if(!dd.open) ddMouse=false; });
+    window.addEventListener('pageshow',function(e){ if(e.persisted) dd.open=false; });
+  }
   // Menu mobile : fige la page pendant l'ouverture
   var mb=document.querySelector('details.menu-btn');
   if(mb) mb.addEventListener('toggle',function(){ document.documentElement.classList.toggle('menu-open', mb.open); });
