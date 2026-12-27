@@ -96,10 +96,14 @@ $adresse = $ligne($champ('adresse', 250));
 $delai   = $ligne($champ('delai', 60)) ?: 'Non précisée';
 $message = $champ('message', 5000);
 
-if ($nom === '' || $tel === '' || $email === '') {
-    repondre(false, 'Merci de renseigner votre nom, votre téléphone et votre e-mail.', 422);
+// Un seul moyen de contact suffit ; sans e-mail, le téléphone doit compter au moins 8 chiffres
+if ($nom === '' || ($tel === '' && $email === '')) {
+    repondre(false, 'Merci de renseigner votre nom et un téléphone ou un e-mail.', 422);
 }
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if ($email === '' && strlen(preg_replace('/\D/', '', $tel)) < 8) {
+    repondre(false, 'Le numéro de téléphone semble incomplet.', 422);
+}
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     repondre(false, 'L’adresse e-mail semble incorrecte.', 422);
 }
 if (preg_match_all('#https?://#i', $message) > 3) {
@@ -141,21 +145,25 @@ $ecrireCompteur($fichierGlobal, $global);
 
 // Message
 $date = date('d/m/Y H:i');
+$emailAffiche = $email !== '' ? $email : 'Non renseigné';
+$telAffiche   = $tel !== '' ? $tel : 'Non renseigné';
+$consigne     = $email !== '' ? 'Répondez directement à cet e-mail pour écrire au client.'
+                              : "Le client n’a pas laissé d’e-mail : rappelez-le au $tel (une réponse à ce message ne lui parviendrait pas).";
 $corps = "Nouvelle demande de devis reçue par le site gemetric.fr le $date\n\n"
-       . "Nom : $nom\nE-mail : $email\nTéléphone : $tel\n"
+       . "Nom : $nom\nE-mail : $emailAffiche\nTéléphone : $telAffiche\n"
        . "Besoin : $service\nAdresse du bien : $adresse\nÉchéance : $delai\n\n"
        . "Message :\n$message\n\n"
-       . "-- \nRépondez directement à cet e-mail pour écrire au client.\n";
+       . "-- \n$consigne\n";
 
 $sujet = '=?UTF-8?B?' . base64_encode("Demande de devis — $serviceObjet — $nom") . '?=';
 $entetes = [
     'From: =?UTF-8?B?' . base64_encode('Site GE Metric') . '?= <' . EXPEDITEUR . '>',
-    'Reply-To: ' . $email,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
     'X-Mailer: gemetric.fr',
 ];
+if ($email !== '') { $entetes[] = 'Reply-To: ' . $email; }
 
 // Journal hors du dossier public (../devis-demandes/), lisible seulement par le compte d'hébergement
 if (!is_dir($dossierJournal)) { @mkdir($dossierJournal, 0700, true); }
