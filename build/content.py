@@ -484,15 +484,23 @@ SERVICE_PHOTOS = {
 }
 
 # ---------------------------------------------------------------------------
-# Avis Google (fiche « GE Metric - Géomètre-Expert », relevés le 6 décembre 2026, textes d'origine)
+# Avis Google (fiche « GE Metric - Géomètre-Expert », relevés le 27 décembre 2026, textes d'origine)
+# count = total affiché par Google. L'avis de Damien G. (réalisateur du site) est compté mais pas repris ici.
+# rows = les deux lignes du nuage défilant, dans l'ordre d'affichage.
 # ---------------------------------------------------------------------------
 GOOGLE = dict(
-    rating="5,0", rating_num=5.0, count=3,
+    rating="5,0", rating_num=5.0, count=6,
     url="https://www.google.com/maps/place/?q=place_id:ChIJZTFscd3PzRIRuPmeCSSNZ4M",
     write_url="https://search.google.com/local/writereview?placeid=ChIJZTFscd3PzRIRuPmeCSSNZ4M",
-    reviews=[
-        ("Thomas O.", "Projet urgent", "J’avais une urgence sur un projet et j’ai contacté Adrien. Il a été très réactif et très détaillé dans son travail. Merci beaucoup pour le temps que tu as passé chez moi."),
-        ("Sylvain M.", "Copropriété", "GE METRIC est intervenu dans ma copropriété et je recommande chaudement. Très professionnel et réactif ! Merci beaucoup !"),
-        ("Mathieu M.", "Local Guide", "Excellent géomètre-expert je recommande"),
+    rows=[
+        [
+            ("Thomas O.", "Projet urgent", "J’avais une urgence sur un projet et j’ai contacté Adrien. Il a été très réactif et très détaillé dans son travail. Merci beaucoup pour le temps que tu as passé chez moi."),
+            ("Mathieu M.", "Local Guide", "Excellent géomètre-expert je recommande"),
+            ("Cedric R.", "Local Guide", "Excellent professionnel je recommande Adrien.. 👌"),
+        ],
+        [
+            ("Sylvain M.", "Copropriété", "GE METRIC est intervenu dans ma copropriété et je recommande chaudement. Très professionnel et réactif ! Merci beaucoup !"),
+            ("Maxime A.", "État descriptif de division", "EDD. réalisé avec beaucoup de professionnalisme et dans un délai express Je recommande vivement ce jeune professionnel par ailleurs très agréable et à l’écoute"),
+        ],
     ],
 )

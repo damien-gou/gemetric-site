@@ -520,20 +520,38 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .rev-links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:.6rem}
 .rev-write{font-size:.88rem;font-weight:600;color:var(--on-dark);text-underline-offset:3px}
 .rev-write:hover{color:#FF6B70}
-.rev-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.rev-card{margin:0;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);padding:1.4rem;display:flex;flex-direction:column;gap:.9rem}
-.rev-card blockquote{margin:0;flex:1;font-size:1rem;line-height:1.55;color:var(--ink);letter-spacing:-.005em}
-.rev-card figcaption{display:flex;align-items:center;gap:.7rem;padding-top:.9rem;border-top:1px solid var(--rule)}
-.rev-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--red-fill);color:var(--on-red);font-weight:700;flex:none}
-.rev-card figcaption b{display:block;font-size:.92rem}
-.rev-card figcaption small{font-size:.76rem;color:var(--ink-3)}
+/* nuage d'avis : deux lignes qui défilent en sens inverse, cartes de tailles différentes */
+.rev-list{display:grid;gap:14px;align-content:center;min-width:0}
+.rev-row{overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+.rev-track{display:flex;width:max-content;min-width:100%}
+.rev-set{display:flex;align-items:center;gap:14px;padding-right:14px;flex:none}
+.rev-card{margin:0;width:min(420px,78vw);flex:none;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);padding:1.15rem 1.3rem;display:grid;gap:.65rem}
+.rev-short{width:min(270px,70vw)}
+.rev-card blockquote{margin:0;font-size:.97rem;line-height:1.5;color:var(--ink);letter-spacing:-.005em}
+.rev-card figcaption{display:flex;align-items:center;gap:.65rem}
+.rev-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--red-fill);color:var(--on-red);font-weight:700;flex:none}
+.rev-card figcaption b{display:block;font-size:.9rem;line-height:1.3}
+.rev-card figcaption small{display:block;font-size:.76rem;line-height:1.3;color:var(--ink-3)}
+@keyframes revscroll{to{transform:translateX(-50%)}}
+.rev-run .rev-track{animation:revscroll 48s linear infinite}
+.rev-run .rev-row:nth-child(2) .rev-track{animation-direction:reverse}
+.rev-paused .rev-track{animation-play-state:paused}
+@media (hover:hover){.rev-list:hover .rev-track{animation-play-state:paused}}
+.rev-pause{position:absolute;top:1.1rem;right:1.1rem;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:none;border:1px solid rgba(255,255,255,.28);color:var(--on-dark);cursor:pointer;transition:background .25s var(--ease)}
+.rev-pause:hover{background:rgba(255,255,255,.12)}
+.rev-pause svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rev-pause .i-play{display:none}
+.rev-pause.is-paused .i-play{display:inline}.rev-pause.is-paused .i-pause{display:none}
+/* sans animation (mouvement réduit ou JavaScript coupé) : tous les avis visibles, rien ne bouge */
+@media (prefers-reduced-motion:reduce){.rev-row{-webkit-mask-image:none;mask-image:none}.rev-track{width:auto}.rev-set{flex:1 1 auto;min-width:0;flex-wrap:wrap;padding-right:0}.rev-card{flex:1 1 auto}}
+@media (scripting:none){.rev-row{-webkit-mask-image:none;mask-image:none}.rev-track{width:auto}.rev-set{flex:1 1 auto;min-width:0;flex-wrap:wrap;padding-right:0}.rev-card{flex:1 1 auto}}
 @media (max-width:1020px){.reviews-grid{grid-template-columns:1fr}.rev-score{grid-template-columns:auto 1fr;column-gap:1.5rem;align-items:center}.rev-kicker,.rev-count,.rev-links{grid-column:1/-1}}
-@media (max-width:760px){.rev-list{grid-template-columns:1fr}.rev-score{grid-template-columns:1fr}}
+@media (max-width:760px){.rev-score{grid-template-columns:1fr}}
 /* étoiles qui s'allument une à une */
 @keyframes starpop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.25)}100%{transform:none}}
 .js .rev-score.in .stars svg,.js .rev-list.in .stars svg{animation:starpop .5s var(--ease) both}
 .js .stars svg:nth-child(2){animation-delay:.08s}.js .stars svg:nth-child(3){animation-delay:.16s}.js .stars svg:nth-child(4){animation-delay:.24s}.js .stars svg:nth-child(5){animation-delay:.32s}
-.js .rev-list.in .rev-card:nth-child(2) .stars svg{animation-delay:calc(.2s + var(--d,0s))}
+
 
 /* H1 des pages services : mot-clé (pastille) + accroche, dans un seul titre */
 .h1-lp{display:grid;gap:1.4rem;justify-items:start}

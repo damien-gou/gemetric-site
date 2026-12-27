@@ -313,11 +313,15 @@ STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6
 def reviews_html():
     g = GOOGLE
     stars = f'<span class="stars" role="img" aria-label="Note {g["rating"]} sur 5">' + STAR * 5 + '</span>'
-    cards = "".join(
-        f'<figure class="rev-card"><span class="stars stars-sm" aria-hidden="true">{STAR * 5}</span>'
-        f'<blockquote>« {esc(t)} »</blockquote>'
-        f'<figcaption><span class="rev-av" aria-hidden="true">{esc(n[0])}</span><span><b>{esc(n)}</b><small>{esc(tag)} · Avis Google</small></span></figcaption></figure>'
-        for n, tag, t in g["reviews"])
+    def rev_card(n, tag, t):
+        size = " rev-short" if len(t) < 70 else ""
+        return (f'<figure class="rev-card{size}"><span class="stars stars-sm" aria-hidden="true">{STAR * 5}</span>'
+                f'<blockquote>« {esc(t)} »</blockquote>'
+                f'<figcaption><span class="rev-av" aria-hidden="true">{esc(n[0])}</span><span><b>{esc(n)}</b><small>{esc(tag)} · Avis Google</small></span></figcaption></figure>')
+    # Chaque ligne défile en boucle : site.js duplique .rev-set (une seule copie dans le HTML)
+    rows = "".join(
+        f'<div class="rev-row"><div class="rev-track"><div class="rev-set">{"".join(rev_card(*r) for r in row)}</div></div></div>'
+        for row in g["rows"])
     return f"""<section class="reviews" aria-labelledby="avis-titre"><div class="wrap reviews-grid">
 <div class="rev-score rv">
 <p class="rev-kicker" id="avis-titre">Avis clients Google</p>
@@ -325,8 +329,9 @@ def reviews_html():
 {stars}
 <p class="rev-count">Note moyenne des {g["count"]} avis publiés sur la fiche Google du cabinet.</p>
 <div class="rev-links"><a class="btn btn-white btn-sm" href="{g["url"]}" target="_blank" rel="noopener" data-cta="reviews-google">Voir les avis {ICON_ARROW}</a><a class="rev-write" href="{g["write_url"]}" target="_blank" rel="noopener">Laisser un avis</a></div>
+<button class="rev-pause" type="button" aria-label="Mettre en pause le défilement des avis" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
 </div>
-<div class="rev-list rv-group">{cards}</div>
+<div class="rev-list rv-group">{rows}</div>
 </div></section>
 """
 
