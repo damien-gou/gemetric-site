@@ -428,11 +428,18 @@ HOME_FAQ = [
     ("Comment démarre une mission ?", "Au retour du devis signé, avec un acompte de 50 % et la copie de votre titre de propriété."),
 ]
 
+CONTACT_FAQ = [
+    ("Que faut-il envoyer pour obtenir un devis ?", "L’adresse du bien et votre projet suffisent pour commencer. Si vous les avez, ajoutez le titre de propriété, les plans existants et, en copropriété, le règlement."),
+    ("De quoi dépend le montant du devis ?", "Du type de mission, de la localisation, du terrain (surface, pente, végétation, accès) et des documents à produire."),
+    ("Que se passe-t-il après ma demande ?", "Nous vous répondons en général sous 48 h ouvrées. La mission démarre au retour du devis signé, avec un acompte de 50 %."),
+]
+
 ZONES = [("Nice", "06"), ("Saint-Laurent-du-Var", "06"), ("Cagnes-sur-Mer", "06"), ("Villefranche-sur-Mer", "06"),
          ("Saint-Jean-Cap-Ferrat", "06"), ("Beaulieu-sur-Mer", "06"), ("Èze", "06"), ("Cap-d’Ail", "06"),
          ("Beausoleil", "06"), ("La Turbie", "06"), ("Roquebrune-Cap-Martin", "06"), ("Menton", "06"),
          ("Saint-André-de-la-Roche", "06"), ("La Trinité", "06"), ("Saint-Martin-du-Var", "06"), ("Carros", "06"),
-         ("Vence", "06"), ("Saint-Paul-de-Vence", "06"), ("Antibes", "06")]
+         ("Vence", "06"), ("Saint-Paul-de-Vence", "06"), ("Antibes", "06"),
+         ("Cannes", "06"), ("Mandelieu-la-Napoule", "06")]
 
 # ---------------------------------------------------------------------------
 # Photos (fournies par le client)

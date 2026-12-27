@@ -92,5 +92,5 @@ COMMUNES["geometre-expert-menton"] = dict(
     photo_section=("scan_balcon", "Des bâtiments en hauteur, face à la mer",
                    "Façades, terrasses et balcons se relèvent au scanner laser 3D : tout est mesuré en une seule visite, puis exploité au bureau."),
     faq=[("Quel PLU s’applique à Menton ?", "Le PLU de la commune de Menton, qui n’est pas couverte par le PLU métropolitain de Nice. Nous vérifions la zone et les règles de votre parcelle dès l’étude préalable."),
-         ("Intervenez-vous jusqu’à Menton depuis Nice ?", "Oui. Menton fait partie de notre zone d’intervention, et le temps de trajet est pris en compte dans le devis.")],
+         ("Avez-vous un bureau de géomètre à Menton ?", "Non, le cabinet est basé à Nice. Menton fait partie de notre zone d’intervention, et le temps de trajet est pris en compte dans le devis.")],
 )
