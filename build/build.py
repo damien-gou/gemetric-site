@@ -255,7 +255,10 @@ def head_tags(slug, title, desc, schema, short_title):
 <meta property="og:title" content="{esc(short_title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url(slug)}">
 <meta property="og:image" content="{OG_IMAGE[0]}"><meta property="og:image:width" content="{OG_IMAGE[1]}"><meta property="og:image:height" content="{OG_IMAGE[2]}"><meta property="og:image:alt" content="Vue sur la baie des Anges à Nice"><meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="FR-06"><meta name="geo.placename" content="Nice">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon-ge.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="assets/favicon-ge-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-ge.png">
 {FONTS}
 <link rel="stylesheet" href="assets/site.css?v={asset_v('site.css')}">
 {schema}"""
