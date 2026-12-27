@@ -388,6 +388,10 @@ def service_page(slug, s):
     dlrow = "".join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in s["answer_dl"])
     pains = "".join(f'<details class="pain-card"><summary><span class="tag">{esc(t)}</span><span class="pain-q">{esc(h)}</span></summary><p>{esc(x)}</p></details>' for t, h, x in s["pains"])
     faq_shown, faq_schema = faq_with_prices(slug, s["faq"])
+    # Titres propres à la page (services_short.py) ; sans eux, la page garde les titres communs
+    pains_intro = f'<p>{esc(s["pains_intro"])}</p>' if s.get("pains_intro") else ""
+    steps_head = (f'<h2>{esc(s["steps_title"])}</h2><p>Quatre étapes. Ce que vous recevez est marqué d’un ✓.</p>'
+                  if s.get("steps_title") else "<h2>Les étapes, et ce que vous recevez</h2>")
     flow = ""
     for k, (h, x, recv) in enumerate(FLOW[slug]):
         chips = "".join(f'<li>{esc(r)}</li>' for r in recv)
@@ -408,12 +412,12 @@ def service_page(slug, s):
 </div></div></section>
 
 <section class="section"><div class="wrap">
-<div class="sec-head rv"><h2>{esc(s["pains_title"])}</h2></div>
+<div class="sec-head rv"><h2>{esc(s["pains_title"])}</h2>{pains_intro}</div>
 <div class="pain-grid rv-group pains-{3 if len(s["pains"])==3 else 2}">{pains}</div>
 </div></section>
 {terrain_section(slug)}
 <section class="section section-alt"><div class="wrap">
-<div class="sec-head rv"><h2>Les étapes, et ce que vous recevez</h2></div>
+<div class="sec-head rv">{steps_head}</div>
 <ol class="flow rv-group">{flow}</ol>
 </div></section>
 
@@ -481,7 +485,7 @@ def home_page():
 
 {reviews_html()}
 <section class="section" id="projet"><div class="wrap">
-<div class="sec-head rv"><h2>Votre situation n’est pas dans la liste ?</h2></div>
+<div class="sec-head rv"><h2>Nos prestations de géomètre-expert à Nice</h2><p>Bornage, division, topographie, copropriété, relevé : partez de votre situation.</p></div>
 <div class="cards cards-4">{router}</div>
 </div></section>
 
@@ -503,10 +507,10 @@ def home_page():
 </div></section>
 
 <section class="section"><div class="wrap">
-<div class="sec-head rv"><h2>Faire appel à un géomètre-expert</h2></div>
+<div class="sec-head rv"><h2>Faire appel à un <span class="nw">géomètre-expert</span> : vos questions</h2></div>
 {faq_html(HOME_FAQ)}
 </div></section>
-{band("Un projet à nous confier ?", "Décrivez-le avec l’adresse du bien : nous revenons vers vous avec un devis.")}"""
+{band("Un devis de géomètre à Nice ?", "Décrivez votre projet avec l’adresse du bien : nous revenons vers vous avec un devis.")}"""
     title = "Géomètre-Expert à Nice et sur la Côte d’Azur | GE Metric"
     desc = "GE Metric, géomètre-expert à Nice : bornage, division parcellaire, topographie, copropriété, relevé d’architecte et scan 3D sur la Côte d’Azur. 06 32 23 33 44."
     schema = ld(org_schema(), person_schema(), website_schema(), webpage_schema("index", title, desc, crumbs=False, faq=HOME_FAQ))
