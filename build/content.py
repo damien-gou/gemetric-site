@@ -31,7 +31,7 @@ PILLARS = [
      "pages": ["bornage-terrain-nice", "division-parcellaire-nice", "servitude-droit-de-passage"]},
     {"key": "topographie", "name": "Topographie / Implantation", "option": "Topographie / Implantation",
      "desc": "Relevés topographiques, nivellements et implantations. GE Metric met en œuvre des <strong>outils de mesure de haute précision</strong> pour offrir des <strong>plans fiables et exploitables</strong>, adaptés à chaque <strong>phase du projet de construction</strong>.",
-     "pages": ["plan-topographique-nice", "implantation-construction"]},
+     "pages": ["plan-topographique-nice", "nivellement-nice", "implantation-construction"]},
     {"key": "copropriete", "name": "Copropriété / Volumétrie", "option": "Copropriété / Volumétrie",
      "desc": "Élaboration et <strong>mise à jour des règlements de copropriété, états descriptifs de division</strong> et <strong>plans annexés</strong>. GE Metric accompagne les notaires, syndics, marchands de biens et promoteurs dans la création ou la réorganisation des immeubles en copropriété. Conformément à l’arrêt de la <strong>Cour de cassation (29 juin 2022, n° 20-18.136), le géomètre-expert est seul habilité à établir les plans de copropriété.</strong>",
      "pages": ["etat-descriptif-division-copropriete", "division-en-volumes"]},
@@ -467,6 +467,12 @@ PHOTOS = {
     "riviera": dict(src="assets/riviera-cote-azur.jpg", srcset=None, w=563, h=750,
                    alt="Immeubles en bord de mer sur la Côte d’Azur",
                    caption="Côte d’Azur · un bâti construit en hauteur"),
+    # Image d’illustration générée par IA (fournie par Damien, métadonnées C2PA « Created by Google Generative AI ») : ne pas la présenter comme une photo de chantier du cabinet.
+    "nivellement": dict(src="assets/nivellement-terrain-restanques-1344.jpg",
+                 srcset="assets/nivellement-terrain-restanques-700.jpg 700w, assets/nivellement-terrain-restanques-1344.jpg 1344w",
+                 modern="nivellement-terrain-restanques", widths=(700, 1344), w=1344, h=756,
+                 alt="Illustration : station totale de géomètre sur trépied, sur un terrain en restanques planté d’oliviers",
+                 caption="Illustration · une station totale sur un terrain en restanques"),
     # Image d’illustration générée par IA : ne pas la présenter comme une photo de chantier du cabinet
     "scan": dict(src="assets/scanner-laser-3d-collines-nice-1146.jpg",
                  srcset="assets/scanner-laser-3d-collines-nice-600.jpg 600w, assets/scanner-laser-3d-collines-nice-1146.jpg 1146w",
