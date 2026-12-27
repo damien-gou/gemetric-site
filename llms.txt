@@ -22,6 +22,7 @@
 ### Topographie / Implantation
 
 - [Plan topographique](https://gemetric.fr/plan-topographique-nice.html) : Le plan topographique représente le terrain existant (altitudes, murs, arbres, réseaux visibles) et sert de base au plan de masse et aux coupes du permis.
+- [Nivellement de terrain](https://gemetric.fr/nivellement-nice.html) : Le nivellement mesure les différences de hauteur entre plusieurs points, puis donne à chacun une altitude. On en tire les pentes, les dénivelés et les volumes à terrasser.
 - [Implantation de construction](https://gemetric.fr/implantation-construction.html) : Le géomètre reporte sur le terrain la position et les niveaux de l’ouvrage prévus au permis, avant le terrassement.
 
 ### Copropriété / Volumétrie
