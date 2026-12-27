@@ -5,6 +5,7 @@ from content import *
 from services_short import SERVICES, SERVICE_PHOTOS, FLOW
 import chiffres
 from communes import COMMUNES
+from carte import carte_villes
 from icones import picto
 
 OUT_PROD = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/site/dist"
@@ -15,6 +16,8 @@ SITE_ID = SITE + "/#site"
 BUILD_DATE = os.environ.get("SITE_DATE") or datetime.date.today().isoformat()
 OG_IMAGE = (SITE + "/assets/nice-baie-des-anges-1600.jpg", 1600, 1067)
 PERSON_ID = SITE + "/#adrien-arnal"
+# Photo de fond en « cover » : sur mobile la section est haute, l'image déborde en largeur
+ZONE_SIZES = "(max-width: 960px) 250vw, 100vw"
 OPT = {p["key"]: p["option"] for p in PILLARS}
 PILLAR = {p["key"]: p for p in PILLARS}
 
@@ -572,12 +575,14 @@ def home_page():
 </div></section>
 
 
-<section class="section section-alt"><div class="wrap split split-center">
-<div class="callout rv"><h3>Pourquoi choisir un géomètre-expert ?</h3>
-<p>Lui seul peut fixer les limites de propriété (loi du 7 mai 1946) et établir les plans de copropriété (Cass., 29 juin 2022).</p></div>
-<div class="rv"><div class="sec-head" style="margin-bottom:1rem"><h3 style="font-size:1.5rem">Basé à Nice, sur toute la Côte d’Azur</h3></div>
-{figure("nice", "60% 40%", "photo photo-card", sizes="(max-width: 860px) 100vw, 560px")}
-<a class="btn btn-white" href="geometre-expert-nice.html">Voir la zone d’intervention {ICON_ARROW}</a></div>
+<section class="zone-nice">
+<div class="zone-nice-bg">{picture("nice-baie-des-anges", ZONE_SIZES, f'<img src="assets/nice-baie-des-anges-1600.jpg" srcset="{PHOTOS["nice"]["srcset"]}" sizes="{ZONE_SIZES}" alt="" width="1600" height="1067" loading="lazy" decoding="async">')}</div>
+<div class="wrap zone-nice-in">
+<div class="zone-nice-txt rv"><h2>Basé à Nice, sur toute la Côte d’Azur</h2>
+<a class="btn btn-white" href="geometre-expert-nice.html">Voir la zone d’intervention {ICON_ARROW}</a>
+<div class="zone-nice-why"><h3>Pourquoi choisir un géomètre-expert ?</h3>
+<p>Lui seul peut fixer les limites de propriété (loi du 7 mai 1946) et établir les plans de copropriété (Cass., 29 juin 2022).</p></div></div>
+{carte_villes(COMMUNES)}
 </div></section>
 
 <section class="section"><div class="wrap">

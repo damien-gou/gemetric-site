@@ -197,6 +197,51 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .split-center{align-items:center}
 @media (max-width:860px){.split{grid-template-columns:1fr}}
 
+/* accueil : photo de Nice plein cadre, carte monochrome des villes (build/carte.py) */
+.zone-nice{position:relative;isolation:isolate;overflow:hidden;background:var(--hero-bg);color:var(--hero-fg)}
+.zone-nice-bg{position:absolute;inset:0;z-index:-1}
+.zone-nice-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.zone-nice-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,11,.62) 0%,rgba(7,9,11,.66) 32%,rgba(7,9,11,.8) 60%,rgba(7,9,11,.84) 100%)}
+.zone-nice-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;padding-block:clamp(3.5rem,7vw,6rem)}
+.zone-nice-txt{display:grid;gap:1.6rem;justify-items:start}
+.zone-nice-why{display:grid;gap:.6rem;margin-top:1rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.28)}
+.zone-nice-why p{color:#E2DFDC;max-width:44ch}
+.carte-villes{position:relative;margin-right:calc(-1*clamp(0px,(100vw - 1240px)/3,120px))}
+.carte-villes svg{display:block;width:100%;height:auto;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+.cv-land{fill:rgba(255,255,255,.13)}
+.cv-nice{fill:rgba(255,255,255,.26)}
+.cv-mesh,.cv-coast{fill:none;stroke:#fff;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.cv-mesh{stroke-width:.75;stroke-opacity:.3}
+.cv-coast{stroke-width:1.75}
+.carte-villes ul{list-style:none;margin:0;padding:0}
+.carte-villes li{position:absolute;width:0;height:0;font-size:clamp(.78rem,1.15vw,.98rem);font-weight:600;line-height:1.2;white-space:nowrap;text-shadow:0 0 3px rgba(7,9,11,.9),0 1px 10px rgba(7,9,11,.8)}
+.carte-villes li::before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(7,9,11,.35)}
+.carte-villes span{position:absolute;padding:.3rem 0}
+.carte-villes a{color:inherit;text-decoration:none}
+.carte-villes a:hover span{text-decoration:underline;text-underline-offset:.25em}
+.cv-t span{bottom:5px;left:0;transform:translateX(-50%)}
+.cv-tr span{bottom:8px;left:-7px}
+.cv-r span{left:12px;top:0;transform:translateY(-50%)}
+.cv-l span{right:12px;top:0;transform:translateY(-50%)}
+.cv-b span{top:5px;right:-5px}
+.cv-sl span{left:27px;top:1.2rem}
+.cv-vf span{left:clamp(26px,3.6vw,56px);top:-.1rem}
+.carte-villes br{display:none}
+.carte-villes .cv-tr br{display:inline}
+.carte-villes .cv-siege{font-size:clamp(1.15rem,1.9vw,1.6rem);font-weight:700}
+.carte-villes .cv-siege::before{left:-6px;top:-6px;width:12px;height:12px;box-shadow:0 0 0 5px rgba(255,255,255,.3)}
+@media (max-width:960px){.zone-nice-in{grid-template-columns:minmax(0,1fr)}
+.zone-nice-bg img{object-position:38% 50%}
+.zone-nice-bg::after{background:linear-gradient(180deg,rgba(7,9,11,.6),rgba(7,9,11,.7) 42%,rgba(7,9,11,.84) 62%)}
+.carte-villes{margin-inline:-10px}}
+@media (max-width:620px){.carte-villes br{display:inline}
+.carte-villes li{line-height:1.1}
+.cv-tr span{bottom:6px}
+.cv-b span{right:-12px}
+.cv-sl span{left:6px;top:1rem}
+.cv-vf span{left:22px;top:-.2rem}}
+@media (max-width:359px){.carte-villes .cv-sl{display:none}}
+
 /* ---------- cartes ---------- */
 .cards{display:grid;gap:14px}
 .cards-4{grid-template-columns:repeat(4,minmax(0,1fr))}
