@@ -517,7 +517,7 @@ def home_page():
     return title, desc, schema, body
 
 def zone_page():
-    items = [("Accueil", "index"), ("Géomètre-expert à Nice", "geometre-expert-nice")]
+    items = [("Accueil", "index"), ("Zone d’intervention", "geometre-expert-nice")]
     town_pages = {c["name"]: sl for sl, c in COMMUNES.items()}
     zl = "".join((f'<li><a href="{town_pages[n]}.html">{esc(n)}</a><span>{c}</span></li>' if n in town_pages else f"<li>{esc(n)}<span>{c}</span></li>") for n, c in ZONES)
     svc = "".join(card(f"{s}.html", p["name"], SERVICES[s]["nav"], variant=["dark","red","light","light"][k % 4]) for k, (p, s) in enumerate((p, s) for p in PILLARS for s in p["pages"]))
@@ -528,7 +528,7 @@ def zone_page():
 {picture("nice-baie-des-anges", "100vw", '<img class="hero-photo-img" src="assets/nice-baie-des-anges-1600.jpg" srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w" sizes="100vw" alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château" width="1600" height="1067" fetchpriority="high" decoding="async">')}
 <div class="wrap hero-photo-inner">
 <div class="hero-copy"><span class="eyebrow">Zone d’intervention</span>
-<h1>Géomètre-expert à <em>Nice</em> et dans les communes voisines</h1>
+<h1>Géomètre-expert autour de <em>Nice</em> : nos communes d’intervention</h1>
 <p class="lede">Un cabinet local, qui connaît les pentes, les restanques et les règles d’urbanisme de la Riviera.</p>
 <div class="cta-row"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}" data-cta="hero-phone">{ICON_PHONE}{PHONE}</a></div>
 <p class="hero-addr">GE Metric · {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}</p>
@@ -584,7 +584,7 @@ def commune_page(slug, c):
 </div></section>
 
 <section class="section section-alt"><div class="wrap">
-<div class="sec-head rv"><h2>Vos questions</h2></div>
+<div class="sec-head rv"><h2>Géomètre à {esc(c["name"])} : vos questions</h2></div>
 {faq_html(c["faq"])}
 </div></section>
 
@@ -610,11 +610,11 @@ def cabinet_page():
 <div class="cta-row"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="btn btn-white" href="{LINKEDIN}" target="_blank" rel="noopener">Profil LinkedIn</a></div>
 </div></div></div></section>
 <section class="section"><div class="wrap split">
-<div><div class="sec-head rv"><h2>GE Metric</h2><p>{esc(CABINET)}</p></div>{figure("port", None, "photo photo-card photo-card-tall", sizes="(max-width: 860px) 100vw, 560px")}</div>
+<div><div class="sec-head rv"><h2>GE Metric, cabinet de géomètre-expert à Nice</h2><p>{esc(CABINET)}</p></div>{figure("port", None, "photo photo-card photo-card-tall", sizes="(max-width: 860px) 100vw, 560px")}</div>
 <dl class="nap">
 <div><dt>Société</dt><dd>SASU GE METRIC, Société de Géomètres-Experts au capital de 5 000 euros</dd></div>
 <div><dt>Ordre</dt><dd>Inscrite à l’Ordre des Géomètres-Experts sous le numéro STR_00000186 depuis le 16/10/2025</dd></div>
-<div><dt>Siège</dt><dd>{ADDRESS[0]} – {ADDRESS[1]} {ADDRESS[2].upper()}</dd></div>
+<div><dt>Bureau</dt><dd>{ADDRESS[0]} – {ADDRESS[1]} {ADDRESS[2].upper()}<br>{HOURS}</dd></div>
 <div><dt>Assurance</dt><dd>Responsabilité civile professionnelle et décennale : MMA IARD Assurances Mutuelles / MMA IARD, par le courtier SOPHIASSUR</dd></div>
 <div><dt>RCS</dt><dd>992 581 470 NICE – SIRET 992 581 470 00018</dd></div>
 </dl></div></section>
@@ -630,7 +630,7 @@ def contact_page():
     opts = "".join(f'<option data-key="{p["key"]}" value="{esc(p["option"])}">{esc(p["option"])}</option>' for p in PILLARS)
     body = f"""{crumbs_html(items)}
 <section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy contact-copy"><span class="eyebrow">Demander un devis</span><h1>Contactez votre géomètre-expert à Nice</h1>
+<div class="hero-copy contact-copy"><span class="eyebrow">Contact</span><h1>Devis de <span class="nw">géomètre-expert</span> <span class="nw">à Nice</span></h1>
 <p class="lede">Décrivez votre projet et l’adresse du bien : nous revenons vers vous avec un devis.</p>
 <form class="form" id="devis-form" action="devis.php" method="post" novalidate>
 <div class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
@@ -658,9 +658,13 @@ def contact_page():
 <aside class="answer"><div class="answer-head"><span>Coordonnées</span><span>GE Metric</span></div>
 <div class="answer-body"><dl><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}" style="user-select:all">{PHONE}</a></dd><dt>E-mail</dt><dd><a href="mailto:{EMAIL}" style="user-select:all">{EMAIL}</a></dd><dt>Adresse</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2].upper()}</dd><dt>Horaires</dt><dd>Du lundi au vendredi<br>8 h – 18 h</dd><dt>Zone</dt><dd>Nice &amp; Côte d'Azur</dd></dl>
 </div></aside>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="sec-head rv"><h2>Votre devis : ce qu’il faut savoir</h2></div>
+{faq_html(CONTACT_FAQ)}
 </div></section>"""
-    title = "Contact et devis | GE Metric, Géomètre-Expert à Nice"
-    desc = "Contactez GE Metric, géomètre-expert à Nice : 06 32 23 33 44, contact@gemetric.fr, 142 avenue de la Clua 06100 Nice. Demande de devis en ligne."
+    title = "Devis de géomètre-expert à Nice | Contact GE Metric"
+    desc = "Demandez un devis à GE Metric, géomètre-expert à Nice : bornage, division, plan topographique, copropriété. Formulaire en ligne ou 06 32 23 33 44."
     return (title, desc, ld(org_schema(), website_schema(), webpage_schema("contact", title, desc, kind="ContactPage"), crumbs_schema(items)), body)
 
 def legal_page():
