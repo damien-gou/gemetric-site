@@ -733,14 +733,15 @@ def devis_form(service=None, placeholder="Ex. : je souhaite vendre une partie de
                  + choices("radio", "delai", "Échéance souhaitée", "", [(e, (), False) for e in ECHEANCES]))
     return f"""<form class="form" id="devis-form" action="devis.php" method="post" novalidate>
 <div class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
-{choix}
 <div class="row"><div class="field"><label for="f-nom">Nom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
-<div class="field"><label for="f-tel">Numéro de téléphone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div></div>
-<div class="row"><div class="field"><label for="f-email">E-mail *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
 <div class="field"><label for="f-adresse">Adresse du bien</label><input id="f-adresse" name="adresse" autocomplete="street-address"></div></div>
+<div class="contact-duo"><div class="row"><div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" aria-describedby="f-duo"></div>
+<div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-duo"></div></div>
+<p class="field-hint" id="f-duo">Téléphone ou e-mail : un seul des deux suffit.</p></div>
 <div class="field"><label for="f-message">Message (facultatif)</label><textarea id="f-message" name="message" placeholder="{esc(placeholder)}"></textarea></div>
+{choix}
 <p class="legal">Les informations recueillies par nos formulaires nous sont transmises par mail et sont destinées à un usage interne uniquement.</p>
-<div class="cta-row"><button class="btn btn-red" type="submit" data-cta="form-submit">Envoyer ma demande {ICON_ARROW}</button><span class="cta-note">* champs obligatoires</span></div>
+<div class="cta-row"><button class="btn btn-red" type="submit" data-cta="form-submit">Envoyer ma demande {ICON_ARROW}</button><span class="cta-note">* champ obligatoire</span></div>
 </form>
 <div class="form-done" id="devis-sent" hidden role="status">
 <h2 class="h3">Merci, votre demande est envoyée</h2>

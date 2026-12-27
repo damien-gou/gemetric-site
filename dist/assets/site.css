@@ -411,6 +411,8 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .field input::placeholder,.field textarea::placeholder{color:var(--ink-3);opacity:1}
 .field input:hover,.field select:hover,.field textarea:hover{border-color:var(--ink-3)}
 .field input:user-invalid,.field textarea:user-invalid{border-color:var(--red-ink);background-color:var(--surface)}
+.contact-duo{display:grid;gap:.45rem}
+.field-hint{margin:0;font-size:.85rem;line-height:1.4;color:var(--ink-3)}
 .field textarea{min-height:130px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 18%,transparent)}
 /* Choix multiples ou unique : vraies cases / boutons radio, présentés en boutons. La marque est toujours là : cocher ne change pas la largeur. */

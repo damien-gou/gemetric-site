@@ -68,10 +68,23 @@
     try{(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',service:service,method:'mailto'});}catch(err){}
     done.scrollIntoView({behavior:'smooth',block:'start'});
   };
+  // Un seul moyen de contact suffit ; sans e-mail, le téléphone doit être joignable (8 chiffres au moins)
+  var tel=document.getElementById('f-tel'), mel=document.getElementById('f-email');
+  var verifierContact=function(){
+    var msg='';
+    if(!mel.value.trim()){
+      if(!tel.value.trim()) msg='Indiquez un téléphone ou un e-mail pour que nous puissions vous répondre.';
+      else if(tel.value.replace(/\D/g,'').length<8) msg='Ce numéro de téléphone semble incomplet.';
+    }
+    tel.setCustomValidity(msg);
+  };
+  [tel,mel].forEach(function(c){ c.addEventListener('input',function(){ tel.setCustomValidity(''); }); });
   var sending=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(sending || !form.reportValidity()) return;
+    if(sending) return;
+    verifierContact();
+    if(!form.reportValidity()) return;
     var v=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
     // Mission imposée par la page (champ caché) ou boutons cochés
     var service=Array.prototype.map.call(form.querySelectorAll('input[type=hidden][name="service"],input[name="service[]"]:checked'),function(el){return el.value;}).join(', ')||'Non précisé';
@@ -79,8 +92,8 @@
     var body=[
       'Demande de devis — site gemetric.fr','',
       'Nom : '+v('f-nom'),
-      'E-mail : '+v('f-email'),
-      'Téléphone : '+v('f-tel'),
+      'E-mail : '+(v('f-email')||'Non renseigné'),
+      'Téléphone : '+(v('f-tel')||'Non renseigné'),
       'Besoin : '+service,
       'Adresse du bien : '+v('f-adresse'),
       'Échéance : '+(delai?delai.value:'Non précisée'),'',
