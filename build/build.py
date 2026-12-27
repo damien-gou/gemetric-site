@@ -403,7 +403,7 @@ def hero_visual(s):
     """Visuel du hero : photo si la page en déclare une (hero_photo), sinon plan dessiné."""
     if s.get("hero_photo"):
         key, pos = s["hero_photo"]
-        return (f'<figure class="hero-plan hero-shot">{img_tag(key, pos, eager=True, sizes="(max-width: 900px) 100vw, 600px")}'
+        return (f'<figure class="hero-plan hero-shot">{img_tag(key, pos, eager=True, sizes="(max-width: 500px) 500px, (max-width: 900px) 100vw, 1020px")}'
                 f'<figcaption>{esc(PHOTOS[key]["caption"])}</figcaption></figure>')
     return f'<div class="hero-plan">{plan_svg(s["plan"], "Illustration : " + s["nav"])}</div>'
 

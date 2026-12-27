@@ -177,7 +177,7 @@ SERVICES["nivellement-nice"] = dict(
     published="2026-12-27",
     h1="Connaissez les niveaux de votre terrain <em>avant de creuser</em>",
     lede="Permis, terrassement, piscine, écoulement des eaux : nous mesurons les altitudes et les pentes sur lesquelles votre projet s’appuie.",
-    hero_photo=("scan", "42% 60%"), form=True,
+    hero_photo=("nivellement", "36% 50%"), form=True,
     answer="Le nivellement mesure les différences de hauteur entre plusieurs points, puis donne à chacun une altitude. On en tire les pentes, les dénivelés et les volumes à terrasser.",
     answer_dl=[("Référence", "Altitudes NGF ou repère local"), ("Livrables", "Points cotés, DWG et PDF"), ("Pour qui", "Particuliers, architectes, entreprises")],
     explain=dict(

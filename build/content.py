@@ -460,6 +460,12 @@ PHOTOS = {
     "riviera": dict(src="assets/riviera-cote-azur.jpg", srcset=None, w=563, h=750,
                    alt="Immeubles en bord de mer sur la Côte d’Azur",
                    caption="Côte d’Azur · un bâti construit en hauteur"),
+    # Image d’illustration générée par IA (fournie par Damien, métadonnées C2PA « Created by Google Generative AI ») : ne pas la présenter comme une photo de chantier du cabinet.
+    "nivellement": dict(src="assets/nivellement-terrain-restanques-1344.jpg",
+                 srcset="assets/nivellement-terrain-restanques-700.jpg 700w, assets/nivellement-terrain-restanques-1344.jpg 1344w",
+                 modern="nivellement-terrain-restanques", widths=(700, 1344), w=1344, h=756,
+                 alt="Illustration : station totale de géomètre sur trépied, sur un terrain en restanques planté d’oliviers",
+                 caption="Illustration · une station totale sur un terrain en restanques"),
     # Image d’illustration générée par IA : ne pas la présenter comme une photo de chantier du cabinet
     "scan": dict(src="assets/scanner-laser-3d-collines-nice-1146.jpg",
                  srcset="assets/scanner-laser-3d-collines-nice-600.jpg 600w, assets/scanner-laser-3d-collines-nice-1146.jpg 1146w",
