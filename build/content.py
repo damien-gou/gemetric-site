@@ -42,7 +42,7 @@ PILLARS = [
      "pages": ["plan-topographique-nice", "nivellement-nice", "implantation-construction"]},
     {"key": "copropriete", "name": "Copropriété / Volumétrie", "option": "Copropriété / Volumétrie",
      "desc": "Élaboration et <strong>mise à jour des règlements de copropriété, états descriptifs de division</strong> et <strong>plans annexés</strong>. GE Metric accompagne les notaires, syndics, marchands de biens et promoteurs dans la création ou la réorganisation des immeubles en copropriété. Conformément à l’arrêt de la <strong>Cour de cassation (29 juin 2022, n° 20-18.136), le géomètre-expert est seul habilité à établir les plans de copropriété.</strong>",
-     "pages": ["etat-descriptif-division-copropriete", "division-en-volumes"]},
+     "pages": ["etat-descriptif-division-copropriete", "diagnostic-technique-global-nice", "division-en-volumes"]},
     {"key": "releve", "name": "Relevé d’architecte / Acquisition 3D", "option": "Relevé d’architecte / Acquisition 3D",
      "desc": "Relevés intérieurs, façades, coupes et nuage de point 3D. Le cabinet met la technologie au service du détail, produisant des restitutions architecturales précises pour la rénovation, la réhabilitation ou la valorisation patrimoniale.",
      "pages": ["releve-architecte-nice", "scan-3d-nuage-de-points"]},
