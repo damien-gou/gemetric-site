@@ -241,6 +241,19 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .expert figcaption{font-size:.8rem;color:var(--ink-3)}
 .expert .prose a{font-weight:600;color:var(--red-ink)}
 @media (max-width:760px){.expert{grid-template-columns:1fr}.expert figure{max-width:280px}}
+.expert-body{display:grid;gap:1.6rem}
+.expert-body p{margin:0}
+.parcours{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
+.parcours li{display:grid;grid-template-columns:48px 1fr;gap:1rem;align-items:center}
+.parcours svg{width:48px;height:48px;padding:11px;border-radius:14px;background:var(--red-soft);color:var(--red-ink)}
+.parcours b{display:block;line-height:1.35}
+.parcours p{font-size:.95rem;line-height:1.45;color:var(--ink-2)}
+.expert .btn svg{width:22px;height:22px}
+.ic-wa{color:#1FA855}.ic-li{color:#0A66C2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ic-li{color:#5AA7EE}}
+:root[data-theme="dark"] .ic-li{color:#5AA7EE}
+.expert-more a{font-weight:600;color:var(--red-ink)}
+@media (max-width:520px){.expert .cta-row .btn{width:100%}}
 
 /* ---------- callout / brief ---------- */
 .callout{background:var(--surface);border-radius:var(--r-lg);padding:1.6rem 1.75rem;display:grid;gap:.6rem;border:1px solid var(--rule)}
