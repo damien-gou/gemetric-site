@@ -76,8 +76,8 @@ RedirectMatch 404 /\.git
   # CSP : le site n'utilise que ses propres fichiers (aucun script en ligne, aucune ressource externe).
   # Ajouter un outil tiers (Plausible, Google Tag Manager, carte intégrée…) impose d'ajouter son domaine ici.
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
-  # HSTS : à décommenter une fois le HTTPS vérifié depuis une semaine (difficile à annuler ensuite)
-  # Header always set Strict-Transport-Security "max-age=31536000"
+  # HSTS (activé le 21/12/2026, J+7) : le navigateur refuse ensuite le HTTP pendant 1 an. Pour annuler : max-age=0, laissé en ligne plusieurs semaines.
+  Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
 # ---------------------------------------------------------------- 6. Cache navigateur et compression
