@@ -8,7 +8,7 @@ COMMUNES = {}
 
 COMMUNES["geometre-expert-saint-laurent-du-var"] = dict(
     name="Saint-Laurent-du-Var", photo="riviera",
-    title="Géomètre-expert à Saint-Laurent-du-Var : bornage, division, topographie | GE Metric",
+    title="Géomètre-expert à Saint-Laurent-du-Var : bornage | GE Metric",
     desc="Géomètre-expert pour Saint-Laurent-du-Var : bornage, division parcellaire, plan topographique et copropriété. Cabinet basé à Nice. 06 32 23 33 44.",
     h1="Géomètre-expert à <em>Saint-Laurent-du-Var</em>",
     lede="De la plaine du Var aux collines résidentielles, nous bornons, divisons et relevons les terrains de Saint-Laurent-du-Var depuis notre cabinet niçois.",
@@ -25,7 +25,7 @@ COMMUNES["geometre-expert-saint-laurent-du-var"] = dict(
 
 COMMUNES["geometre-expert-cagnes-sur-mer"] = dict(
     name="Cagnes-sur-Mer", photo="riviera",
-    title="Géomètre-expert à Cagnes-sur-Mer : bornage, division, copropriété | GE Metric",
+    title="Géomètre-expert à Cagnes-sur-Mer : bornage | GE Metric",
     desc="Géomètre-expert pour Cagnes-sur-Mer : bornage, division parcellaire, plan topographique, modificatif de copropriété. Cabinet basé à Nice. 06 32 23 33 44.",
     h1="Géomètre-expert à <em>Cagnes-sur-Mer</em>",
     lede="Du Haut-de-Cagnes au Cros-de-Cagnes, chaque quartier a ses contraintes. Nous intervenons pour les particuliers, les notaires et les syndics de la commune.",
@@ -42,7 +42,7 @@ COMMUNES["geometre-expert-cagnes-sur-mer"] = dict(
 
 COMMUNES["geometre-expert-villefranche-sur-mer"] = dict(
     name="Villefranche-sur-Mer", photo="port",
-    title="Géomètre-expert à Villefranche-sur-Mer : topographie, bornage, copropriété | GE Metric",
+    title="Géomètre-expert à Villefranche-sur-Mer : bornage | GE Metric",
     desc="Géomètre-expert pour Villefranche-sur-Mer : plan topographique sur terrain en forte pente, bornage, servitudes, copropriété. Cabinet basé à Nice. 06 32 23 33 44.",
     h1="Géomètre-expert à <em>Villefranche-sur-Mer</em>",
     lede="Terrains en forte pente, accès étroits, villas en restanques au-dessus de la rade : à Villefranche, un projet se joue souvent au centimètre.",
@@ -61,7 +61,7 @@ COMMUNES["geometre-expert-villefranche-sur-mer"] = dict(
 
 COMMUNES["geometre-expert-vence"] = dict(
     name="Vence", photo="nice",
-    title="Géomètre-expert à Vence : bornage, division parcellaire, topographie | GE Metric",
+    title="Géomètre-expert à Vence : bornage, division | GE Metric",
     desc="Géomètre-expert pour Vence : bornage de terrain, division parcellaire, plan topographique et implantation de villa ou de piscine. Cabinet basé à Nice. 06 32 23 33 44.",
     h1="Géomètre-expert à <em>Vence</em>",
     lede="Grands terrains, restanques, limites anciennes jamais bornées : sur les collines de Vence, nous fixons les limites et préparons les projets de construction.",
@@ -78,7 +78,7 @@ COMMUNES["geometre-expert-vence"] = dict(
 
 COMMUNES["geometre-expert-menton"] = dict(
     name="Menton", photo="riviera",
-    title="Géomètre-expert à Menton : copropriété, relevé, bornage | GE Metric",
+    title="Géomètre-expert à Menton : copropriété, bornage | GE Metric",
     desc="Géomètre-expert pour Menton : modificatif de copropriété, relevé d’architecte et scan 3D, plan topographique et bornage. Cabinet basé à Nice. 06 32 23 33 44.",
     h1="Géomètre-expert à <em>Menton</em>",
     lede="Anciens palaces divisés en appartements, villas en restanques, vieille ville en pente : à Menton, nous intervenons sur les copropriétés comme sur les terrains.",

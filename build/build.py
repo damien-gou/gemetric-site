@@ -479,7 +479,7 @@ def service_page(slug, s):
     body = f"""{crumbs_html(items)}
 <section class="hero hero-lp"><div class="wrap hero-split">
 <div class="panel hero-copy">
-<h1 class="h1-lp"><span class="eyebrow">{esc(kw)}</span><span class="sr-only"> : </span><span class="h1-hook">{s["h1"]}</span></h1>
+<h1 class="h1-lp"><span class="h1-kw">{esc(kw)}</span><span class="sr-only"> : </span><span class="h1-hook">{s["h1"]}</span></h1>
 <p class="lede">{esc(s["lede"])}</p>
 <div class="cta-row"><a class="btn btn-red" href="{"#devis" if s.get("form") else "contact.html#" + slug}" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a></div>
 </div>
@@ -744,11 +744,11 @@ def devis_form(service=None, placeholder="Ex. : je souhaite vendre une partie de
 <div class="cta-row"><button class="btn btn-red" type="submit" data-cta="form-submit">Envoyer ma demande {ICON_ARROW}</button><span class="cta-note">* champ obligatoire</span></div>
 </form>
 <div class="form-done" id="devis-sent" hidden role="status">
-<h2 class="h3">Merci, votre demande est envoyée</h2>
+<p class="h3">Merci, votre demande est envoyée</p>
 <p>Nous vous répondons rapidement, en général sous 48 h ouvrées. Pour une urgence, appelez le <a class="nw" href="tel:{PHONE_INTL}">{PHONE}</a>.</p>
 </div>
 <div class="form-done" id="devis-done" hidden>
-<h2 class="h3">Votre demande est prête</h2>
+<p class="h3">Votre demande est prête</p>
 <p>Envoyez-la à <b style="user-select:all">{EMAIL}</b> : ouvrez votre messagerie avec le bouton ci-dessous, ou copiez le texte. Vous pouvez aussi appeler le <b class="nw" style="user-select:all">{PHONE}</b>.</p>
 <pre id="devis-text"></pre>
 <div class="cta-row"><a class="btn btn-red" id="devis-mailto" href="mailto:{EMAIL}">Ouvrir ma messagerie</a><button class="btn btn-line" type="button" id="devis-copy">Copier la demande</button><button class="btn btn-line" type="button" id="devis-edit">Modifier</button></div>

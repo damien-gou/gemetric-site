@@ -74,6 +74,7 @@ SERVICES["division-parcellaire-nice"] = dict(
 
 SERVICES["servitude-droit-de-passage"] = dict(
     pillar="foncier", plan="parcel", nav="Servitudes et droit de passage",
+    kw="Servitude de passage à Nice",
     title="Servitude de passage, terrain enclavé à Nice | GE Metric",
     desc="Terrain enclavé, passage contesté, réseau chez le voisin : GE Metric établit le plan de servitude pour votre notaire à Nice.",
     eyebrow="Foncier · Servitudes",
@@ -110,7 +111,7 @@ SERVICES["plan-topographique-nice"] = dict(
     title="Plan topographique à Nice pour permis de construire | GE Metric",
     desc="Terrain en pente, permis de construire, piscine : plan topographique à Nice, exploitable par votre architecte. Livraison DWG et PDF.",
     eyebrow="Topographie",
-    h1="Le plan topographique qui fait <em>avancer votre permis</em>",
+    h1="Le relevé qui fait <em>avancer votre permis</em>",
     lede="Sur les terrains en pente de la Côte d’Azur, l’architecte a besoin des niveaux exacts pour concevoir.",
     answer_title="En bref",
     answer="Le plan topographique représente le terrain existant (altitudes, murs, arbres, réseaux visibles) et sert de base au plan de masse et aux coupes du permis.",
@@ -226,7 +227,7 @@ SERVICES["etat-descriptif-division-copropriete"] = dict(
     pillar="copropriete", plan="copro", nav="EDD et règlement de copropriété",
     kw="État descriptif de division à Nice",
     title="État descriptif de division (EDD) à Nice | GE Metric",
-    desc="Vente de combles, réunion de lots, mise en copropriété, tantièmes : EDD, modificatifs et plans de copropriété par un géomètre-expert à Nice.",
+    desc="État descriptif de division (EDD) à Nice : vente de combles, réunion de lots, mise en copropriété. Modificatifs, tantièmes et plans par un géomètre-expert.",
     eyebrow="Copropriété",
     h1="Mettez votre copropriété en règle <em>avant</em> la vente ou les travaux",
     lede="Vente de combles, réunion de lots, mise en copropriété : chaque changement impose de mettre à jour l’état descriptif de division (EDD) et ses plans.",
@@ -332,7 +333,7 @@ SERVICES["division-en-volumes"] = dict(
 SERVICES["releve-architecte-nice"] = dict(
     pillar="releve", plan="releve", nav="Relevé d’architecte",
     title="Relevé d’architecte à Nice : plans de l’existant | GE Metric",
-    desc="Plans, façades et coupes de l’existant pour rénovation, réhabilitation ou permis à Nice et sur la Côte d’Azur. Livraison DWG et PDF.",
+    desc="Relevé d’architecte à Nice et sur la Côte d’Azur : plans, façades et coupes de l’existant pour rénovation ou permis. Livraison DWG et PDF.",
     eyebrow="Relevé d’architecte",
     h1="Des plans de l’existant <em>fiables</em> pour rénover sans surprise",
     lede="Les plans d’origine sont souvent absents ou faux. Nous relevons intérieurs, façades et coupes.",
