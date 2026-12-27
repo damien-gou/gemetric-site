@@ -27,6 +27,7 @@
 ### Copropriété / Volumétrie
 
 - [EDD et règlement de copropriété](https://gemetric.fr/etat-descriptif-division-copropriete.html) : L’état descriptif de division identifie chaque lot et sa quote-part de parties communes. Toute création, division ou réunion de lots impose un modificatif.
+- [Diagnostic technique global](https://gemetric.fr/diagnostic-technique-global-nice.html) : Le DTG décrit l’état des parties communes et des équipements, puis liste les travaux nécessaires sur dix ans avec une estimation de leur coût.
 - [Division en volumes](https://gemetric.fr/division-en-volumes.html) : L’ensemble est découpé en volumes indépendants, définis en plan et en altitude, sans parties communes, liés par des servitudes.
 
 ### Relevé d’architecte / Acquisition 3D
