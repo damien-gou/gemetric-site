@@ -484,16 +484,24 @@ SERVICE_PHOTOS = {
 }
 
 # ---------------------------------------------------------------------------
-# Avis Google (fiche « GE Metric - Géomètre-Expert », relevés le 6 décembre 2026, textes d'origine)
+# Avis Google (fiche « GE Metric - Géomètre-Expert », relevés le 27 décembre 2026, textes d'origine)
+# count = total affiché par Google. L'avis d'un proche du gérant est compté par Google mais pas repris ici.
+# rows = les deux lignes du nuage défilant, dans l'ordre d'affichage.
 # ---------------------------------------------------------------------------
 GOOGLE = dict(
-    rating="5,0", rating_num=5.0, count=3,
+    rating="5,0", rating_num=5.0, count=6,
     url="https://www.google.com/maps/place/?q=place_id:ChIJZTFscd3PzRIRuPmeCSSNZ4M",
     lat=43.7364497, lng=7.2402261,  # position de la fiche Google Maps, relevée le 2026-12-27
     write_url="https://search.google.com/local/writereview?placeid=ChIJZTFscd3PzRIRuPmeCSSNZ4M",
-    reviews=[
-        ("Thomas O.", "Projet urgent", "J’avais une urgence sur un projet et j’ai contacté Adrien. Il a été très réactif et très détaillé dans son travail. Merci beaucoup pour le temps que tu as passé chez moi."),
-        ("Sylvain M.", "Copropriété", "GE METRIC est intervenu dans ma copropriété et je recommande chaudement. Très professionnel et réactif ! Merci beaucoup !"),
-        ("Mathieu M.", "Local Guide", "Excellent géomètre-expert je recommande"),
+    rows=[
+        [
+            ("Thomas O.", "Projet urgent", "J’avais une urgence sur un projet et j’ai contacté Adrien. Il a été très réactif et très détaillé dans son travail. Merci beaucoup pour le temps que tu as passé chez moi."),
+            ("Mathieu M.", "Local Guide", "Excellent géomètre-expert je recommande"),
+            ("Cedric R.", "Local Guide", "Excellent professionnel je recommande Adrien.. 👌"),
+        ],
+        [
+            ("Sylvain M.", "Copropriété", "GE METRIC est intervenu dans ma copropriété et je recommande chaudement. Très professionnel et réactif ! Merci beaucoup !"),
+            ("Damien G.", "Décembre 2026", "Très bonne expérience avec ce géomètre-expert ! Il a été très réactif, est intervenu rapidement et a réalisé son travail avec efficacité et professionnalisme. […]"),
+        ],
     ],
 )

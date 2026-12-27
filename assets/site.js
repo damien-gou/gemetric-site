@@ -100,6 +100,33 @@
   // Filet de sécurité : tout est révélé au bout de 4 s quoi qu'il arrive
   setTimeout(function(){ targets.forEach(function(el){ el.classList.add('in'); }); }, 4000);
 
+  // Nuage d'avis : chaque ligne est répétée jusqu'à couvrir l'écran, puis doublée pour boucler sans raccord visible
+  var list = document.querySelector('.rev-list');
+  if (list) {
+    var fill = function(){
+      list.querySelectorAll('.rev-track').forEach(function(track){
+        var first = track.firstElementChild;
+        while (track.children.length > 1) track.removeChild(track.lastElementChild);
+        var half = Math.max(1, Math.ceil(track.parentNode.clientWidth / first.offsetWidth));
+        for (var i = 1; i < half * 2; i++) { var c = first.cloneNode(true); c.setAttribute('aria-hidden','true'); track.appendChild(c); }
+        track.style.animationDuration = Math.round(first.offsetWidth * half / 24) + 's'; // vitesse constante : 24 px/s
+      });
+    };
+    fill();
+    list.classList.add('rev-run');
+    var lastW = innerWidth, timer;
+    addEventListener('resize', function(){ if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(timer); timer = setTimeout(fill, 200); });
+    var pause = document.querySelector('.rev-pause');
+    if (pause) {
+      pause.hidden = false;
+      pause.addEventListener('click', function(){
+        var off = list.classList.toggle('rev-paused');
+        pause.classList.toggle('is-paused', off);
+        pause.setAttribute('aria-label', off ? 'Relancer le défilement des avis' : 'Mettre en pause le défilement des avis');
+      });
+    }
+  }
+
   // En-tête compact au scroll
   var ticking = false;
   function onScroll(){ root.classList.toggle('is-scrolled', scrollY > 30); ticking = false; }
