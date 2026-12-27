@@ -54,7 +54,7 @@ def strip_tags(s):
 # ---------------------------------------------------------------- schema
 def org_schema():
     return {
-        "@type": "ProfessionalService",
+        "@type": "LocalBusiness",
         "@id": ORG_ID,
         "name": "GE Metric",
         "legalName": "SASU GE METRIC",

@@ -22,8 +22,13 @@ La date `lastmod` du sitemap et `dateModified` des données structurées valent 
 
 ## SEO / GEO (rappel)
 
+<<<<<<< HEAD
 - Chaque page porte un seul bloc JSON-LD (`@graph`) : cabinet (`ProfessionalService`), site, page (`FAQPage`, `AboutPage`, `ContactPage` ou `WebPage`), service et fil d’Ariane.
 - H1 des pages services = mot-clé « service à Nice » en grand + accroche dessous.
+=======
+- Chaque page porte un seul bloc JSON-LD (`@graph`) : cabinet (`LocalBusiness`), site, page (`FAQPage`, `AboutPage`, `ContactPage` ou `WebPage`), service et fil d’Ariane.
+- H1 des pages services = mot-clé « service à Nice » (pastille) + accroche.
+>>>>>>> origin/main
 - Police Plus Jakarta Sans hébergée dans `assets/` (licence SIL OFL), plus d’appel à Google Fonts.
 - `robots.txt` : tout est ouvert (robots des IA inclus) sauf `devis.php`.
 
