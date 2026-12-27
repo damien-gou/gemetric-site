@@ -438,7 +438,8 @@ ZONES = [("Nice", "06"), ("Saint-Laurent-du-Var", "06"), ("Cagnes-sur-Mer", "06"
          ("Saint-Jean-Cap-Ferrat", "06"), ("Beaulieu-sur-Mer", "06"), ("Èze", "06"), ("Cap-d’Ail", "06"),
          ("Beausoleil", "06"), ("La Turbie", "06"), ("Roquebrune-Cap-Martin", "06"), ("Menton", "06"),
          ("Saint-André-de-la-Roche", "06"), ("La Trinité", "06"), ("Saint-Martin-du-Var", "06"), ("Carros", "06"),
-         ("Vence", "06"), ("Saint-Paul-de-Vence", "06"), ("Antibes", "06")]
+         ("Vence", "06"), ("Saint-Paul-de-Vence", "06"), ("Antibes", "06"),
+         ("Cannes", "06"), ("Mandelieu-la-Napoule", "06")]
 
 # ---------------------------------------------------------------------------
 # Photos (fournies par le client)

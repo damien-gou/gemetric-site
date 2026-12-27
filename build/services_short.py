@@ -207,7 +207,7 @@ SERVICES["etat-descriptif-division-copropriete"] = dict(
     faq=[("EDD, règlement de copropriété, modificatif : quelle différence ?", "L’état descriptif de division identifie chaque lot et sa quote-part de parties communes. Le règlement de copropriété fixe les règles de vie et d’usage de l’immeuble. Le modificatif met l’EDD à jour quand un lot change."),
          ("Qui décide de la vente d’une partie commune ?", "L’assemblée générale, à la majorité prévue par la loi du 10 juillet 1965."),
          ("Comment sont calculés les tantièmes ?", "Selon la valeur relative de chaque lot : consistance, superficie et situation (art. 5 de la loi de 1965)."),
-         ("Intervenez-vous en dehors de Nice ?", "Oui, sur la Côte d’Azur, notamment à Antibes, Cagnes-sur-Mer, Villefranche-sur-Mer et Menton. Indiquez-nous l’adresse de l’immeuble.")],
+         ("Intervenez-vous en dehors de Nice ?", "Oui, sur la Côte d’Azur, notamment à Antibes, Cannes, Cagnes-sur-Mer et Menton. Indiquez-nous l’adresse de l’immeuble.")],
     related=["division-en-volumes", "releve-architecte-nice", "bornage-terrain-nice"],
     cta_title="Une vente ou une réunion de lots ?",
     cta_text="Indiquez l’adresse et l’opération envisagée.",

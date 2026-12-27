@@ -548,7 +548,7 @@ def zone_page():
 <section class="section"><div class="wrap"><div class="sec-head rv"><h2>Questions fréquentes</h2></div>{faq_html(faq)}</div></section>
 {band("Un projet sur la Côte d’Azur ?", "Indiquez l’adresse du bien : nous vous rappelons.")}"""
     title = "Zone d’intervention : géomètre-expert autour de Nice | GE Metric"
-    desc = "Géomètre-expert basé à Nice : missions à Saint-Laurent-du-Var, Cagnes-sur-Mer, Villefranche, Èze, Menton, Vence, Antibes et sur la Côte d’Azur."
+    desc = "Géomètre-expert basé à Nice : missions à Saint-Laurent-du-Var, Cagnes-sur-Mer, Villefranche, Èze, Menton, Vence, Antibes, Cannes, Mandelieu et sur la Côte d’Azur."
     return (title, desc, ld(org_schema(), website_schema(), webpage_schema("geometre-expert-nice", title, desc, faq=faq), crumbs_schema(items)), body)
 
 def commune_photo(c):
