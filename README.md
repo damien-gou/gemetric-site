@@ -1,11 +1,11 @@
 # GE Metric — site web
 
-Refonte du site de GE Metric, géomètre-expert à Nice (Nice et Côte d'Azur). Optimisé SEO / GEO, 18 pages statiques.
+Refonte du site de GE Metric, géomètre-expert à Nice (Nice et Côte d'Azur). Optimisé SEO / GEO, 20 pages statiques.
 
 ## Structure
 
 - `dist/` — le site prêt à déployer (HTML statique, `sitemap.xml`, `robots.txt`, `llms.txt`).
-- `build/` — le générateur : `content.py` (infos du cabinet, reprises du site d'origine), `services_short.py` (contenu des 9 landing pages), `mentions.html` (mentions légales et CGV), `build.py` (gabarits).
+- `build/` — le générateur : `content.py` (infos du cabinet, reprises du site d'origine), `services_short.py` (contenu des 10 landing pages), `mentions.html` (mentions légales et CGV), `build.py` (gabarits).
 - `assets/` — styles, script, logo et photos (copiés dans `dist/assets/` à la génération).
 - `static/` — fichiers serveur copiés à la racine de `dist/` : `.htaccess` (HTTPS, domaines, redirections 301 de l'ancien WordPress, cache) et `devis.php` (envoi du formulaire de devis).
 

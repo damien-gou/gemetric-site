@@ -21,6 +21,10 @@ ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 ICON_ARROW = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 CORNER = '<span class="ic card-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 
+def page_date(slug):
+    """Date de la page : celle de la génération, ou sa date de publication si elle est plus récente (published)."""
+    return max(BUILD_DATE, SERVICES.get(slug, {}).get("published", ""))
+
 def url(slug):
     return SITE + "/" if slug == "index" else f"{SITE}/{slug}.html"
 
@@ -61,7 +65,7 @@ def org_schema():
             {"@type": "PropertyValue", "propertyID": "SIRET", "value": "99258147000018"},
             {"@type": "PropertyValue", "propertyID": "RCS Nice", "value": "992 581 470"},
             {"@type": "PropertyValue", "propertyID": "Ordre des Géomètres-Experts", "value": "STR_00000186"}],
-        "knowsAbout": ["Bornage", "Division parcellaire", "Servitudes", "Relevé topographique", "Implantation",
+        "knowsAbout": ["Bornage", "Division parcellaire", "Servitudes", "Relevé topographique", "Nivellement", "Implantation",
                        "État descriptif de division", "Règlement de copropriété", "Diagnostic technique global", "Division en volumes",
                        "Relevé d’architecte", "Nuage de points 3D"],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services de géomètre-expert",
@@ -104,7 +108,7 @@ def webpage_schema(slug, title, desc, kind="WebPage", crumbs=True, main=None, fa
     """Nœud WebPage : relie chaque page au site, au cabinet et à son fil d’Ariane (lecture par les moteurs et les IA)."""
     o = {"@type": kind, "@id": url(slug) + "#webpage", "url": url(slug), "name": title, "description": desc,
          "inLanguage": "fr-FR", "isPartOf": {"@id": SITE_ID}, "about": {"@id": main or ORG_ID},
-         "publisher": {"@id": ORG_ID}, "dateModified": BUILD_DATE,
+         "publisher": {"@id": ORG_ID}, "dateModified": page_date(slug),
          "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE[0], "width": OG_IMAGE[1], "height": OG_IMAGE[2]}}
     if crumbs: o["breadcrumb"] = {"@id": url(slug) + "#breadcrumb"}
     if faq:  # page de questions-réponses : FAQPage est un sous-type de WebPage
@@ -293,7 +297,7 @@ def footer_html(slug=""):
 </div></div>
 <div class="foot-legal"><div class="wrap"><span>SASU GE METRIC · Société de Géomètres-Experts · Ordre des Géomètres-Experts n° STR_00000186 · RCS 992 581 470 NICE</span><span>Copyright © 2026 Gemetric</span></div></div>
 </footer>
-<div class="mbar"><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="mbar-phone">{ICON_PHONE}Appeler</a><a class="btn btn-red" href="{'#devis-form' if slug == 'contact' else 'contact.html'}" data-cta="mbar-devis">Demander un devis</a></div>
+<div class="mbar"><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="mbar-phone">{ICON_PHONE}Appeler</a><a class="btn btn-red" href="{'#devis-form' if slug == 'contact' else '#devis' if SERVICES.get(slug, {}).get('form') else 'contact.html'}" data-cta="mbar-devis">Demander un devis</a></div>
 <script src="assets/site.js?v={asset_v('site.js')}" defer></script>"""
 
 def crumbs_html(items):
@@ -374,6 +378,56 @@ def doc(slug, title, desc, schema, body, artifact=False, short=None):
         return head + "\n" + main + "\n"
     return f'<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n{head}\n</head>\n<body>\n{main}\n</body>\n</html>\n'
 
+def nivellement_svg():
+    """Principe du nivellement direct : 42,180 + 1,620 − 0,845 = 42,955."""
+    label = ("Schéma : un niveau vise une mire posée sur un repère d’altitude 42,180 m (lecture 1,620), puis une mire posée "
+             "sur le terrain (lecture 0,845). L’altitude du second point est 42,955 m, soit un dénivelé de 0,775 m.")
+    def mire(x, base):
+        ticks = "".join(f'<path d="M{x-6} {y}h{12 if k % 5 == 0 else 6}"/>' for k, y in enumerate(range(base - 10, 58, -10)))
+        return f'<rect x="{x-7}" y="54" width="14" height="{base-54}" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><g stroke="var(--ink)" stroke-width="1">{ticks}</g>'
+    return f"""<svg class="plan" viewBox="0 0 480 330" role="img" aria-label="{esc(label)}"><rect width="480" height="330" fill="var(--surface)"/>
+<path d="M0 262 H112 C 190 262 230 236 300 212 S 380 185 410 185 H480 V330 H0Z" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.5"/>
+{mire(90, 262)}{mire(400, 185)}
+<path d="M240 118 L214 243 M240 118 L240 234 M240 118 L268 224" stroke="var(--ink)" stroke-width="3" fill="none"/>
+<rect x="222" y="92" width="36" height="20" rx="4" fill="var(--ink)"/><rect x="232" y="112" width="16" height="8" fill="var(--ink)"/>
+<path d="M222 102H90M258 102H400" stroke="var(--red)" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="90" cy="102" r="5" fill="var(--red)"/><circle cx="400" cy="102" r="5" fill="var(--red)"/>
+<circle cx="90" cy="262" r="6" fill="var(--red)"/><circle cx="400" cy="185" r="6" fill="var(--red)"/>
+<g class="niv-t"><text x="108" y="92">lecture 1,620</text><text x="384" y="92" text-anchor="end">lecture 0,845</text>
+<text x="240" y="62" text-anchor="middle">niveau</text>
+<text x="24" y="290"><tspan class="b">Repère connu</tspan><tspan x="24" dy="21">42,180 m</tspan></text>
+<text x="462" y="222" text-anchor="end"><tspan class="b">Votre terrain</tspan><tspan x="462" dy="21">42,955 m</tspan></text>
+<text x="462" y="290" text-anchor="end"><tspan class="b r">Dénivelé + 0,775 m</tspan></text></g></svg>"""
+
+def hero_visual(s):
+    """Visuel du hero : photo si la page en déclare une (hero_photo), sinon plan dessiné."""
+    if s.get("hero_photo"):
+        key, pos = s["hero_photo"]
+        return (f'<figure class="hero-plan hero-shot">{img_tag(key, pos, eager=True, sizes="(max-width: 500px) 500px, (max-width: 900px) 100vw, 1020px")}'
+                f'<figcaption>{esc(PHOTOS[key]["caption"])}</figcaption></figure>')
+    return f'<div class="hero-plan">{plan_svg(s["plan"], "Illustration : " + s["nav"])}</div>'
+
+def explain_section(s):
+    """Section pédagogique facultative (explain) : définition, vocabulaire et schéma."""
+    e = s.get("explain")
+    if not e: return ""
+    terms = "".join(f"<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>" for a, b in e["terms"])
+    return f"""
+<section class="section"><div class="wrap split split-center">
+<div class="rv"><div class="sec-head"><h2>{esc(e["title"])}</h2><p>{esc(e["text"])}</p></div><dl class="terms">{terms}</dl></div>
+<figure class="explain-fig rv">{nivellement_svg()}<figcaption>{esc(e["caption"])}</figcaption></figure>
+</div></section>
+"""
+
+def form_section(s):
+    """Fin de landing page : formulaire de devis dans la page (form=True), sinon bandeau vers Contact."""
+    if not s.get("form"): return band(s["cta_title"], s["cta_text"], s["pillar"])
+    return f"""<section class="section" id="devis"><div class="wrap split form-split">
+<div class="sec-head"><h2>{esc(s["cta_title"])}</h2><p>{esc(s["cta_text"])}</p>{trust_html()}
+<div class="cta-row"><a class="btn btn-line" href="tel:{PHONE_INTL}" data-cta="form-phone">{ICON_PHONE}{PHONE}</a></div></div>
+<div>{devis_form(service=s["nav"], placeholder=s["form_placeholder"])}</div>
+</div></section>"""
+
 # ---------------------------------------------------------------- pages
 def service_page(slug, s):
     # Fil d’Ariane à deux niveaux : les pôles n’ont pas de page propre (l’ancien niveau « Foncier » pointait vers le bornage)
@@ -401,16 +455,16 @@ def service_page(slug, s):
 <div class="panel hero-copy">
 <h1 class="h1-lp"><span class="eyebrow">{esc(kw)}</span><span class="sr-only"> : </span><span class="h1-hook">{s["h1"]}</span></h1>
 <p class="lede">{esc(s["lede"])}</p>
-<div class="cta-row"><a class="btn btn-red" href="contact.html#{s["pillar"]}" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a></div>
+<div class="cta-row"><a class="btn btn-red" href="{"#devis" if s.get("form") else "contact.html#" + s["pillar"]}" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a></div>
 </div>
-<div class="hero-plan">{plan_svg(s["plan"], "Illustration : " + s["nav"])}</div>
+{hero_visual(s)}
 </div></section>
 
 <section class="brief-wrap" aria-labelledby="enbref"><div class="wrap"><div class="brief brief-grid rv">
 <p class="brief-text"><b id="enbref">En bref.</b> {esc(s["answer"])}</p>
 <dl class="brief-dl">{dlrow}</dl>
 </div></div></section>
-
+{explain_section(s)}
 <section class="section"><div class="wrap">
 <div class="sec-head rv"><h2>{esc(s["pains_title"])}</h2>{pains_intro}</div>
 <div class="pain-grid rv-group pains-{3 if len(s["pains"])==3 else 2}">{pains}</div>
@@ -431,7 +485,7 @@ def service_page(slug, s):
 <div class="sec-head rv"><h2>Ces missions vont souvent ensemble</h2></div>
 <div class="cards cards-3">{rel}</div>
 </div></section>
-{band(s["cta_title"], s["cta_text"], s["pillar"])}"""
+{form_section(s)}"""
     schema = ld(org_schema(), website_schema(), webpage_schema(slug, s["title"], s["desc"], main=url(slug) + "#service", faq=faq_schema),
                 service_schema(slug, s), crumbs_schema(items))
     return s["title"], s["desc"], schema, body
@@ -625,22 +679,24 @@ def cabinet_page():
     desc = "Adrien Arnal, géomètre-expert diplômé de l’ESGT, assermenté auprès de l’Ordre en 2020, fondateur de GE Metric à Nice en 2025. Rigueur, écoute et pédagogie."
     return (title, desc, ld(org_schema(), person_schema(), website_schema(), webpage_schema("cabinet-adrien-arnal", title, desc, kind="AboutPage"), crumbs_schema(items)), body)
 
-def contact_page():
-    items = [("Accueil", "index"), ("Contactez-nous", "contact")]
-    opts = "".join(f'<option data-key="{p["key"]}" value="{esc(p["option"])}">{esc(p["option"])}</option>' for p in PILLARS)
-    body = f"""{crumbs_html(items)}
-<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy contact-copy"><span class="eyebrow">Contact</span><h1>Devis de <span class="nw">géomètre-expert</span> <span class="nw">à Nice</span></h1>
-<p class="lede">Décrivez votre projet et l’adresse du bien : nous revenons vers vous avec un devis.</p>
-<form class="form" id="devis-form" action="devis.php" method="post" novalidate>
+def devis_form(opts="", service=None, placeholder="Ex. : je souhaite vendre une partie de mon terrain à Nice, environ 1 200 m², accès par un chemin privé."):
+    """Formulaire de devis (envoi : devis.php, comportement : site.js), partagé par Contact et les landing pages.
+    service : mission imposée par la page (champ caché, formulaire raccourci) ; sinon liste déroulante opts."""
+    if service:
+        service_field = f'<input type="hidden" id="f-service" name="service" value="{esc(service)}">'
+        delai_field = ""
+    else:
+        service_field = f'''<div class="field"><label for="f-service">Type de mission</label><select id="f-service" name="service">{opts}<option data-key="autre" value="Autre / je ne sais pas">Autre / je ne sais pas</option></select></div>'''
+        delai_field = '''<div class="field"><label for="f-delai">Échéance souhaitée</label><select id="f-delai" name="delai"><option>Dès que possible</option><option>Dans le mois</option><option>Dans les 3 mois</option><option>Pas d’échéance précise</option></select></div>'''
+    return f"""<form class="form" id="devis-form" action="devis.php" method="post" novalidate>
 <div class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
 <div class="row"><div class="field"><label for="f-nom">Nom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
 <div class="field"><label for="f-tel">Numéro de téléphone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div></div>
 <div class="row"><div class="field"><label for="f-email">E-mail *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-<div class="field"><label for="f-service">Type de mission</label><select id="f-service" name="service">{opts}<option data-key="autre" value="Autre / je ne sais pas">Autre / je ne sais pas</option></select></div></div>
+{service_field}</div>
 <div class="row"><div class="field"><label for="f-adresse">Adresse du bien</label><input id="f-adresse" name="adresse" autocomplete="street-address"></div>
-<div class="field"><label for="f-delai">Échéance souhaitée</label><select id="f-delai" name="delai"><option>Dès que possible</option><option>Dans le mois</option><option>Dans les 3 mois</option><option>Pas d’échéance précise</option></select></div></div>
-<div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="Ex. : je souhaite vendre une partie de mon terrain à Nice, environ 1 200 m², accès par un chemin privé."></textarea></div>
+{delai_field}</div>
+<div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="{esc(placeholder)}"></textarea></div>
 <p class="legal">Les informations recueillies par nos formulaires nous sont transmises par mail et sont destinées à un usage interne uniquement.</p>
 <div class="cta-row"><button class="btn btn-red" type="submit" data-cta="form-submit">Envoyer ma demande {ICON_ARROW}</button><span class="cta-note">* champs obligatoires</span></div>
 </form>
@@ -653,8 +709,16 @@ def contact_page():
 <p>Envoyez-la à <b style="user-select:all">{EMAIL}</b> : ouvrez votre messagerie avec le bouton ci-dessous, ou copiez le texte. Vous pouvez aussi appeler le <b class="nw" style="user-select:all">{PHONE}</b>.</p>
 <pre id="devis-text"></pre>
 <div class="cta-row"><a class="btn btn-red" id="devis-mailto" href="mailto:{EMAIL}">Ouvrir ma messagerie</a><button class="btn btn-line" type="button" id="devis-copy">Copier la demande</button><button class="btn btn-line" type="button" id="devis-edit">Modifier</button></div>
-</div>
-</div>
+</div>"""
+
+def contact_page():
+    items = [("Accueil", "index"), ("Contactez-nous", "contact")]
+    opts = "".join(f'<option data-key="{p["key"]}" value="{esc(p["option"])}">{esc(p["option"])}</option>' for p in PILLARS)
+    body = f"""{crumbs_html(items)}
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy contact-copy"><span class="eyebrow">Contact</span><h1>Devis de <span class="nw">géomètre-expert</span> <span class="nw">à Nice</span></h1>
+<p class="lede">Décrivez votre projet et l’adresse du bien : nous revenons vers vous avec un devis.</p>
+{devis_form(opts)}</div>
 <aside class="answer"><div class="answer-head"><span>Coordonnées</span><span>GE Metric</span></div>
 <div class="answer-body"><dl><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}" style="user-select:all">{PHONE}</a></dd><dt>E-mail</dt><dd><a href="mailto:{EMAIL}" style="user-select:all">{EMAIL}</a></dd><dt>Adresse</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2].upper()}</dd><dt>Horaires</dt><dd>Du lundi au vendredi<br>8 h – 18 h</dd><dt>Zone</dt><dd>Nice &amp; Côte d'Azur</dd></dl>
 </div></aside>
@@ -719,7 +783,7 @@ build(OUT_ART, True)
 # SEO / GEO files (prod)
 with open(os.path.join(OUT_PROD, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-    for sl in pages: f.write(f"  <url><loc>{url(sl)}</loc><lastmod>{BUILD_DATE}</lastmod></url>\n")
+    for sl in pages: f.write(f"  <url><loc>{url(sl)}</loc><lastmod>{page_date(sl)}</lastmod></url>\n")
     f.write("</urlset>\n")
 
 # Un seul groupe de règles pour tous les robots (les robots nommés lisent uniquement leur groupe) :
