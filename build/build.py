@@ -18,7 +18,6 @@ OG_IMAGE = (SITE + "/assets/nice-baie-des-anges-1600.jpg", 1600, 1067)
 PERSON_ID = SITE + "/#adrien-arnal"
 # Photo de fond en « cover » : sur mobile la section est haute, l'image déborde en largeur
 ZONE_SIZES = "(max-width: 960px) 250vw, 100vw"
-OPT = {p["key"]: p["option"] for p in PILLARS}
 PILLAR = {p["key"]: p for p in PILLARS}
 
 ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
@@ -36,7 +35,7 @@ ICON_LINKEDIN = '<svg class="ic-li" viewBox="0 0 24 24" fill="currentColor" aria
 ICON_ARROW = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 CORNER = '<span class="ic card-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 
-PAGE_UPDATED = {"index": "2026-12-27"}  # pages hors SERVICES dont le contenu a changé après BUILD_DATE
+PAGE_UPDATED = {"index": "2026-12-27", "contact": "2026-12-27"}  # pages hors SERVICES dont le contenu a changé après BUILD_DATE
 
 def page_date(slug):
     """Date de la page : celle de la génération, ou sa date de publication si elle est plus récente (published)."""
@@ -446,9 +445,9 @@ def explain_section(s):
 </div></section>
 """
 
-def form_section(s):
+def form_section(slug, s):
     """Fin de landing page : formulaire de devis dans la page (form=True), sinon bandeau vers Contact."""
-    if not s.get("form"): return band(s["cta_title"], s["cta_text"], s["pillar"])
+    if not s.get("form"): return band(s["cta_title"], s["cta_text"], slug)
     return f"""<section class="section" id="devis"><div class="wrap split form-split">
 <div class="sec-head"><h2>{esc(s["cta_title"])}</h2><p>{esc(s["cta_text"])}</p>{trust_html()}
 <div class="cta-row"><a class="btn btn-line" href="tel:{PHONE_INTL}" data-cta="form-phone">{ICON_PHONE}{PHONE}</a></div></div>
@@ -482,7 +481,7 @@ def service_page(slug, s):
 <div class="panel hero-copy">
 <h1 class="h1-lp"><span class="eyebrow">{esc(kw)}</span><span class="sr-only"> : </span><span class="h1-hook">{s["h1"]}</span></h1>
 <p class="lede">{esc(s["lede"])}</p>
-<div class="cta-row"><a class="btn btn-red" href="{"#devis" if s.get("form") else "contact.html#" + s["pillar"]}" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a></div>
+<div class="cta-row"><a class="btn btn-red" href="{"#devis" if s.get("form") else "contact.html#" + slug}" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a></div>
 </div>
 {hero_visual(s)}
 </div></section>
@@ -512,7 +511,7 @@ def service_page(slug, s):
 <div class="sec-head rv"><h2>Ces missions vont souvent ensemble</h2></div>
 <div class="cards cards-3">{rel}</div>
 </div></section>
-{form_section(s)}"""
+{form_section(slug, s)}"""
     schema = ld(org_schema(), website_schema(), webpage_schema(slug, s["title"], s["desc"], main=url(slug) + "#service", faq=faq_schema),
                 service_schema(slug, s), crumbs_schema(items))
     return s["title"], s["desc"], schema, body
@@ -715,24 +714,31 @@ def cabinet_page():
     desc = "Adrien Arnal, géomètre-expert diplômé de l’ESGT, assermenté auprès de l’Ordre en 2020, fondateur de GE Metric à Nice en 2025. Rigueur, écoute et pédagogie."
     return (title, desc, ld(org_schema(), person_schema(), website_schema(), webpage_schema("cabinet-adrien-arnal", title, desc, kind="AboutPage"), crumbs_schema(items)), body)
 
-def devis_form(opts="", service=None, placeholder="Ex. : je souhaite vendre une partie de mon terrain à Nice, environ 1 200 m², accès par un chemin privé."):
+def choices(kind, name, legend, hint, options, cls=""):
+    """Groupe de boutons à cocher (kind : checkbox ou radio). options : (libellé, clés d'ancre, exclusif)."""
+    items = "".join(
+        f'<label class="choice"><input type="{kind}" name="{name}" value="{esc(label)}"'
+        + (f' data-keys="{" ".join(keys)}"' if keys else "") + (" data-solo" if solo else "")
+        + f'><span class="choice-box">{esc(label)}</span></label>' for label, keys, solo in options)
+    hint_html = f' <span class="choices-hint">{esc(hint)}</span>' if hint else ""
+    return f'<fieldset class="choices {cls}"><legend>{esc(legend)}{hint_html}</legend><div class="choices-list">{items}</div></fieldset>'
+
+def devis_form(service=None, placeholder="Ex. : je souhaite vendre une partie de mon terrain à Nice, environ 1 200 m², accès par un chemin privé."):
     """Formulaire de devis (envoi : devis.php, comportement : site.js), partagé par Contact et les landing pages.
-    service : mission imposée par la page (champ caché, formulaire raccourci) ; sinon liste déroulante opts."""
+    service : mission imposée par la page (champ caché, formulaire raccourci) ; sinon boutons MISSIONS et ECHEANCES."""
     if service:
-        service_field = f'<input type="hidden" id="f-service" name="service" value="{esc(service)}">'
-        delai_field = ""
+        choix = f'<input type="hidden" name="service" value="{esc(service)}">'
     else:
-        service_field = f'''<div class="field"><label for="f-service">Type de mission</label><select id="f-service" name="service">{opts}<option data-key="autre" value="Autre / je ne sais pas">Autre / je ne sais pas</option></select></div>'''
-        delai_field = '''<div class="field"><label for="f-delai">Échéance souhaitée</label><select id="f-delai" name="delai"><option>Dès que possible</option><option>Dans le mois</option><option>Dans les 3 mois</option><option>Pas d’échéance précise</option></select></div>'''
+        choix = (choices("checkbox", "service[]", "Votre besoin", "plusieurs choix possibles", [(m["label"], m["pages"], m.get("solo")) for m in MISSIONS])
+                 + choices("radio", "delai", "Échéance souhaitée", "", [(e, (), False) for e in ECHEANCES]))
     return f"""<form class="form" id="devis-form" action="devis.php" method="post" novalidate>
 <div class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
+{choix}
 <div class="row"><div class="field"><label for="f-nom">Nom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
 <div class="field"><label for="f-tel">Numéro de téléphone *</label><input id="f-tel" name="tel" type="tel" required autocomplete="tel"></div></div>
 <div class="row"><div class="field"><label for="f-email">E-mail *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-{service_field}</div>
-<div class="row"><div class="field"><label for="f-adresse">Adresse du bien</label><input id="f-adresse" name="adresse" autocomplete="street-address"></div>
-{delai_field}</div>
-<div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="{esc(placeholder)}"></textarea></div>
+<div class="field"><label for="f-adresse">Adresse du bien</label><input id="f-adresse" name="adresse" autocomplete="street-address"></div></div>
+<div class="field"><label for="f-message">Message (facultatif)</label><textarea id="f-message" name="message" placeholder="{esc(placeholder)}"></textarea></div>
 <p class="legal">Les informations recueillies par nos formulaires nous sont transmises par mail et sont destinées à un usage interne uniquement.</p>
 <div class="cta-row"><button class="btn btn-red" type="submit" data-cta="form-submit">Envoyer ma demande {ICON_ARROW}</button><span class="cta-note">* champs obligatoires</span></div>
 </form>
@@ -749,12 +755,11 @@ def devis_form(opts="", service=None, placeholder="Ex. : je souhaite vendre une 
 
 def contact_page():
     items = [("Accueil", "index"), ("Contactez-nous", "contact")]
-    opts = "".join(f'<option data-key="{p["key"]}" value="{esc(p["option"])}">{esc(p["option"])}</option>' for p in PILLARS)
     body = f"""{crumbs_html(items)}
 <section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy contact-copy"><span class="eyebrow">Contact</span><h1>Devis de <span class="nw">géomètre-expert</span> <span class="nw">à Nice</span></h1>
 <p class="lede">Décrivez votre projet et l’adresse du bien : nous revenons vers vous avec un devis.</p>
-{devis_form(opts)}</div>
+{devis_form()}</div>
 <aside class="answer"><div class="answer-head"><span>Coordonnées</span><span>GE Metric</span></div>
 <div class="answer-body"><dl><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}" style="user-select:all">{PHONE}</a></dd><dt>E-mail</dt><dd><a href="mailto:{EMAIL}" style="user-select:all">{EMAIL}</a></dd><dt>Adresse</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2].upper()}</dd><dt>Horaires</dt><dd>Du lundi au vendredi<br>8 h – 18 h</dd><dt>Zone</dt><dd>Nice &amp; Côte d'Azur</dd></dl>
 </div></aside>

@@ -72,19 +72,28 @@ if ((int) $duree < DELAI_MINI_S) {
 }
 
 // Champs
-$champ = function (string $nom, int $max) {
-    $v = trim((string) ($_POST[$nom] ?? ''));
+$nettoyer = function (string $v, int $max) {
+    $v = trim($v);
     $v = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $v) ?? '';
     return mb_substr($v, 0, $max, 'UTF-8');
 };
+$champ = fn(string $nom, int $max) => $nettoyer(is_string($_POST[$nom] ?? null) ? $_POST[$nom] : '', $max);
 $ligne = fn(string $v) => trim(preg_replace('/[\r\n]+/', ' ', $v));
 
 $nom     = $ligne($champ('nom', 120));
 $tel     = $ligne($champ('tel', 40));
 $email   = $ligne($champ('email', 160));
-$service = $ligne($champ('service', 120));
+// Besoin : plusieurs boutons cochés (service[]) sur Contact, valeur unique sur les landing pages
+$services = [];
+foreach (array_slice((array) ($_POST['service'] ?? []), 0, 15) as $valeur) {
+    $valeur = is_string($valeur) ? $ligne($nettoyer($valeur, 120)) : '';
+    if ($valeur !== '' && !in_array($valeur, $services, true)) { $services[] = $valeur; }
+}
+$service = $services ? implode(', ', $services) : 'Non précisé';
+$autres  = count($services) - 1;
+$serviceObjet = ($services[0] ?? 'Besoin non précisé') . ($autres > 0 ? " + $autres autre" . ($autres > 1 ? 's' : '') : '');
 $adresse = $ligne($champ('adresse', 250));
-$delai   = $ligne($champ('delai', 60));
+$delai   = $ligne($champ('delai', 60)) ?: 'Non précisée';
 $message = $champ('message', 5000);
 
 if ($nom === '' || $tel === '' || $email === '') {
@@ -134,11 +143,11 @@ $ecrireCompteur($fichierGlobal, $global);
 $date = date('d/m/Y H:i');
 $corps = "Nouvelle demande de devis reçue par le site gemetric.fr le $date\n\n"
        . "Nom : $nom\nE-mail : $email\nTéléphone : $tel\n"
-       . "Intéressé pour : $service\nAdresse du bien : $adresse\nÉchéance : $delai\n\n"
+       . "Besoin : $service\nAdresse du bien : $adresse\nÉchéance : $delai\n\n"
        . "Message :\n$message\n\n"
        . "-- \nRépondez directement à cet e-mail pour écrire au client.\n";
 
-$sujet = '=?UTF-8?B?' . base64_encode("Demande de devis — $service — $nom") . '?=';
+$sujet = '=?UTF-8?B?' . base64_encode("Demande de devis — $serviceObjet — $nom") . '?=';
 $entetes = [
     'From: =?UTF-8?B?' . base64_encode('Site GE Metric') . '?= <' . EXPEDITEUR . '>',
     'Reply-To: ' . $email,

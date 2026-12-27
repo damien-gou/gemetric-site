@@ -413,6 +413,24 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .field input:user-invalid,.field textarea:user-invalid{border-color:var(--red-ink);background-color:var(--surface)}
 .field textarea{min-height:130px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 18%,transparent)}
+/* Choix multiples ou unique : vraies cases / boutons radio, présentés en boutons. La marque est toujours là : cocher ne change pas la largeur. */
+.choices{border:0;margin:0;padding:0;min-width:0}
+.choices legend{padding:0;margin-bottom:.55rem;font-size:.78rem;font-weight:600;letter-spacing:.03em;color:var(--ink-2)}
+.choices-hint{font-weight:500;letter-spacing:0;color:var(--ink-3)}
+.choices-hint::before{content:"· "}
+.choices-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.choice{position:relative;display:block;max-width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choice-box{display:flex;align-items:center;gap:.55rem;min-height:44px;padding:.5rem .95rem .5rem .75rem;font-size:.92rem;font-weight:500;line-height:1.25;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:var(--pill);user-select:none;-webkit-user-select:none;transition:border-color .2s,background-color .2s}
+.choice-box::before{content:"";flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--ink-3);background:var(--surface) center/14px no-repeat;transition:border-color .2s,background-color .2s}
+.choice input[type=radio]+.choice-box::before{border-radius:50%}
+@media (max-width:620px){.choices-list{gap:.45rem}.choice-box{gap:.45rem;padding-inline:.65rem .8rem;font-size:.9rem;letter-spacing:-.01em}}
+@media (hover:hover){.choice:hover .choice-box{border-color:var(--ink-3)}}
+.choice input:checked+.choice-box{background:var(--red-soft);border-color:var(--red)}
+.choice input:checked+.choice-box::before{border-color:var(--red-fill);background-color:var(--red-fill);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m5%2012.5%204.5%204.5L19%207.5%22/%3E%3C/svg%3E")}
+.choice input[type=radio]:checked+.choice-box::before{background-image:radial-gradient(circle,#fff 0 3.5px,transparent 4px)}
+.choice input:focus-visible+.choice-box{outline:2px solid var(--red);outline-offset:2px}
+@media (forced-colors:active){.choice input:checked+.choice-box{outline:2px solid Highlight}}
 .form .legal{font-size:.8rem;color:var(--ink-3)}
 .form-done{background:var(--surface);border:1px solid var(--ink);border-radius:var(--r-lg);padding:1.5rem;display:grid;gap:1rem}
 .form-trap{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
