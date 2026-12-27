@@ -50,6 +50,7 @@ def org_schema():
                     "addressLocality": ADDRESS[2], "addressRegion": "Provence-Alpes-Côte d’Azur", "addressCountry": "FR"},
         "areaServed": [{"@type": "AdministrativeArea", "name": "Côte d’Azur"}, {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}]
                       + [{"@type": "City", "name": n} for n, _ in ZONES],
+        "geo": {"@type": "GeoCoordinates", "latitude": GOOGLE["lat"], "longitude": GOOGLE["lng"]},
         "hasMap": GOOGLE["url"],
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": HOURS_DAYS, "opens": HOURS_OPEN, "closes": HOURS_CLOSE}],
         "founder": {"@type": "Person", "@id": PERSON_ID, "name": "Adrien Arnal", "jobTitle": "Géomètre-Expert"},
