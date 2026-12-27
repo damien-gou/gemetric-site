@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import datetime, json, os, random, sys, html as H
+import datetime, json, os, random, re, sys, html as H
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 from services_short import SERVICES, SERVICE_PHOTOS, FLOW
@@ -36,9 +36,11 @@ ICON_LINKEDIN = '<svg class="ic-li" viewBox="0 0 24 24" fill="currentColor" aria
 ICON_ARROW = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 CORNER = '<span class="ic card-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 
+PAGE_UPDATED = {"index": "2026-12-27"}  # pages hors SERVICES dont le contenu a changé après BUILD_DATE
+
 def page_date(slug):
     """Date de la page : celle de la génération, ou sa date de publication si elle est plus récente (published)."""
-    return max(BUILD_DATE, SERVICES.get(slug, {}).get("published", ""))
+    return max(BUILD_DATE, SERVICES.get(slug, {}).get("published", ""), PAGE_UPDATED.get(slug, ""))
 
 def url(slug):
     return SITE + "/" if slug == "index" else f"{SITE}/{slug}.html"
@@ -106,8 +108,13 @@ def crumbs_schema(items):
     return {"@type": "BreadcrumbList", "@id": url(items[-1][1]) + "#breadcrumb",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": url(s)} for i, (n, s) in enumerate(items)]}
 
+FAQ_LINK = re.compile(r"\[\[([^|\]]+)\|([^\]]+)\]\]")
+def faq_text(a):
+    """Réponse sans les liens [[page|texte]] : JSON-LD et llms.txt."""
+    return FAQ_LINK.sub(r"\2", a)
+
 def faq_entities(faq):
-    return [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]
+    return [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": faq_text(a)}} for q, a in faq]
 
 def service_schema(slug, s):
     return {"@type": "Service", "@id": url(slug) + "#service",
@@ -373,8 +380,10 @@ def trust_html():
 def faq_html(faq):
     """faq : liste de (question, réponse) ou (question, réponse, à_confirmer)."""
     def item(q, a, tbc=False):
+        answer = FAQ_LINK.sub(r'<a href="\1.html">\2</a>', esc(a))
         badge = '<span class="tbc" title="Chiffres en attente de validation par le cabinet">à confirmer</span> ' if tbc else ""
-        return f'<details><summary>{esc(q)}</summary><div class="a"><p>{badge}{esc(a)}</p></div></details>'
+        question = re.sub(r'(?i)géomètre-(?:expert|topographe)', r'<span class="nw">\g<0></span>', esc(q))
+        return f'<details><summary><span>{question}</span></summary><div class="a"><p>{badge}{answer}</p></div></details>'
     return '<div class="faq rv">' + "".join(item(*e) for e in faq) + "</div>"
 
 def faq_with_prices(slug, faq):
@@ -585,8 +594,10 @@ def home_page():
 {carte_villes(COMMUNES)}
 </div></section>
 
-<section class="section"><div class="wrap">
-<div class="sec-head rv"><h2>Faire appel à un <span class="nw">géomètre-expert</span> : vos questions</h2></div>
+<section class="section"><div class="wrap faq-split">
+<div class="sec-head rv"><h2>Faire appel à un <span class="nw">géomètre-expert</span> : vos questions</h2>
+<p>Une autre question ? Appelez Adrien Arnal, du lundi au vendredi.</p>
+<a class="link-phone" href="tel:{PHONE_INTL}" data-cta="faq-phone">{ICON_PHONE}{PHONE}</a></div>
 {faq_html(HOME_FAQ)}
 </div></section>
 {band("Un devis de géomètre à Nice ?", "Décrivez votre projet avec l’adresse du bien : nous revenons vers vous avec un devis.")}"""
@@ -835,6 +846,6 @@ with open(os.path.join(OUT_PROD, "llms.txt"), "w", encoding="utf-8") as f:
     f.write("\n")
     f.write("## Questions fréquentes\n\n")
     for q, a in HOME_FAQ:
-        f.write(f"- **{q}** {a}\n")
+        f.write(f"- **{q}** {faq_text(a)}\n")
     f.write(f"\n## Pages\n\n- [Accueil]({url('index')})\n- [Zone d’intervention]({url('geometre-expert-nice')})\n- [Le cabinet]({url('cabinet-adrien-arnal')})\n- [Contact]({url('contact')})\n- [Mentions légales]({url('mentions-legales')})\n")
 print("ok", len(pages), "pages")
