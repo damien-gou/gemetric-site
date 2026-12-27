@@ -62,7 +62,7 @@ def org_schema():
             {"@type": "PropertyValue", "propertyID": "RCS Nice", "value": "992 581 470"},
             {"@type": "PropertyValue", "propertyID": "Ordre des Géomètres-Experts", "value": "STR_00000186"}],
         "knowsAbout": ["Bornage", "Division parcellaire", "Servitudes", "Relevé topographique", "Implantation",
-                       "État descriptif de division", "Règlement de copropriété", "Division en volumes",
+                       "État descriptif de division", "Règlement de copropriété", "Diagnostic technique global", "Division en volumes",
                        "Relevé d’architecte", "Nuage de points 3D"],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services de géomètre-expert",
             "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": SERVICES[s]["nav"], "url": url(s)}}
