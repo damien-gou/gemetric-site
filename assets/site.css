@@ -221,6 +221,16 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .card-ic{position:absolute;right:1.1rem;bottom:1.1rem;width:40px;height:40px;background:var(--red-fill);color:var(--on-red)}
 .card-red .card-ic{background:var(--on-red);color:var(--red-fill)}
 .card-red .card-sub{opacity:1}
+/* pictogrammes des prestations (build/icones.py) */
+.card-pic{--pic-accent:var(--red);width:72px;height:72px;flex:none;margin:-4px 0 auto -7px;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.card-pic .a{stroke:var(--pic-accent);stroke-width:2.75}
+.card-pic .af{fill:var(--pic-accent);stroke:none}
+.card-pic .fond{fill:currentColor;fill-opacity:.16;stroke:none}
+.card-dark .card-pic{--pic-accent:#FF4248}
+.card-photo .card-pic{--pic-accent:currentColor}
+.card-red .card-pic{--pic-accent:#151414}
+.card:has(.card-pic){gap:1.5rem}
+@media (max-width:760px){.card-pic{position:absolute;margin:0;top:1.1rem;right:1.1rem;width:40px;height:40px;stroke-width:3}.card-pic .a{stroke-width:3.5}}
 
 
 

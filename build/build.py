@@ -5,6 +5,7 @@ from content import *
 from services_short import SERVICES, SERVICE_PHOTOS, FLOW
 import chiffres
 from communes import COMMUNES
+from icones import picto
 
 OUT_PROD = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/site/dist"
 OUT_ART = sys.argv[2] if len(sys.argv) > 2 else "/home/claude/site/artifact"
@@ -308,14 +309,14 @@ def crumbs_html(items):
     return f'<nav class="crumbs wrap" aria-label="Fil d’Ariane"><ol>{lis}</ol></nav>'
 
 VARIANTS = ["dark", "red", "light", "photo:port", "light", "dark", "photo:riviera", "light"]
-def card(href, tag, title, sub="", variant="light", eager=False):
+def card(href, tag, title, sub="", variant="light", eager=False, pic=""):
     bg = ""
     cls = variant
     if variant.startswith("photo:"):
         key = variant.split(":")[1]; cls = "photo"
         bg = img_tag(key, cls="card-bg", sizes="(max-width: 760px) 100vw, 300px")
     sub_html = f'<span class="card-sub">{esc(sub)}</span>' if sub else ""
-    return f'<a class="card card-{cls} rv" href="{href}">{bg}<span class="card-body"><b class="card-title">{esc(title)}</b>{sub_html}</span>{CORNER}</a>'
+    return f'<a class="card card-{cls} rv" href="{href}">{bg}{pic}<span class="card-body"><b class="card-title">{esc(title)}</b>{sub_html}</span>{CORNER}</a>'
 
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
 def reviews_html():
@@ -500,7 +501,7 @@ def home_page():
         links = "".join(f'<li><a href="{s}.html">{esc(SERVICES[s]["nav"])}</a></li>' for s in p["pages"])
         svcs += f'<article class="svc"><div class="svc-top"><h3>{esc(p["name"])}</h3></div><p>{p["desc"].split(". ")[0].rstrip(".")}.</p><ul>{links}</ul></article>'
     bio = f"<p>{esc(BIO[0])}</p><p><a href=\"cabinet-adrien-arnal.html\">Découvrir le cabinet →</a></p>"
-    router = "".join(card(f"{sl}.html", PILLAR[SERVICES[sl]["pillar"]]["name"], q, sub, VARIANTS[k % len(VARIANTS)]) for k, (sl, q, sub) in enumerate(HOME_ROUTER))
+    router = "".join(card(f"{sl}.html", PILLAR[SERVICES[sl]["pillar"]]["name"], q, sub, VARIANTS[k % len(VARIANTS)], pic=picto(sl)) for k, (sl, q, sub) in enumerate(HOME_ROUTER))
     B = [(842, 312), (950, 296), (968, 360), (854, 380)]
     edges = ""
     for k in range(4):
