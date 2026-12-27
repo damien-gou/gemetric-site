@@ -430,10 +430,13 @@ HOME_ROUTER = [
     ("scan-3d-nuage-de-points", "Le bâtiment est complexe ou patrimonial", "Nuage de points, acquisition 3D"),
 ]
 
+# Dans une réponse, [[page|texte]] devient un lien ; le JSON-LD et llms.txt reçoivent le texte seul.
 HOME_FAQ = [
-    ("Géomètre-expert ou géomètre-topographe ?", "Seul le géomètre-expert, inscrit à l’Ordre, peut fixer des limites de propriété et établir des plans de copropriété."),
-    ("Comment est calculé le prix ?", "Au cas par cas, selon la localisation, le terrain (pente, végétation, surface, accès), le type de mission et les documents à produire."),
-    ("Comment démarre une mission ?", "Au retour du devis signé, avec un acompte de 50 % et la copie de votre titre de propriété."),
+    ("Quand faire appel à un géomètre-expert ?", "Avant de [[bornage-terrain-nice|borner un terrain]], de [[division-parcellaire-nice|le diviser]], de [[plan-topographique-nice|préparer un permis de construire]] ou de [[etat-descriptif-division-copropriete|modifier un lot de copropriété]]."),
+    ("Un géomètre-expert est-il obligatoire ?", "Oui pour fixer les limites d’un terrain, et pour établir les plans annexés aux actes de copropriété qui délimitent les lots. Pour un simple relevé qui ne touche pas aux limites, la loi ne l’impose pas."),
+    ("Quelle différence entre un géomètre-expert et un géomètre-topographe ?", "Les deux mesurent le terrain. Le géomètre-expert est inscrit à l’Ordre : lui seul peut fixer des limites de propriété."),
+    ("De quoi dépend le prix d’un géomètre-expert ?", "De la localisation, du terrain (pente, végétation, surface, accès), du type de mission et des documents à produire. Chaque mission fait l’objet d’un [[contact|devis]]."),
+    ("Comment se déroule une mission ?", "Vous décrivez votre projet et l’adresse du bien, puis vous recevez un devis. La mission démarre au retour du devis signé, avec un acompte de 50 % et la copie de votre titre de propriété."),
 ]
 
 CONTACT_FAQ = [

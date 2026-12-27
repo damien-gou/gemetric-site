@@ -324,8 +324,10 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .pain-card[open]{border-color:var(--ink)}
 .pain-card summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.35rem 1rem;padding:1.25rem 1.35rem;align-items:center}
 .pain-card summary::-webkit-details-marker{display:none}
-.pain-card summary::after{content:"+";grid-row:1/3;grid-column:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);font-size:1.3rem;color:var(--red);transition:transform .35s var(--ease),background .25s}
-.pain-card[open] summary::after{transform:rotate(45deg);background:var(--red-fill);color:var(--on-red)}
+/* Le « + » est dessiné (deux barres centrées), pas écrit : un caractère se décentre selon la police et dévie en tournant. */
+.pain-card summary::after,.faq summary::after{content:"";flex:none;border-radius:50%;color:var(--red);background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat,var(--paper-2);transition:transform .35s var(--ease)}
+.pain-card summary::after{grid-row:1/3;grid-column:2;width:36px;height:36px}
+.pain-card[open] summary::after{transform:rotate(45deg);background-color:var(--red-fill);color:var(--on-red)}
 .pain-card .tag{font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red-ink)}
 .pain-q{font-weight:600;font-size:1.06rem;line-height:1.3;letter-spacing:-.01em}
 .pain-card p{padding:0 1.35rem 1.3rem;color:var(--ink-2);font-size:.97rem;animation:fadein .35s var(--ease)}
@@ -377,11 +379,17 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .faq details{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);transition:border-color .25s}
 .faq details:hover{border-color:var(--ink-3)}
 .faq details[open]{border-color:var(--ink)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.25rem;font-weight:600;font-size:1.02rem}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.25rem;font-weight:600;font-size:1.02rem;line-height:1.4;text-wrap:pretty}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);color:var(--red);font-size:1.2rem;transition:transform .35s var(--ease)}
+.faq summary::after{width:32px;height:32px}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq .a{padding:0 1.25rem 1.2rem;color:var(--ink-2);max-width:70ch;display:grid;gap:.7rem;animation:fadein .35s var(--ease)}
+
+.faq .a a{color:var(--ink);font-weight:600;text-decoration-color:var(--red);text-underline-offset:3px}
+.faq .a a:hover{color:var(--red-ink)}
+.faq-split .link-phone{width:max-content;min-height:44px}
+@media (max-width:860px){.faq-split .sec-head>:not(h2){display:none}} /* la barre fixe propose déjà « Appeler » */
+@media (min-width:961px){.faq-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}.faq-split .sec-head{margin-bottom:0}.faq-split .faq{max-width:none}}
 
 /* ---------- bande CTA ---------- */
 .band-wrap{padding-block:clamp(1rem,3vw,2rem) clamp(2.5rem,6vw,4rem)}
