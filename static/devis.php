@@ -72,25 +72,38 @@ if ((int) $duree < DELAI_MINI_S) {
 }
 
 // Champs
-$champ = function (string $nom, int $max) {
-    $v = trim((string) ($_POST[$nom] ?? ''));
+$nettoyer = function (string $v, int $max) {
+    $v = trim($v);
     $v = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $v) ?? '';
     return mb_substr($v, 0, $max, 'UTF-8');
 };
+$champ = fn(string $nom, int $max) => $nettoyer(is_string($_POST[$nom] ?? null) ? $_POST[$nom] : '', $max);
 $ligne = fn(string $v) => trim(preg_replace('/[\r\n]+/', ' ', $v));
 
 $nom     = $ligne($champ('nom', 120));
 $tel     = $ligne($champ('tel', 40));
 $email   = $ligne($champ('email', 160));
-$service = $ligne($champ('service', 120));
+// Besoin : plusieurs boutons cochés (service[]) sur Contact, valeur unique sur les landing pages
+$services = [];
+foreach (array_slice((array) ($_POST['service'] ?? []), 0, 15) as $valeur) {
+    $valeur = is_string($valeur) ? $ligne($nettoyer($valeur, 120)) : '';
+    if ($valeur !== '' && !in_array($valeur, $services, true)) { $services[] = $valeur; }
+}
+$service = $services ? implode(', ', $services) : 'Non précisé';
+$autres  = count($services) - 1;
+$serviceObjet = ($services[0] ?? 'Besoin non précisé') . ($autres > 0 ? " + $autres autre" . ($autres > 1 ? 's' : '') : '');
 $adresse = $ligne($champ('adresse', 250));
-$delai   = $ligne($champ('delai', 60));
+$delai   = $ligne($champ('delai', 60)) ?: 'Non précisée';
 $message = $champ('message', 5000);
 
-if ($nom === '' || $tel === '' || $email === '') {
-    repondre(false, 'Merci de renseigner votre nom, votre téléphone et votre e-mail.', 422);
+// Un seul moyen de contact suffit ; sans e-mail, le téléphone doit compter au moins 8 chiffres
+if ($nom === '' || ($tel === '' && $email === '')) {
+    repondre(false, 'Merci de renseigner votre nom et un téléphone ou un e-mail.', 422);
 }
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if ($email === '' && strlen(preg_replace('/\D/', '', $tel)) < 8) {
+    repondre(false, 'Le numéro de téléphone semble incomplet.', 422);
+}
+if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     repondre(false, 'L’adresse e-mail semble incorrecte.', 422);
 }
 if (preg_match_all('#https?://#i', $message) > 3) {
@@ -132,21 +145,25 @@ $ecrireCompteur($fichierGlobal, $global);
 
 // Message
 $date = date('d/m/Y H:i');
+$emailAffiche = $email !== '' ? $email : 'Non renseigné';
+$telAffiche   = $tel !== '' ? $tel : 'Non renseigné';
+$consigne     = $email !== '' ? 'Répondez directement à cet e-mail pour écrire au client.'
+                              : "Le client n’a pas laissé d’e-mail : rappelez-le au $tel (une réponse à ce message ne lui parviendrait pas).";
 $corps = "Nouvelle demande de devis reçue par le site gemetric.fr le $date\n\n"
-       . "Nom : $nom\nE-mail : $email\nTéléphone : $tel\n"
-       . "Intéressé pour : $service\nAdresse du bien : $adresse\nÉchéance : $delai\n\n"
+       . "Nom : $nom\nE-mail : $emailAffiche\nTéléphone : $telAffiche\n"
+       . "Besoin : $service\nAdresse du bien : $adresse\nÉchéance : $delai\n\n"
        . "Message :\n$message\n\n"
-       . "-- \nRépondez directement à cet e-mail pour écrire au client.\n";
+       . "-- \n$consigne\n";
 
-$sujet = '=?UTF-8?B?' . base64_encode("Demande de devis — $service — $nom") . '?=';
+$sujet = '=?UTF-8?B?' . base64_encode("Demande de devis — $serviceObjet — $nom") . '?=';
 $entetes = [
     'From: =?UTF-8?B?' . base64_encode('Site GE Metric') . '?= <' . EXPEDITEUR . '>',
-    'Reply-To: ' . $email,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
     'X-Mailer: gemetric.fr',
 ];
+if ($email !== '') { $entetes[] = 'Reply-To: ' . $email; }
 
 // Journal hors du dossier public (../devis-demandes/), lisible seulement par le compte d'hébergement
 if (!is_dir($dossierJournal)) { @mkdir($dossierJournal, 0700, true); }

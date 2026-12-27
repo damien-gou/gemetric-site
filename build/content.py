@@ -34,19 +34,36 @@ BIO = [
 
 # Les 4 pôles (VERBATIM pour nom + description)
 PILLARS = [
-    {"key": "foncier", "name": "Foncier", "option": "Foncier",
+    {"key": "foncier", "name": "Foncier",
      "desc": "Délimitation, bornage, servitudes, établissement de plans de propriété et de documents d’urbanisme. GE Metric garantit la <strong>sécurité juridique des limites</strong> et la <strong>fiabilité des documents fonciers</strong>, en conformité avec la réglementation et les exigences de l’<strong>Ordre des Géomètres-Experts</strong>.",
      "pages": ["bornage-terrain-nice", "division-parcellaire-nice", "servitude-droit-de-passage"]},
-    {"key": "topographie", "name": "Topographie / Implantation", "option": "Topographie / Implantation",
+    {"key": "topographie", "name": "Topographie / Implantation",
      "desc": "Relevés topographiques, nivellements et implantations. GE Metric met en œuvre des <strong>outils de mesure de haute précision</strong> pour offrir des <strong>plans fiables et exploitables</strong>, adaptés à chaque <strong>phase du projet de construction</strong>.",
      "pages": ["plan-topographique-nice", "nivellement-nice", "implantation-construction"]},
-    {"key": "copropriete", "name": "Copropriété / Volumétrie", "option": "Copropriété / Volumétrie",
+    {"key": "copropriete", "name": "Copropriété / Volumétrie",
      "desc": "Élaboration et <strong>mise à jour des règlements de copropriété, états descriptifs de division</strong> et <strong>plans annexés</strong>. GE Metric accompagne les notaires, syndics, marchands de biens et promoteurs dans la création ou la réorganisation des immeubles en copropriété. Conformément à l’arrêt de la <strong>Cour de cassation (29 juin 2022, n° 20-18.136), le géomètre-expert est seul habilité à établir les plans de copropriété.</strong>",
      "pages": ["etat-descriptif-division-copropriete", "diagnostic-technique-global-nice", "division-en-volumes"]},
-    {"key": "releve", "name": "Relevé d’architecte / Acquisition 3D", "option": "Relevé d’architecte / Acquisition 3D",
+    {"key": "releve", "name": "Relevé d’architecte / Acquisition 3D",
      "desc": "Relevés intérieurs, façades, coupes et nuage de point 3D. Le cabinet met la technologie au service du détail, produisant des restitutions architecturales précises pour la rénovation, la réhabilitation ou la valorisation patrimoniale.",
      "pages": ["releve-architecte-nice", "scan-3d-nuage-de-points"]},
 ]
+
+# Boutons du formulaire de devis. pages : pages dont le lien « Demander un devis » (contact.html#page) coche ce bouton.
+# solo : décoche les autres choix.
+MISSIONS = [
+    {"label": "Bornage", "pages": ["bornage-terrain-nice"]},
+    {"label": "Division de terrain", "pages": ["division-parcellaire-nice"]},
+    {"label": "Servitude", "pages": ["servitude-droit-de-passage"]},
+    {"label": "Plan topographique", "pages": ["plan-topographique-nice"]},
+    {"label": "Nivellement", "pages": ["nivellement-nice"]},
+    {"label": "Implantation", "pages": ["implantation-construction"]},
+    {"label": "Copropriété", "pages": ["etat-descriptif-division-copropriete", "division-en-volumes"]},
+    {"label": "Diagnostic (DTG)", "pages": ["diagnostic-technique-global-nice"]},
+    {"label": "Relevé d’architecte", "pages": ["releve-architecte-nice"]},
+    {"label": "Scan 3D", "pages": ["scan-3d-nuage-de-points"]},
+    {"label": "Je ne sais pas encore", "pages": [], "solo": True},
+]
+ECHEANCES = ["Dès que possible", "Dans le mois", "Dans les 3 mois", "Pas pressé"]
 
 # ---------------------------------------------------------------------------
 # Landing pages services

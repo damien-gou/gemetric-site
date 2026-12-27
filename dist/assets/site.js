@@ -42,12 +42,18 @@
     d.addEventListener('focusout',function(e){ if(d.open && e.relatedTarget && !d.contains(e.relatedTarget)) d.removeAttribute('open'); });
   });
 
-  // Pré-sélection du service depuis l'ancre (contact.html#bornage)
-  var sel=document.getElementById('f-service');
-  if(sel && sel.options && location.hash){
-    var h=location.hash.slice(1);
-    Array.prototype.forEach.call(sel.options,function(o){ if(o.dataset.key===h) sel.value=o.value; });
-  }
+  // Besoin du formulaire : pré-coché depuis l'ancre (contact.html#bornage-terrain-nice) ;
+  // « Je ne sais pas encore » (data-solo) et les autres choix s'excluent
+  var besoins=Array.prototype.slice.call(document.querySelectorAll('input[name="service[]"]'));
+  var ancre=location.hash.slice(1);
+  besoins.forEach(function(c){
+    if(ancre && (c.dataset.keys||'').split(' ').indexOf(ancre)>-1) c.checked=true;
+    c.addEventListener('change',function(){
+      if(!c.checked) return;
+      var solo=c.hasAttribute('data-solo');
+      besoins.forEach(function(o){ if(o!==c && (solo || o.hasAttribute('data-solo'))) o.checked=false; });
+    });
+  });
 
   // Formulaire de devis
   var form=document.getElementById('devis-form');
@@ -62,22 +68,37 @@
     try{(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',service:service,method:'mailto'});}catch(err){}
     done.scrollIntoView({behavior:'smooth',block:'start'});
   };
+  // Un seul moyen de contact suffit ; sans e-mail, le téléphone doit être joignable (8 chiffres au moins)
+  var tel=document.getElementById('f-tel'), mel=document.getElementById('f-email');
+  var verifierContact=function(){
+    var msg='';
+    if(!mel.value.trim()){
+      if(!tel.value.trim()) msg='Indiquez un téléphone ou un e-mail pour que nous puissions vous répondre.';
+      else if(tel.value.replace(/\D/g,'').length<8) msg='Ce numéro de téléphone semble incomplet.';
+    }
+    tel.setCustomValidity(msg);
+  };
+  [tel,mel].forEach(function(c){ c.addEventListener('input',function(){ tel.setCustomValidity(''); }); });
   var sending=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    if(sending || !form.reportValidity()) return;
+    if(sending) return;
+    verifierContact();
+    if(!form.reportValidity()) return;
     var v=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
+    // Mission imposée par la page (champ caché) ou boutons cochés
+    var service=Array.prototype.map.call(form.querySelectorAll('input[type=hidden][name="service"],input[name="service[]"]:checked'),function(el){return el.value;}).join(', ')||'Non précisé';
+    var delai=form.querySelector('input[name="delai"]:checked');
     var body=[
       'Demande de devis — site gemetric.fr','',
       'Nom : '+v('f-nom'),
-      'E-mail : '+v('f-email'),
-      'Téléphone : '+v('f-tel'),
-      'Type de mission : '+v('f-service'),
+      'E-mail : '+(v('f-email')||'Non renseigné'),
+      'Téléphone : '+(v('f-tel')||'Non renseigné'),
+      'Besoin : '+service,
       'Adresse du bien : '+v('f-adresse'),
-      'Échéance : '+v('f-delai'),'',
+      'Échéance : '+(delai?delai.value:'Non précisée'),'',
       'Message :',v('f-message')
     ].join('\n');
-    var service=v('f-service');
     var t=document.getElementById('f-t'); if(t) t.value=String(Math.round((Date.now()-t0)/1000));
     var btn=form.querySelector('button[type=submit]'); sending=true; if(btn) btn.disabled=true;
     var finish=function(){ sending=false; if(btn) btn.disabled=false; };
