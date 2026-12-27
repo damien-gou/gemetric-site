@@ -31,7 +31,7 @@ PILLARS = [
      "pages": ["bornage-terrain-nice", "division-parcellaire-nice", "servitude-droit-de-passage"]},
     {"key": "topographie", "name": "Topographie / Implantation", "option": "Topographie / Implantation",
      "desc": "Relevés topographiques, nivellements et implantations. GE Metric met en œuvre des <strong>outils de mesure de haute précision</strong> pour offrir des <strong>plans fiables et exploitables</strong>, adaptés à chaque <strong>phase du projet de construction</strong>.",
-     "pages": ["plan-topographique-nice", "implantation-construction"]},
+     "pages": ["plan-topographique-nice", "nivellement-nice", "implantation-construction"]},
     {"key": "copropriete", "name": "Copropriété / Volumétrie", "option": "Copropriété / Volumétrie",
      "desc": "Élaboration et <strong>mise à jour des règlements de copropriété, états descriptifs de division</strong> et <strong>plans annexés</strong>. GE Metric accompagne les notaires, syndics, marchands de biens et promoteurs dans la création ou la réorganisation des immeubles en copropriété. Conformément à l’arrêt de la <strong>Cour de cassation (29 juin 2022, n° 20-18.136), le géomètre-expert est seul habilité à établir les plans de copropriété.</strong>",
      "pages": ["etat-descriptif-division-copropriete", "division-en-volumes"]},

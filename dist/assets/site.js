@@ -17,7 +17,7 @@
 
   // Pré-sélection du service depuis l'ancre (contact.html#bornage)
   var sel=document.getElementById('f-service');
-  if(sel && location.hash){
+  if(sel && sel.options && location.hash){
     var h=location.hash.slice(1);
     Array.prototype.forEach.call(sel.options,function(o){ if(o.dataset.key===h) sel.value=o.value; });
   }
