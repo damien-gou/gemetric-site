@@ -485,7 +485,7 @@ SERVICE_PHOTOS = {
 
 # ---------------------------------------------------------------------------
 # Avis Google (fiche « GE Metric - Géomètre-Expert », relevés le 27 décembre 2026, textes d'origine)
-# count = total affiché par Google. L'avis de Damien G. (réalisateur du site) est compté mais pas repris ici.
+# count = total affiché par Google. L'avis d'un proche du gérant est compté par Google mais pas repris ici.
 # rows = les deux lignes du nuage défilant, dans l'ordre d'affichage.
 # ---------------------------------------------------------------------------
 GOOGLE = dict(
@@ -501,7 +501,7 @@ GOOGLE = dict(
         ],
         [
             ("Sylvain M.", "Copropriété", "GE METRIC est intervenu dans ma copropriété et je recommande chaudement. Très professionnel et réactif ! Merci beaucoup !"),
-            ("Maxime A.", "État descriptif de division", "EDD. réalisé avec beaucoup de professionnalisme et dans un délai express Je recommande vivement ce jeune professionnel par ailleurs très agréable et à l’écoute"),
+            ("Damien G.", "Décembre 2026", "Très bonne expérience avec ce géomètre-expert ! Il a été très réactif, est intervenu rapidement et a réalisé son travail avec efficacité et professionnalisme. […]"),
         ],
     ],
 )
