@@ -38,6 +38,8 @@
   // Menu mobile : fige la page pendant l'ouverture
   var mb=document.querySelector('details.menu-btn');
   if(mb) mb.addEventListener('toggle',function(){ document.documentElement.classList.toggle('menu-open', mb.open); });
+  // Lien vers le formulaire de la page : le menu se referme avant le défilement
+  if(mb) mb.addEventListener('click',function(e){ if(e.target.closest('a[href^="#"]')){ mb.open=false; document.documentElement.classList.remove('menu-open'); } });
   document.querySelectorAll('details.dd,details.menu-btn').forEach(function(d){
     d.addEventListener('focusout',function(e){ if(d.open && e.relatedTarget && !d.contains(e.relatedTarget)) d.removeAttribute('open'); });
   });

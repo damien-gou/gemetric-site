@@ -36,6 +36,7 @@ SERVICES["bornage-terrain-nice"] = dict(
     related=["division-parcellaire-nice", "servitude-droit-de-passage", "implantation-construction"],
     cta_title="Une limite à fixer ?",
     cta_text="Décrivez votre terrain : nous vous rappelons avec un devis.",
+    form_placeholder="Ex. : je vends un terrain à Nice, une haie sépare les deux propriétés et je n’ai pas de plan de bornage.",
 )
 
 SERVICES["division-parcellaire-nice"] = dict(
@@ -70,6 +71,7 @@ SERVICES["division-parcellaire-nice"] = dict(
     related=["bornage-terrain-nice", "servitude-droit-de-passage", "plan-topographique-nice"],
     cta_title="Vous envisagez de diviser ?",
     cta_text="Envoyez l’adresse du terrain : nous commençons par le PLU.",
+    form_placeholder="Ex. : maison sur 1 200 m² à Nice, je souhaite détacher un lot à bâtir au fond du jardin.",
 )
 
 SERVICES["servitude-droit-de-passage"] = dict(
@@ -104,6 +106,7 @@ SERVICES["servitude-droit-de-passage"] = dict(
     related=["bornage-terrain-nice", "division-parcellaire-nice", "plan-topographique-nice"],
     cta_title="Un passage à régulariser ?",
     cta_text="Indiquez l’adresse : nous vous disons quels documents réunir.",
+    form_placeholder="Ex. : terrain sans accès à la rue, le chemin passe chez le voisin et le notaire demande un plan.",
 )
 
 SERVICES["plan-topographique-nice"] = dict(
@@ -141,6 +144,7 @@ SERVICES["plan-topographique-nice"] = dict(
     related=["implantation-construction", "bornage-terrain-nice", "nivellement-nice"],
     cta_title="Votre architecte attend le relevé ?",
     cta_text="Envoyez l’adresse et le périmètre à relever.",
+    form_placeholder="Ex. : terrain en restanques d’environ 900 m², mon architecte prépare un permis de construire.",
 )
 
 SERVICES["implantation-construction"] = dict(
@@ -173,7 +177,8 @@ SERVICES["implantation-construction"] = dict(
          ("Faut-il borner avant d’implanter ?", "Près d’une limite, oui : les reculs se mesurent depuis la limite réelle, pas depuis la clôture.")],
     related=["plan-topographique-nice", "bornage-terrain-nice", "nivellement-nice"],
     cta_title="Votre chantier démarre ?",
-    cta_text="Envoyez le plan de masse et la date de terrassement.",
+    cta_text="Indiquez l’adresse et la date de terrassement prévue.",
+    form_placeholder="Ex. : permis accordé pour une maison et une piscine, terrassement prévu au printemps.",
 )
 
 SERVICES["nivellement-nice"] = dict(
@@ -184,7 +189,7 @@ SERVICES["nivellement-nice"] = dict(
     published="2026-12-27",
     h1="Connaissez les niveaux de votre terrain <em>avant de creuser</em>",
     lede="Permis, terrassement, piscine, écoulement des eaux : nous mesurons les altitudes et les pentes sur lesquelles votre projet s’appuie.",
-    hero_photo=("nivellement", "36% 50%"), form=True,
+    hero_photo=("nivellement", "36% 50%"),
     answer="Le nivellement mesure les différences de hauteur entre plusieurs points, puis donne à chacun une altitude. On en tire les pentes, les dénivelés et les volumes à terrasser.",
     answer_dl=[("Référence", "Altitudes NGF ou repère local"), ("Livrables", "Points cotés, DWG et PDF"), ("Pour qui", "Particuliers, architectes, entreprises")],
     explain=dict(
@@ -259,6 +264,7 @@ SERVICES["etat-descriptif-division-copropriete"] = dict(
     related=["diagnostic-technique-global-nice", "division-en-volumes", "releve-architecte-nice"],
     cta_title="Une vente ou une réunion de lots ?",
     cta_text="Indiquez l’adresse et l’opération envisagée.",
+    form_placeholder="Ex. : je réunis deux appartements au 3e étage, le notaire demande un modificatif de l’EDD.",
 )
 
 # Sources (vérifiées le 27/12/2026) : service-public.gouv.fr F32059 ; Code de la construction et de l’habitation, L731-1 et s., D731-1 à D731-3.
@@ -297,6 +303,7 @@ SERVICES["diagnostic-technique-global-nice"] = dict(
     related=["etat-descriptif-division-copropriete", "releve-architecte-nice", "division-en-volumes"],
     cta_title="Un immeuble à diagnostiquer ?",
     cta_text="Indiquez l’adresse, l’année de construction et le nombre de lots.",
+    form_placeholder="Ex. : copropriété de 12 lots construite en 1965, l’assemblée générale demande un DTG.",
 )
 
 SERVICES["division-en-volumes"] = dict(
@@ -327,7 +334,8 @@ SERVICES["division-en-volumes"] = dict(
          ("Quand intervenir ?", "Le plus tôt possible, pendant la conception du projet.")],
     related=["etat-descriptif-division-copropriete", "scan-3d-nuage-de-points", "implantation-construction"],
     cta_title="Un ensemble complexe en projet ?",
-    cta_text="Partagez le programme et les plans de l’architecte.",
+    cta_text="Indiquez l’adresse, le programme et l’avancement des plans.",
+    form_placeholder="Ex. : commerces en rez-de-chaussée, logements au-dessus et parking public en sous-sol.",
 )
 
 SERVICES["releve-architecte-nice"] = dict(
@@ -360,6 +368,7 @@ SERVICES["releve-architecte-nice"] = dict(
     related=["scan-3d-nuage-de-points", "etat-descriptif-division-copropriete", "plan-topographique-nice"],
     cta_title="Un projet de rénovation ?",
     cta_text="Indiquez le bien, sa surface et les plans attendus.",
+    form_placeholder="Ex. : appartement de 90 m² à rénover, il me faut les plans et une coupe de l’existant.",
 )
 
 SERVICES["scan-3d-nuage-de-points"] = dict(
@@ -391,6 +400,7 @@ SERVICES["scan-3d-nuage-de-points"] = dict(
     related=["releve-architecte-nice", "plan-topographique-nice", "division-en-volumes"],
     cta_title="Un bâtiment complexe à relever ?",
     cta_text="Décrivez le bâtiment et l’usage des données.",
+    form_placeholder="Ex. : villa ancienne sur trois niveaux, l’architecte demande un nuage de points.",
 )
 
 SERVICE_PHOTOS = {

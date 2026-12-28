@@ -690,11 +690,33 @@ body:not(:has(.mbar)) .foot-legal .wrap{padding-bottom:1.1rem}
 .niv-t .b{font-weight:700;fill:var(--ink)}
 .niv-t .r{fill:var(--red-ink)}
 .form-split .sec-head{margin-bottom:0}
-#devis{scroll-margin-top:90px}
 .form-split .row .field:only-child,.form-split .field:has(+ input[type=hidden]){grid-column:1/-1}
 .form-split .trust{list-style:none;margin:.5rem 0;padding:0;display:grid;gap:.45rem;color:var(--ink-2)}
 .form-split .trust li::before{content:"✓";color:var(--red-ink);font-weight:700;margin-right:.6rem}
 @media (max-width:520px){.niv-t text{font-size:18px}}
+/* pages services : note Google et délai sous le bouton du hero, puis Adrien et deux avis */
+.hero-proof{margin-top:-.6rem;display:flex;flex-wrap:wrap;align-items:center;gap:.15rem 1.25rem;font-size:.9rem;line-height:1.4;color:var(--ink-2)}
+.hero-proof a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;text-decoration:none}
+.hero-proof a:hover span{text-decoration:underline;text-underline-offset:3px}
+.hero-proof b{color:var(--ink)}
+.hero-proof svg{width:18px;height:18px;fill:#FFB400;flex:none}
+.proof{display:grid;gap:var(--block)}
+.proof-who{display:grid;grid-template-columns:96px minmax(0,1fr);gap:1rem 1.1rem;align-items:center}
+.proof-who img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r-lg)}
+.proof-who>div{display:contents}
+.proof-who h2{font-size:clamp(1.5rem,2.5vw,2.1rem);line-height:1.12}
+.proof-who p,.proof-more{grid-column:1/-1}
+.proof-who p{color:var(--ink-2)}
+.proof-more{font-weight:600;color:var(--red-ink);width:max-content;max-width:100%}
+.proof-avis{display:grid;gap:1rem;align-content:center;min-width:0}
+.proof-note{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem}
+.proof-note b{font-size:1.25rem}
+.proof-note a{color:var(--ink-2);text-underline-offset:3px}
+.proof-note a:hover{color:var(--red-ink)}
+.proof-revs{display:grid;gap:14px}
+.proof-revs .rev-card{width:auto;grid-template-rows:auto 1fr auto}
+@media (min-width:621px){.proof-who{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:1.75rem}.proof-who>div{display:grid;gap:.9rem}.proof-revs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1021px){.proof{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,4vw,3.5rem);align-items:center}}
 
 /* ================= RYTHME : sections et mouvement, toutes les pages =================
    Fonds attribués par rythme() dans build.py (classes explicites sur l’accueil). Chaque section est une feuille de couleur différente, aux coins arrondis, posée sur la précédente.
@@ -715,7 +737,7 @@ main .section-alt{background:var(--paper-3)}
 main .zone-nice-in{padding-block:var(--sec) calc(var(--sec) + var(--sheet))}
 main .sheet-paper,main .section:last-child{padding-bottom:var(--sec)}
 /* cartes blanches posées sur une feuille blanche : fond papier pour qu’elles se détachent */
-.sheet-white :is(.flow>li,.pain-card,.faq details,.callout,.zones li){background:var(--paper)}
+.sheet-white :is(.rev-card,.flow>li,.pain-card,.faq details,.callout,.zones li){background:var(--paper)}
 main .band-wrap{padding-block:0 14px}
 main .sec-head{margin-bottom:var(--block)}
 @media (min-width:961px){main .sec-head-row{max-width:none;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:end}main .sec-head-row p{padding-bottom:.3rem}}

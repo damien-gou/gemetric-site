@@ -33,6 +33,7 @@ La date `lastmod` du sitemap et `dateModified` des données structurées valent 
 - La branche `hostinger` est produite automatiquement par `.github/workflows/deploy-hostinger.yml` à chaque push sur `main` qui modifie `dist/` : elle contient exactement `dist/` à la racine. Ne pas la modifier à la main.
 - Donc : modifier les sources, regénérer `dist/`, committer sur `main` ; GitHub met à jour `hostinger`, puis Hostinger redéploie.
 - Boutons du formulaire : listes `MISSIONS` et `ECHEANCES` dans `build/content.py`. Un lien `contact.html#<page>` pré-coche la mission de cette page.
+- Pages services : formulaire court dans la page (`#devis`, mission déjà remplie, exemple de message dans `form_placeholder`), bloc Adrien et avis (`proof_section`, avis choisis dans `GOOGLE["services"]`), délai de réponse `DELAI_REPONSE` dans `build/content.py`.
 - Formulaire : `devis.php` envoie à `contact@gemetric.fr` (expéditeur `site@gemetric.fr`, réponse au client via Reply-To). Anti-spam : champ piège, délai minimal, contrôle d'origine, 5 envois/heure/IP. Chaque demande est aussi journalisée hors du dossier public dans `../devis-demandes/`. Si le serveur ne répond pas (préversion Netlify, panne), le site retombe sur l'e-mail pré-rempli.
 - `netlify.toml` ne sert qu'à la préversion gemetric.netlify.app.
 

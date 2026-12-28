@@ -63,6 +63,7 @@ MISSIONS = [
     {"label": "Scan 3D", "pages": ["scan-3d-nuage-de-points"]},
     {"label": "Je ne sais pas encore", "pages": [], "solo": True},
 ]
+DELAI_REPONSE = "Réponse en général sous 48 h ouvrées"  # même engagement que le message affiché après l’envoi
 ECHEANCES = ["Dès que possible", "Dans le mois", "Dans les 3 mois", "Pas pressé"]
 
 # ---------------------------------------------------------------------------
@@ -534,6 +535,8 @@ GOOGLE = dict(
     url="https://www.google.com/maps/place/?q=place_id:ChIJZTFscd3PzRIRuPmeCSSNZ4M",
     lat=43.7364497, lng=7.2402261,  # position de la fiche Google Maps, relevée le 2026-12-27
     write_url="https://search.google.com/local/writereview?placeid=ChIJZTFscd3PzRIRuPmeCSSNZ4M",
+    # Avis repris sur les pages services, sans défilement : ni proche d’Adrien, ni prestataire du site
+    services=["Thomas O.", "Sylvain M."],
     rows=[
         [
             ("Thomas O.", "Projet urgent", "J’avais une urgence sur un projet et j’ai contacté Adrien. Il a été très réactif et très détaillé dans son travail. Merci beaucoup pour le temps que tu as passé chez moi."),

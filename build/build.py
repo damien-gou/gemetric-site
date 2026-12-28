@@ -34,7 +34,7 @@ ICON_LINKEDIN = '<svg class="ic-li" viewBox="0 0 24 24" fill="currentColor" aria
 ICON_ARROW = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 CORNER = '<span class="ic card-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 
-PAGE_UPDATED = {"index": "2026-12-28", "contact": "2026-12-28"}  # pages hors SERVICES dont le contenu a changé après BUILD_DATE
+PAGE_UPDATED = {"index": "2026-12-28", "contact": "2026-12-28", **dict.fromkeys(SERVICES, "2026-12-28")}  # pages dont le contenu a changé après BUILD_DATE
 
 def page_date(slug):
     """Date de la page : celle de la génération, ou sa date de publication si elle est plus récente (published)."""
@@ -286,6 +286,10 @@ def head_tags(slug, title, desc, schema, short_title):
 <link rel="stylesheet" href="assets/site.css?v={asset_v('site.css')}">
 {schema}"""
 
+def devis_href(slug):
+    """Boutons « Demander un devis » : formulaire de la page sur les pages services, page Contact ailleurs."""
+    return "#devis" if slug in SERVICES else "contact.html"
+
 def nav_html(slug=""):
     cols = []
     for p in PILLARS:
@@ -305,10 +309,10 @@ def nav_html(slug=""):
 <a href="cabinet-adrien-arnal.html">Le cabinet</a>
 <a href="contact.html">Contact</a>
 <a class="phone" href="tel:{PHONE_INTL}" data-cta="header-phone">{PHONE}</a>
-<a class="btn btn-red btn-sm" href="contact.html" data-cta="header-devis">Devis {ICON_ARROW}</a>
+<a class="btn btn-red btn-sm" href="{devis_href(slug)}" data-cta="header-devis">Devis {ICON_ARROW}</a>
 </nav>
 <details class="menu-btn"><summary><span class="burger" aria-hidden="true"><i></i><i></i></span><span class="mb-open">Menu</span><span class="mb-close">Fermer</span></summary><nav class="menu-panel" aria-label="Menu">
-<div class="mp-actions"><a class="btn btn-red" href="contact.html" data-cta="menu-devis">Demander un devis</a><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="menu-phone">{ICON_PHONE}Appeler</a></div>
+<div class="mp-actions"><a class="btn btn-red" href="{devis_href(slug)}" data-cta="menu-devis">Demander un devis</a><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="menu-phone">{ICON_PHONE}Appeler</a></div>
 {mob}
 </nav></details>
 </div></div></header>"""
@@ -316,7 +320,7 @@ def nav_html(slug=""):
 def footer_html(slug=""):
     svc = "".join(f'<li><a href="{s}.html">{esc(SERVICES[s]["nav"])}</a></li>' for p in PILLARS for s in p["pages"])
     # Barre fixe mobile, absente de Contact : le formulaire et le téléphone y sont déjà en haut de page
-    bar = "" if slug == "contact" else f"""<div class="mbar"><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="mbar-phone">{ICON_PHONE}Appeler</a><a class="btn btn-red" href="{'#devis' if SERVICES.get(slug, {}).get('form') else 'contact.html'}" data-cta="mbar-devis">Demander un devis</a></div>"""
+    bar = "" if slug == "contact" else f"""<div class="mbar"><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="mbar-phone">{ICON_PHONE}Appeler</a><a class="btn btn-red" href="{devis_href(slug)}" data-cta="mbar-devis">Demander un devis</a></div>"""
     return f"""<footer class="site-footer"><div class="wrap"><div class="footer-card">
 <div><a class="logo" href="index.html" style="display:inline-block"><img src="assets/logo.svg" alt="GE Metric Géomètre-Expert" width="80" height="84"></a>
 <address><b>GE Metric</b><span>{ADDRESS[0]}</span><span>{ADDRESS[1]} {ADDRESS[2].upper()}</span><a href="tel:{PHONE_INTL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a><span>{HOURS_SHORT}</span></address></div>
@@ -343,14 +347,15 @@ def card(href, tag, title, sub="", variant="light", eager=False, pic=""):
     return f'<a class="card card-{cls} rv{" px-scene" if bg else ""}" href="{href}">{bg}{pic}<span class="card-body"><b class="card-title">{esc(title)}</b>{sub_html}</span>{CORNER}</a>'
 
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
+def rev_card(n, tag, t):
+    size = " rev-short" if len(t) < 70 else ""
+    return (f'<figure class="rev-card{size}"><span class="stars stars-sm" aria-hidden="true">{STAR * 5}</span>'
+            f'<blockquote>«\u00a0{esc(t.replace(' !', chr(160) + '!'))}\u00a0»</blockquote>'
+            f'<figcaption><span class="rev-av" aria-hidden="true">{esc(n[0])}</span><span><b>{esc(n)}</b><small>{esc(tag)} · Avis Google</small></span></figcaption></figure>')
+
 def reviews_html():
     g = GOOGLE
     stars = f'<span class="stars" role="img" aria-label="Note {g["rating"]} sur 5">' + STAR * 5 + '</span>'
-    def rev_card(n, tag, t):
-        size = " rev-short" if len(t) < 70 else ""
-        return (f'<figure class="rev-card{size}"><span class="stars stars-sm" aria-hidden="true">{STAR * 5}</span>'
-                f'<blockquote>« {esc(t)} »</blockquote>'
-                f'<figcaption><span class="rev-av" aria-hidden="true">{esc(n[0])}</span><span><b>{esc(n)}</b><small>{esc(tag)} · Avis Google</small></span></figcaption></figure>')
     # Chaque ligne défile en boucle : site.js duplique .rev-set (une seule copie dans le HTML)
     rows = "".join(
         f'<div class="rev-row"><div class="rev-track"><div class="rev-set">{"".join(rev_card(*r) for r in row)}</div></div></div>'
@@ -368,11 +373,10 @@ def reviews_html():
 </div></section>
 """
 
-def band(title, text, key=None):
-    href = "contact.html" + (f"#{key}" if key else "")
+def band(title, text):
     return f"""<section class="band-wrap"><div class="wrap"><div class="band rv">
 <div><h2>{esc(title)}</h2><p>{esc(text)}</p></div>
-<div><div class="cta-row"><a class="btn btn-red" href="{href}" data-cta="band-devis">Demander un devis {ICON_ARROW}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}" data-cta="band-phone">{ICON_PHONE}{PHONE}</a></div>
+<div><div class="cta-row"><a class="btn btn-red" href="contact.html" data-cta="band-devis">Demander un devis {ICON_ARROW}</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}" data-cta="band-phone">{ICON_PHONE}{PHONE}</a></div>
 </div>
 </div></div></section>"""
 
@@ -465,9 +469,29 @@ def explain_section(s):
 </div></section>
 """
 
-def form_section(slug, s):
-    """Fin de landing page : formulaire de devis dans la page (form=True), sinon bandeau vers Contact."""
-    if not s.get("form"): return band(s["cta_title"], s["cta_text"], slug)
+def hero_proof():
+    """Sous le bouton du hero : note Google (lien vers les avis de la page) et délai de réponse."""
+    return (f'<p class="hero-proof"><a href="#adrien">{STAR}<span><b>{GOOGLE["rating"]}/5</b> · {GOOGLE["count"]} avis Google</span></a>'
+            f'<span>{DELAI_REPONSE}</span></p>')
+
+def proof_section(s):
+    """Pages services : qui est Adrien, et ce qu’en disent ses clients. L’avis d’une copropriété passe en premier sur les pages copropriété."""
+    avis = {r[0]: r for row in GOOGLE["rows"] for r in row}
+    choix = [avis[n] for n in GOOGLE["services"]]
+    choix.sort(key=lambda r: not (s["pillar"] == "copropriete" and r[1] == "Copropriété"))
+    return f"""
+<section class="section" id="adrien"><div class="wrap proof">
+<div class="proof-who rv">{portrait("(max-width: 620px) 96px, 200px", "Adrien Arnal, géomètre-expert à Nice")}
+<div><h2>Adrien Arnal, votre <span class="nw">géomètre-expert</span></h2>
+<p>Diplômé de l’ESGT et assermenté auprès de l’Ordre des Géomètres-Experts, il a fondé GE Metric, cabinet indépendant à Nice.</p>
+<a class="proof-more" href="cabinet-adrien-arnal.html">Découvrir son parcours →</a></div></div>
+<div class="proof-avis"><p class="proof-note rv"><span class="stars" role="img" aria-label="Note {GOOGLE["rating"]} sur 5">{STAR * 5}</span><b>{GOOGLE["rating"]}/5</b><a href="{GOOGLE["url"]}" target="_blank" rel="noopener" data-cta="service-avis-google">{GOOGLE["count"]} avis Google</a></p>
+<div class="proof-revs rv-group">{"".join(rev_card(*r) for r in choix)}</div></div>
+</div></section>
+"""
+
+def form_section(s):
+    """Fin de page service : formulaire de devis dans la page, la mission est déjà connue."""
     return f"""<section class="section" id="devis"><div class="wrap split form-split">
 <div class="sec-head"><h2>{esc(s["cta_title"])}</h2><p>{esc(s["cta_text"])}</p>{trust_html()}
 <div class="cta-row"><a class="btn btn-line" href="tel:{PHONE_INTL}" data-cta="form-phone">{ICON_PHONE}{PHONE}</a></div></div>
@@ -501,7 +525,8 @@ def service_page(slug, s):
 <div class="panel hero-copy">
 <h1 class="h1-lp"><span class="h1-kw">{esc(kw)}</span><span class="sr-only"> : </span><span class="h1-hook">{s["h1"]}</span></h1>
 <p class="lede">{esc(s["lede"])}</p>
-<div class="cta-row"><a class="btn btn-red" href="{"#devis" if s.get("form") else "contact.html#" + slug}" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a></div>
+<div class="cta-row"><a class="btn btn-red" href="#devis" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a></div>
+{hero_proof()}
 </div>
 {hero_visual(s)}
 </div></section>
@@ -515,7 +540,7 @@ def service_page(slug, s):
 <div class="sec-head{" sec-head-row" if pains_intro else ""} rv"><h2>{esc(s["pains_title"])}</h2>{pains_intro}</div>
 <div class="pain-grid rv-group pains-{3 if len(s["pains"])==3 else 2}">{pains}</div>
 </div></section>
-{terrain_section(slug)}
+{proof_section(s)}{terrain_section(slug)}
 <section class="section"><div class="wrap">
 <div class="sec-head{" sec-head-row" if s.get("steps_title") else ""} rv">{steps_head}</div>
 <ol class="flow rv-group">{flow}</ol>
@@ -531,8 +556,8 @@ def service_page(slug, s):
 <div class="sec-head rv"><h2>Ces missions vont souvent ensemble</h2></div>
 <div class="cards cards-3">{rel}</div>
 </div></section>
-{form_section(slug, s)}"""
-    schema = ld(org_schema(), website_schema(), webpage_schema(slug, s["title"], s["desc"], main=url(slug) + "#service", faq=faq_schema),
+{form_section(s)}"""
+    schema = ld(org_schema(), person_schema(), website_schema(), webpage_schema(slug, s["title"], s["desc"], main=url(slug) + "#service", faq=faq_schema),
                 service_schema(slug, s), crumbs_schema(items))
     return s["title"], s["desc"], schema, body
 
@@ -764,11 +789,13 @@ def devis_form(service=None, placeholder="Ex. : je souhaite vendre une partie de
 <div class="form-part" role="group" aria-labelledby="fp-vous"><h2 class="form-step" id="fp-vous"><span class="form-num" aria-hidden="true">2</span>Vos coordonnées</h2>
 {nom}
 {joindre}</div>'''
+    # Sur les pages services, le délai de réponse est rappelé au moment d'envoyer
+    note = f"{DELAI_REPONSE}. * champ obligatoire" if service else "* champ obligatoire"
     return f"""<form class="form" id="devis-form" action="devis.php" method="post" novalidate>
 <div class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
 {champs}
 <p class="legal">Les informations recueillies par nos formulaires nous sont transmises par mail et sont destinées à un usage interne uniquement.</p>
-<div class="cta-row"><button class="btn btn-red" type="submit" data-cta="form-submit">Envoyer ma demande {ICON_ARROW}</button><span class="cta-note">* champ obligatoire</span></div>
+<div class="cta-row"><button class="btn btn-red" type="submit" data-cta="form-submit">Envoyer ma demande {ICON_ARROW}</button><span class="cta-note">{note}</span></div>
 </form>
 <div class="form-done" id="devis-sent" hidden role="status">
 <p class="h3">Merci, votre demande est envoyée</p>
