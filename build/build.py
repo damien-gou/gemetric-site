@@ -610,7 +610,7 @@ def home_page():
 <div class="hl-copy">
 <p class="hl-proof"><a href="#avis-titre" data-cta="hero-avis">{STAR}<span><b>{GOOGLE["rating"]}/5</b> · {GOOGLE["count"]} avis Google</span></a><span>Inscrit à l’Ordre<span class="hl-long"> des Géomètres-Experts</span></span></p>
 <h1><span class="nw">Géomètre-expert</span> à <em>Nice</em> et sur la Côte d’Azur</h1>
-<p class="hl-sub">Vos limites, mesurées au centimètre. <span>Dites-nous votre projet :</span></p>
+<p class="hl-sub">Seul un géomètre-expert peut fixer légalement vos limites de propriété. <span>Quel est votre projet ?</span></p>
 <div class="hp-grid">{pill_html}</div>
 <div class="hl-foot"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="link-phone" href="tel:{PHONE_INTL}" data-cta="hero-phone">{ICON_PHONE}{PHONE}</a><span class="hl-delay">{DELAI_REPONSE}</span></div>
 </div>
