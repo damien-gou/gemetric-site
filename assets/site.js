@@ -61,14 +61,11 @@
   var form=document.getElementById('devis-form');
   if(!form) return;
   var t0=Date.now();
-  var showMailto=function(body,service){
+  var showFallback=function(body,service){
     var done=document.getElementById('devis-done');
     document.getElementById('devis-text').textContent=body;
-    var mail=document.getElementById('devis-mailto');
-    // Adresse lue dans le lien des pages services, absente de Contact et de ce script (robots à spam)
-    if(mail) mail.href=mail.getAttribute('href').split('?')[0]+'?subject='+encodeURIComponent('Demande de devis — '+service)+'&body='+encodeURIComponent(body);
     form.hidden=true; done.hidden=false;
-    try{(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',service:service,method:'mailto'});}catch(err){}
+    try{(window.dataLayer=window.dataLayer||[]).push({event:'devis_echec',service:service});}catch(err){}
     done.scrollIntoView({behavior:'smooth',block:'start'});
   };
   // Un seul moyen de contact suffit ; sans e-mail, le téléphone doit être joignable (8 chiffres au moins)
@@ -105,8 +102,8 @@
     var t=document.getElementById('f-t'); if(t) t.value=String(Math.round((Date.now()-t0)/1000));
     var btn=form.querySelector('button[type=submit]'); sending=true; if(btn) btn.disabled=true;
     var finish=function(){ sending=false; if(btn) btn.disabled=false; };
-    // Envoi direct par devis.php ; si le serveur ne répond pas (préversion sans PHP, panne), repli sur l'e-mail pré-rempli
-    var fallback=function(){ finish(); showMailto(body,service); };
+    // Envoi direct par devis.php ; si le serveur ne répond pas (préversion sans PHP, panne), repli sur le téléphone et le texte à copier (pas d'adresse e-mail ici : robots à spam)
+    var fallback=function(){ finish(); showFallback(body,service); };
     if(!window.fetch || !window.FormData){ fallback(); return; }
     fetch(form.getAttribute('action')||'devis.php',{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
       .then(function(r){ return r.ok ? r.json() : null; })

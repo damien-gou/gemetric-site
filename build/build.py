@@ -64,7 +64,6 @@ def org_schema():
         "logo": SITE + "/assets/logo.svg",
         "image": [SITE + "/assets/adrien-arnal-geometre-expert.jpg", SITE + "/assets/nice-baie-des-anges-1600.jpg"],
         "telephone": PHONE_INTL,
-        "email": EMAIL,
         "address": {"@type": "PostalAddress", "streetAddress": ADDRESS[0], "postalCode": ADDRESS[1],
                     "addressLocality": ADDRESS[2], "addressRegion": "Provence-Alpes-Côte d’Azur", "addressCountry": "FR"},
         "areaServed": [{"@type": "AdministrativeArea", "name": "Côte d’Azur"}, {"@type": "AdministrativeArea", "name": "Alpes-Maritimes"}]
@@ -318,14 +317,12 @@ def nav_html(slug=""):
 </div></div></header>"""
 
 def footer_html(slug=""):
-    # Page Contact : aucune adresse e-mail en clair (robots à spam), ni ici, ni dans la fiche, le JSON-LD ou le repli du formulaire
-    mel = "" if slug == "contact" else f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
     svc = "".join(f'<li><a href="{s}.html">{esc(SERVICES[s]["nav"])}</a></li>' for p in PILLARS for s in p["pages"])
     # Barre fixe mobile, absente de Contact : le formulaire et le téléphone y sont déjà en haut de page
     bar = "" if slug == "contact" else f"""<div class="mbar"><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="mbar-phone">{ICON_PHONE}Appeler</a><a class="btn btn-red" href="{devis_href(slug)}" data-cta="mbar-devis">Demander un devis</a></div>"""
     return f"""<footer class="site-footer"><div class="wrap"><div class="footer-card">
 <div><a class="logo" href="index.html" style="display:inline-block"><img src="assets/logo.svg" alt="GE Metric Géomètre-Expert" width="80" height="84"></a>
-<address><b>GE Metric</b><span>{ADDRESS[0]}</span><span>{ADDRESS[1]} {ADDRESS[2].upper()}</span><a href="tel:{PHONE_INTL}">{PHONE}</a>{mel}<span>{HOURS_SHORT}</span></address></div>
+<address><b>GE Metric</b><span>{ADDRESS[0]}</span><span>{ADDRESS[1]} {ADDRESS[2].upper()}</span><a href="tel:{PHONE_INTL}">{PHONE}</a><span>{HOURS_SHORT}</span></address></div>
 <div><p class="nav-h">Services</p><ul>{svc}</ul></div>
 <div><p class="nav-h">Cabinet</p><ul><li><a href="cabinet-adrien-arnal.html">Adrien Arnal</a></li><li><a href="geometre-expert-nice.html">Zone d’intervention</a></li><li><a href="contact.html">Contactez-nous</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a></li></ul></div>
 </div></div>
@@ -793,15 +790,6 @@ def devis_form(service=None, placeholder="Ex. : je souhaite vendre une partie de
 {joindre}</div>'''
     # Sur les pages services, le délai de réponse est rappelé au moment d'envoyer
     note = f"{DELAI_REPONSE}. * champ obligatoire" if service else "* champ obligatoire"
-    # Si l'envoi échoue : e-mail pré-rempli sur les pages services ; sur Contact, téléphone et texte à copier (pas d'adresse en clair)
-    if service:
-        repli = f'''<p class="h3">Votre demande est prête</p>
-<p>Envoyez-la à <b style="user-select:all">{EMAIL}</b> : ouvrez votre messagerie avec le bouton ci-dessous, ou copiez le texte. Vous pouvez aussi appeler le <b class="nw" style="user-select:all">{PHONE}</b>.</p>'''
-        action = f'<a class="btn btn-red" id="devis-mailto" href="mailto:{EMAIL}">Ouvrir ma messagerie</a>'
-    else:
-        repli = f'''<p class="h3">Votre demande n’a pas pu être envoyée</p>
-<p>Appelez-nous au <b class="nw" style="user-select:all">{PHONE}</b>, ou copiez le texte ci-dessous et envoyez-le par SMS à ce numéro. Vous pouvez aussi modifier votre demande et réessayer.</p>'''
-        action = f'<a class="btn btn-red" href="tel:{PHONE_INTL}" data-cta="form-fallback-phone">{ICON_PHONE}Appeler le {PHONE}</a>'
     return f"""<form class="form" id="devis-form" action="devis.php" method="post" novalidate>
 <div class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
 {champs}
@@ -812,10 +800,11 @@ def devis_form(service=None, placeholder="Ex. : je souhaite vendre une partie de
 <p class="h3">Merci, votre demande est envoyée</p>
 <p>Nous vous répondons rapidement, en général sous 48 h ouvrées. Pour une urgence, appelez le <a class="nw" href="tel:{PHONE_INTL}">{PHONE}</a>.</p>
 </div>
-<div class="form-done" id="devis-done" hidden>
-{repli}
+<div class="form-done" id="devis-done" hidden role="alert">
+<p class="h3">Votre demande n’a pas pu être envoyée</p>
+<p>Appelez-nous au <b class="nw" style="user-select:all">{PHONE}</b>, ou copiez le texte ci-dessous et envoyez-le par SMS à ce numéro. Vous pouvez aussi modifier votre demande et réessayer.</p>
 <pre id="devis-text"></pre>
-<div class="cta-row">{action}<button class="btn btn-line" type="button" id="devis-copy">Copier la demande</button><button class="btn btn-line" type="button" id="devis-edit">Modifier</button></div>
+<div class="cta-row"><a class="btn btn-red" href="tel:{PHONE_INTL}" data-cta="form-fallback-phone">{ICON_PHONE}Appeler le {PHONE}</a><button class="btn btn-line" type="button" id="devis-copy">Copier la demande</button><button class="btn btn-line" type="button" id="devis-edit">Modifier</button></div>
 </div>"""
 
 def contact_page():
@@ -838,12 +827,11 @@ def contact_page():
 </div></section>"""
     title = "Devis de géomètre-expert à Nice | Contact GE Metric"
     desc = "Demandez un devis à GE Metric, géomètre-expert à Nice : bornage, division, plan topographique, copropriété. Formulaire en ligne ou 06 32 23 33 44."
-    org = {k: v for k, v in org_schema().items() if k != "email"}
-    return (title, desc, ld(org, website_schema(), webpage_schema("contact", title, desc, kind="ContactPage"), crumbs_schema(items)), body)
+    return (title, desc, ld(org_schema(), website_schema(), webpage_schema("contact", title, desc, kind="ContactPage"), crumbs_schema(items)), body)
 
 def legal_page():
     items = [("Accueil", "index"), ("Mentions légales", "mentions-legales")]
-    L = open(os.path.join(os.path.dirname(__file__), "mentions.html"), encoding="utf-8").read()
+    L = open(os.path.join(os.path.dirname(__file__), "mentions.html"), encoding="utf-8").read().replace("{EMAIL_LISIBLE}", EMAIL_LISIBLE)
     body = f"""{crumbs_html(items)}<section class="section"><div class="wrap"><div class="sec-head"><h1>Mentions légales</h1></div><div class="legal-doc">{L}</div></div></section>"""
     title, desc = "Mentions légales et CGV | GE Metric", "Mentions légales et conditions générales de vente de la SASU GE METRIC, société de géomètres-experts à Nice."
     return (title, desc, ld(org_schema(), website_schema(), webpage_schema("mentions-legales", title, desc), crumbs_schema(items)), body)
@@ -906,7 +894,7 @@ with open(os.path.join(OUT_PROD, "robots.txt"), "w", encoding="utf-8") as f:
 
 with open(os.path.join(OUT_PROD, "llms.txt"), "w", encoding="utf-8") as f:
     f.write(f"# GE Metric — Géomètre-Expert à Nice\n\n> {TAGLINE} {CABINET}\n\n")
-    f.write(f"- Géomètre-expert : Adrien Arnal (ESGT 2012, serment auprès de l’Ordre des Géomètres-Experts en mars 2020), fondateur en 2025\n- Société : SASU GE METRIC, Ordre des Géomètres-Experts n° STR_00000186, RCS 992 581 470 Nice\n- Adresse : {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}\n- Téléphone : {PHONE} · E-mail : {EMAIL}\n- Horaires : {HOURS.lower()}\n- Zone d’activité principale : Nice et Côte d’Azur\n- Communes desservies (liste non exhaustive) : {', '.join(n for n, _ in ZONES)}\n- Devis : {url('contact')}\n\n## Services\n\n")
+    f.write(f"- Géomètre-expert : Adrien Arnal (ESGT 2012, serment auprès de l’Ordre des Géomètres-Experts en mars 2020), fondateur en 2025\n- Société : SASU GE METRIC, Ordre des Géomètres-Experts n° STR_00000186, RCS 992 581 470 Nice\n- Adresse : {ADDRESS[0]}, {ADDRESS[1]} {ADDRESS[2]}\n- Téléphone : {PHONE}\n- Horaires : {HOURS.lower()}\n- Zone d’activité principale : Nice et Côte d’Azur\n- Communes desservies (liste non exhaustive) : {', '.join(n for n, _ in ZONES)}\n- Devis : {url('contact')}\n\n## Services\n\n")
     for p in PILLARS:
         f.write(f"### {p['name']}\n\n")
         for s in p["pages"]:
