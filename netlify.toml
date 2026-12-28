@@ -22,13 +22,6 @@
   status = 301
   force = true
 
-# Netlify n'exécute pas le PHP : sans cette règle, il servirait le code de devis.php en clair (adresse e-mail comprise)
-[[redirects]]
-  from = "/devis.php"
-  to = "/404.html"
-  status = 404
-  force = true
-
 # Page retirée : le cabinet ne réalise pas de DTG
 [[redirects]]
   from = "/diagnostic-technique-global-nice.html"

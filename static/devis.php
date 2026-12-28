@@ -42,7 +42,7 @@ function repondre(bool $ok, string $message, int $code = 200): void {
     exit;
 }
 
-$contactDirect = 'Vous pouvez nous appeler au 06 32 23 33 44.';
+$contactDirect = 'Vous pouvez nous écrire à ' . DESTINATAIRE . ' ou appeler le 06 32 23 33 44.';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');

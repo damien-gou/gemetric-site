@@ -34,8 +34,7 @@ La date `lastmod` du sitemap et `dateModified` des données structurées valent 
 - Donc : modifier les sources, regénérer `dist/`, committer sur `main` ; GitHub met à jour `hostinger`, puis Hostinger redéploie.
 - Boutons du formulaire : listes `MISSIONS` et `ECHEANCES` dans `build/content.py`. Un lien `contact.html#<page>` pré-coche la mission de cette page.
 - Pages services : formulaire court dans la page (`#devis`, mission déjà remplie, exemple de message dans `form_placeholder`), bloc Adrien et avis (`proof_section`, avis choisis dans `GOOGLE["services"]`), délai de réponse `DELAI_REPONSE` dans `build/content.py`.
-- Formulaire : `devis.php` envoie à `contact@gemetric.fr` (expéditeur `site@gemetric.fr`, réponse au client via Reply-To). Anti-spam : champ piège, délai minimal, contrôle d'origine, 5 envois/heure/IP. Chaque demande est aussi journalisée hors du dossier public dans `../devis-demandes/`. Si le serveur ne répond pas (préversion Netlify, panne), le site affiche le téléphone et le texte de la demande à copier.
-- Adresse e-mail : jamais en clair dans les fichiers publiés (robots à spam). Seule la page mentions légales la donne, en toutes lettres (`EMAIL_LISIBLE` dans `build/content.py`) ; l'adresse de réception est dans `devis.php`, exécuté côté serveur.
+- Formulaire : `devis.php` envoie à `contact@gemetric.fr` (expéditeur `site@gemetric.fr`, réponse au client via Reply-To). Anti-spam : champ piège, délai minimal, contrôle d'origine, 5 envois/heure/IP. Chaque demande est aussi journalisée hors du dossier public dans `../devis-demandes/`. Si le serveur ne répond pas (préversion Netlify, panne), le site retombe sur l'e-mail pré-rempli (pages services) ou sur le téléphone et le texte à copier (Contact, où l'adresse e-mail n'est jamais écrite en clair).
 - `netlify.toml` ne sert qu'à la préversion gemetric.netlify.app.
 
 ## Redirections de l'ancien site WordPress (`static/.htaccess`)
