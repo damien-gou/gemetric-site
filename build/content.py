@@ -4,7 +4,9 @@
 SITE = "https://gemetric.fr"
 PHONE = "06 32 23 33 44"
 PHONE_INTL = "+33632233344"
-EMAIL = "contact@gemetric.fr"
+# Adresse e-mail : jamais écrite telle quelle dans les pages, les données structurées, llms.txt ou site.js (robots à spam).
+# Seule la page mentions légales la donne, en toutes lettres (la loi impose de l'indiquer). devis.php l'utilise côté serveur.
+EMAIL_LISIBLE = "contact [arobase] gemetric.fr"
 ADDRESS = ("142 avenue de la Clua", "06100", "Nice")
 # Horaires d’ouverture (confirmés par Damien le 15/12/2026, identiques à la fiche Google) : une seule source pour l’affichage et le JSON-LD.
 HOURS_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
