@@ -145,8 +145,6 @@
     if (r.top < innerHeight * 0.92) { requestAnimationFrame(function(){ el.classList.add('in'); }); }
     else io.observe(el);
   });
-  // Filet de sécurité : tout est révélé au bout de 4 s. Pas sur l'accueil, où il annulait les apparitions avant qu'on y arrive
-  if (!document.querySelector('.home')) setTimeout(function(){ targets.forEach(function(el){ el.classList.add('in'); }); }, 4000);
 
   // Nuage d'avis : chaque ligne est répétée jusqu'à couvrir l'écran, puis doublée pour boucler sans raccord visible
   var list = document.querySelector('.rev-list');
