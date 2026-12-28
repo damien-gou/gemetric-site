@@ -46,9 +46,10 @@
 ## Questions fréquentes
 
 - **Quand faire appel à un géomètre-expert ?** Avant de borner un terrain, de le diviser, de préparer un permis de construire ou de modifier un lot de copropriété.
-- **Un géomètre-expert est-il obligatoire ?** Oui pour fixer les limites d’un terrain, et pour établir les plans annexés aux actes de copropriété qui délimitent les lots. Pour un simple relevé qui ne touche pas aux limites, la loi ne l’impose pas.
+- **Un géomètre-expert est-il obligatoire ?** Oui pour fixer les limites d’un terrain (loi du 7 mai 1946), et pour établir les plans annexés aux actes de copropriété qui délimitent les lots (Cour de cassation, 29 juin 2022). Pour un simple relevé qui ne touche pas aux limites, la loi ne l’impose pas.
 - **Quelle différence entre un géomètre-expert et un géomètre-topographe ?** Les deux mesurent le terrain. Le géomètre-expert est inscrit à l’Ordre : lui seul peut fixer des limites de propriété.
 - **De quoi dépend le prix d’un géomètre-expert ?** De la localisation, du terrain (pente, végétation, surface, accès), du type de mission et des documents à produire. Chaque mission fait l’objet d’un devis.
+- **Quels documents préparer avant de demander un devis ?** L’adresse suffit pour commencer. Les autres documents, si vous les avez, aident à préciser le devis : l’adresse du bien ; le titre de propriété (l’acte notarié) ; les plans existants : bornage, plan topographique, plans d’architecte ; en copropriété, le règlement et l’état descriptif de division.
 - **Comment se déroule une mission ?** Vous décrivez votre projet et l’adresse du bien, puis vous recevez un devis. La mission démarre au retour du devis signé, avec un acompte de 50 % et la copie de votre titre de propriété.
 
 ## Pages

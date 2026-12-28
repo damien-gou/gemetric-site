@@ -385,8 +385,12 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq .a{padding:0 1.25rem 1.2rem;color:var(--ink-2);max-width:70ch;display:grid;gap:.7rem;animation:fadein .35s var(--ease)}
 
-.faq .a a{color:var(--ink);font-weight:600;text-decoration-color:var(--red);text-underline-offset:3px}
-.faq .a a:hover{color:var(--red-ink)}
+:is(.faq .a,.callout p) a{color:var(--ink);font-weight:600;text-decoration-color:var(--red);text-underline-offset:3px}
+:is(.faq .a,.callout p) a:hover{color:var(--red-ink)}
+.faq .a ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.faq .a li{position:relative;padding-left:1.1rem}
+.faq .a li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+a.src::after{content:"\2197" / "";margin-left:.15em;font-size:.85em}
 .faq-split .link-phone{width:max-content;min-height:44px}
 @media (max-width:860px){.faq-split .sec-head>:not(h2){display:none}} /* la barre fixe propose déjà « Appeler » */
 @media (min-width:961px){.faq-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}.faq-split .sec-head{margin-bottom:0}.faq-split .faq{max-width:none}}

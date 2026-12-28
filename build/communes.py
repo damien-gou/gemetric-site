@@ -36,7 +36,7 @@ COMMUNES["geometre-expert-cagnes-sur-mer"] = dict(
     missions=[("etat-descriptif-division-copropriete", "Vendre un lot ou réunir deux appartements"),
               ("bornage-terrain-nice", "Fixer une limite avant une vente ou une clôture"),
               ("division-parcellaire-nice", "Diviser une propriété dans les quartiers résidentiels")],
-    faq=[("Mon projet est-il soumis à l’architecte des Bâtiments de France ?", "C’est le cas si votre bien se situe dans les abords d’un monument historique, nombreux autour du Haut-de-Cagnes. Nous le vérifions au début de la mission, car cela allonge le délai d’instruction."),
+    faq=[("Mon projet est-il soumis à l’architecte des Bâtiments de France ?", "C’est le cas si votre bien se situe dans les [[patrimoine-l621-30|abords d’un monument historique]], nombreux autour du Haut-de-Cagnes. Nous le vérifions au début de la mission, car cela allonge le délai d’instruction."),
          ("Travaillez-vous avec les syndics de Cagnes-sur-Mer ?", "Oui. Nous établissons les modificatifs d’état descriptif de division et les plans de copropriété, en lien avec le syndic et le notaire.")],
 )
 
@@ -55,7 +55,7 @@ COMMUNES["geometre-expert-villefranche-sur-mer"] = dict(
               ("etat-descriptif-division-copropriete", "Mettre à jour un immeuble de la vieille ville")],
     photo_section=("villefranche", "Au-dessus de la rade",
                    "Les terrains descendent en restanques jusqu’à la mer : niveaux, murs et accès se relèvent avant tout projet.", "50% 70%"),
-    faq=[("La loi Littoral change-t-elle mon projet ?", "Elle encadre l’extension de l’urbanisation près du rivage. Selon la situation de votre terrain, elle peut limiter une division ou une construction nouvelle : nous le vérifions avec le PLU dès l’étude préalable."),
+    faq=[("La loi Littoral change-t-elle mon projet ?", "Elle encadre l’extension de l’urbanisation près du rivage ([[urba-l121-13|art. L121-13 du Code de l’urbanisme]]). Selon la situation de votre terrain, elle peut limiter une division ou une construction nouvelle : nous le vérifions avec le PLU dès l’étude préalable."),
          ("Le relevé est-il plus long sur un terrain en forte pente ?", "Il demande plus de points et plus de temps sur place, surtout avec des murs de restanques et de la végétation. Nous en tenons compte dans le devis et le planning.")],
 )
 
@@ -73,7 +73,7 @@ COMMUNES["geometre-expert-vence"] = dict(
               ("division-parcellaire-nice", "Détacher un lot à bâtir d’une grande propriété"),
               ("implantation-construction", "Implanter une villa ou une piscine conformément au permis")],
     faq=[("Mon grand terrain peut-il être divisé ?", "Cela dépend de la zone du PLU, de l’accès, des réseaux et des risques, notamment le risque incendie. L’étude de faisabilité répond à cette question avant tout engagement."),
-         ("Le débroussaillement a-t-il un lien avec mes limites ?", "Oui : l’obligation de débroussailler s’applique autour des constructions et peut déborder chez le voisin. Connaître la limite exacte évite les désaccords sur qui doit entretenir quoi.")],
+         ("Le débroussaillement a-t-il un lien avec mes limites ?", "Oui : l’[[sp-debroussaillement|obligation de débroussailler]] s’applique autour des constructions et peut déborder chez le voisin. Connaître la limite exacte évite les désaccords sur qui doit entretenir quoi.")],
 )
 
 COMMUNES["geometre-expert-menton"] = dict(
