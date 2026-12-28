@@ -243,14 +243,17 @@ def picture(base, sizes, img, widths=(900, 1600)):
     return (f'<picture><source type="image/avif" srcset="{src("avif")}" sizes="{sizes}">'
             f'<source type="image/webp" srcset="{src("webp")}" sizes="{sizes}">{img}</picture>')
 
+def portrait(sizes, alt):
+    return picture("adrien-arnal-portrait", sizes, f'<img src="assets/adrien-arnal-geometre-expert.jpg" alt="{alt}" width="300" height="300">', (640,))
+
 def figure(key, pos=None, cls="photo", caption=True, eager=False, sizes="(max-width: 860px) 100vw, 1180px"):
     cap = f'<figcaption>{esc(PHOTOS[key]["caption"])}</figcaption>' if caption else ""
-    return f'<figure class="{cls}">{img_tag(key, pos, eager=eager, sizes=sizes)}{cap}</figure>'
+    return f'<figure class="{cls}"><div class="photo-frame px-scene">{img_tag(key, pos, cls="px", eager=eager, sizes=sizes)}</div>{cap}</figure>'
 
 def terrain_section(slug):
     if slug not in SERVICE_PHOTOS: return ""
     key, pos, title, text = SERVICE_PHOTOS[slug]
-    txt = f'<div class="sec-head" style="margin-bottom:0"><h2>{esc(title)}</h2><p>{esc(text)}</p></div>'
+    txt = f'<div class="sec-head rv" style="margin-bottom:0"><h2>{esc(title)}</h2><p>{esc(text)}</p></div>'
     if PHOTOS[key]["w"] > PHOTOS[key]["h"]:
         return f'<section class="section section-photo"><div class="wrap photo-stack">{txt}{figure(key, pos, "photo photo-wide")}</div></section>'
     return f'<section class="section section-photo"><div class="wrap photo-split">{txt}{figure(key, None, "photo photo-tall", sizes="(max-width: 860px) 100vw, 420px")}</div></section>'
@@ -398,11 +401,25 @@ def faq_with_prices(slug, faq):
     schema = ([entry] if c["ok"] else []) + base
     return shown, schema
 
+SEC_GRID = '<div class="sec-grid px" aria-hidden="true"></div>'
+def rythme(body):
+    """Fond des sections (site.css, « RYTHME ») : gris quadrillé et blanc en alternance, papier pour la dernière,
+    qui se prolonge sous le bandeau de devis. Ne touche ni l’accueil (classes explicites) ni les pages à une seule section."""
+    parts = re.split(r'<section class="section([^"]*)"([^>]*)>', body)
+    n = (len(parts) - 1) // 3
+    if n < 2 or "sheet" in body: return body
+    out = parts[0]
+    for k in range(n):
+        cls, attrs, rest = parts[1 + 3 * k:4 + 3 * k]
+        gris = k < n - 1 and k % 2 == 0
+        fond = " section-alt sheet px-scene" if gris else " sheet sheet-paper" if k == n - 1 else " sheet sheet-white"
+        out += f'<section class="section{cls}{fond}"{attrs}>{SEC_GRID if gris else ""}{rest}'
+    return out
+
 def doc(slug, title, desc, schema, body, artifact=False, short=None):
     head = head_tags(slug, title, desc, schema, short or title)
-    # .home : rythme des sections et parallax réservés à l’accueil (site.css, « ACCUEIL ») ; la page 404 passe aussi slug="index"
-    home = ' class="home"' if "hero-live" in body else ""
-    main = f'<a class="skip" href="#contenu">Aller au contenu</a>\n{nav_html(slug)}\n<main id="contenu"{home}>{body}</main>\n{footer_html(slug)}'
+    body = rythme(body)
+    main = f'<a class="skip" href="#contenu">Aller au contenu</a>\n{nav_html(slug)}\n<main id="contenu">{body}</main>\n{footer_html(slug)}'
     if artifact and slug == "index":
         return head + "\n" + main + "\n"
     return f'<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n{head}\n</head>\n<body>\n{main}\n</body>\n</html>\n'
@@ -432,7 +449,7 @@ def hero_visual(s):
     """Visuel du hero : photo si la page en déclare une (hero_photo), sinon plan dessiné."""
     if s.get("hero_photo"):
         key, pos = s["hero_photo"]
-        return (f'<figure class="hero-plan hero-shot">{img_tag(key, pos, eager=True, sizes="(max-width: 500px) 500px, (max-width: 900px) 100vw, 1020px")}'
+        return (f'<figure class="hero-plan hero-shot px-scene px-exit">{img_tag(key, pos, cls="px", eager=True, sizes="(max-width: 500px) 500px, (max-width: 900px) 100vw, 1020px")}'
                 f'<figcaption>{esc(PHOTOS[key]["caption"])}</figcaption></figure>')
     return f'<div class="hero-plan">{plan_svg(s["plan"], "Illustration : " + s["nav"])}</div>'
 
@@ -495,22 +512,22 @@ def service_page(slug, s):
 </div></div></section>
 {explain_section(s)}
 <section class="section"><div class="wrap">
-<div class="sec-head rv"><h2>{esc(s["pains_title"])}</h2>{pains_intro}</div>
+<div class="sec-head{" sec-head-row" if pains_intro else ""} rv"><h2>{esc(s["pains_title"])}</h2>{pains_intro}</div>
 <div class="pain-grid rv-group pains-{3 if len(s["pains"])==3 else 2}">{pains}</div>
 </div></section>
 {terrain_section(slug)}
-<section class="section section-alt"><div class="wrap">
-<div class="sec-head rv">{steps_head}</div>
+<section class="section"><div class="wrap">
+<div class="sec-head{" sec-head-row" if s.get("steps_title") else ""} rv">{steps_head}</div>
 <ol class="flow rv-group">{flow}</ol>
 </div></section>
 
-<section class="section"><div class="wrap">
-<div class="sec-head rv"><h2>{esc(s["nav"])} : vos questions</h2></div>
+<section class="section"><div class="wrap faq-split faq-legal">
+<div class="sec-head rv"><h2>{esc(s["nav"])}&nbsp;: vos questions</h2></div>
 {faq_html(faq_shown)}
-<div class="callout callout-inline"><h3>{esc(legal["title"])}</h3>{''.join(f"<p>{esc(x)}</p>" for x in legal["paras"])}</div>
+<div class="callout callout-inline rv"><h3>{esc(legal["title"])}</h3>{''.join(f"<p>{esc(x)}</p>" for x in legal["paras"])}</div>
 </div></section>
 
-<section class="section section-alt"><div class="wrap">
+<section class="section"><div class="wrap">
 <div class="sec-head rv"><h2>Ces missions vont souvent ensemble</h2></div>
 <div class="cards cards-3">{rel}</div>
 </div></section>
@@ -566,7 +583,7 @@ def home_page():
 </div></div></section>
 
 {reviews_html()}
-<section class="section section-alt sheet px-scene" id="projet"><div class="sec-grid px" aria-hidden="true"></div><div class="wrap">
+<section class="section section-alt sheet px-scene" id="projet">{SEC_GRID}<div class="wrap">
 <div class="sec-head sec-head-row rv"><h2>Nos prestations de géomètre-expert à Nice</h2><p>Bornage, division, topographie, copropriété, relevé : partez de votre situation.</p></div>
 <div class="cards cards-4">{router}</div>
 </div></section>
@@ -612,8 +629,8 @@ def zone_page():
     faq = [("Quel PLU s’applique à Nice ?", "Le PLU métropolitain de la Métropole Nice Côte d’Azur. D’autres communes de la zone ont leur propre document : nous vérifions celui de votre parcelle."),
            ("Le déplacement est-il facturé ?", "Le devis tient compte de la localisation de la mission, notamment du temps de trajet depuis le bureau.")]
     body = f"""{crumbs_html(items)}
-<section class="hero-city-wrap"><div class="wrap"><div class="hero-photo hero-city">
-{picture("nice-baie-des-anges", "100vw", '<img class="hero-photo-img" src="assets/nice-baie-des-anges-1600.jpg" srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w" sizes="100vw" alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château" width="1600" height="1067" fetchpriority="high" decoding="async">')}
+<section class="hero-city-wrap"><div class="wrap"><div class="hero-photo hero-city px-scene px-exit">
+{picture("nice-baie-des-anges", "100vw", '<img class="hero-photo-img px" src="assets/nice-baie-des-anges-1600.jpg" srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w" sizes="100vw" alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château" width="1600" height="1067" fetchpriority="high" decoding="async">')}
 <div class="wrap hero-photo-inner">
 <div class="hero-copy"><span class="eyebrow">Zone d’intervention</span>
 <h1>Géomètre-expert autour de <em>Nice</em> : nos communes d’intervention</h1>
@@ -626,14 +643,14 @@ def zone_page():
 <ul class="zones rv">{zl}</ul>
 <p class="cta-note" style="margin-top:1rem">Liste non exhaustive.</p>
 </div></section>
-<section class="section section-alt"><div class="wrap">
+<section class="section"><div class="wrap">
 <div class="sec-head rv"><h2>Du port de Nice à la Riviera</h2></div>
 <div class="gallery gallery-2">{figure("port", None, "photo", sizes="(max-width: 860px) 50vw, 580px")}{figure("riviera", None, "photo", sizes="(max-width: 860px) 50vw, 580px")}</div>
 </div></section>
-<section class="section section-alt"><div class="wrap">
+<section class="section"><div class="wrap">
 <div class="sec-head rv"><h2>Nos missions à Nice et sur la Côte d’Azur</h2></div>
 <div class="cards cards-3">{svc}</div></div></section>
-<section class="section"><div class="wrap"><div class="sec-head rv"><h2>Questions fréquentes</h2></div>{faq_html(faq)}</div></section>
+<section class="section"><div class="wrap faq-split"><div class="sec-head rv"><h2>Questions fréquentes</h2></div>{faq_html(faq)}</div></section>
 {band("Un projet sur la Côte d’Azur ?", "Indiquez l’adresse du bien : nous vous rappelons.")}"""
     title = "Zone d’intervention : géomètre-expert autour de Nice | GE Metric"
     desc = "Géomètre-expert basé à Nice : missions à Saint-Laurent-du-Var, Cagnes-sur-Mer, Villefranche, Èze, Menton, Vence, Antibes, Cannes, Mandelieu et sur la Côte d’Azur."
@@ -643,7 +660,7 @@ def commune_photo(c):
     """Photo facultative d’une page commune : c["photo_section"] = (clé PHOTOS, titre, texte[, cadrage object-position])."""
     if not c.get("photo_section"): return ""
     key, title, text, *pos = c["photo_section"]
-    txt = f'<div class="sec-head" style="margin-bottom:0"><h2>{esc(title)}</h2><p>{esc(text)}</p></div>'
+    txt = f'<div class="sec-head rv" style="margin-bottom:0"><h2>{esc(title)}</h2><p>{esc(text)}</p></div>'
     return f'<section class="section section-photo"><div class="wrap photo-stack">{txt}{figure(key, pos[0] if pos else None, "photo photo-wide")}</div></section>'
 
 def commune_page(slug, c):
@@ -671,8 +688,8 @@ def commune_page(slug, c):
 <p class="cta-note" style="margin-top:1rem"><a href="geometre-expert-nice.html">Toutes nos missions et communes desservies →</a></p>
 </div></section>
 
-<section class="section section-alt"><div class="wrap">
-<div class="sec-head rv"><h2>Géomètre à {esc(c["name"])} : vos questions</h2></div>
+<section class="section"><div class="wrap faq-split">
+<div class="sec-head rv"><h2>Géomètre à {esc(c["name"])}&nbsp;: vos questions</h2></div>
 {faq_html(c["faq"])}
 </div></section>
 
@@ -692,21 +709,21 @@ def cabinet_page():
     bio = "".join(f"<p>{esc(b)}</p>" for b in BIO)
     body = f"""{crumbs_html(items)}
 <section class="hero"><div class="wrap"><div class="panel expert">
-<figure><img src="assets/adrien-arnal-geometre-expert.jpg" alt="Portrait d’Adrien Arnal, géomètre-expert à Nice" width="300" height="300"><figcaption>Adrien Arnal · Géomètre-Expert</figcaption></figure>
+<figure>{portrait("320px", "Portrait d’Adrien Arnal, géomètre-expert à Nice")}<figcaption>Adrien Arnal · Géomètre-Expert</figcaption></figure>
 <div class="hero-copy"><span class="eyebrow">Le cabinet</span><h1>Adrien Arnal, <em>géomètre-expert</em> à Nice</h1>
 <div class="prose">{bio}</div>
 <div class="cta-row"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="btn btn-white" href="{LINKEDIN}" target="_blank" rel="noopener">Profil LinkedIn</a></div>
 </div></div></div></section>
 <section class="section"><div class="wrap split">
 <div><div class="sec-head rv"><h2>GE Metric, cabinet de géomètre-expert à Nice</h2><p>{esc(CABINET)}</p></div>{figure("port", None, "photo photo-card photo-card-tall", sizes="(max-width: 860px) 100vw, 560px")}</div>
-<dl class="nap">
+<dl class="nap rv">
 <div><dt>Société</dt><dd>SASU GE METRIC, Société de Géomètres-Experts au capital de 5 000 euros</dd></div>
 <div><dt>Ordre</dt><dd>Inscrite à l’Ordre des Géomètres-Experts sous le numéro STR_00000186 depuis le 16/10/2025</dd></div>
 <div><dt>Bureau</dt><dd>{ADDRESS[0]} – {ADDRESS[1]} {ADDRESS[2].upper()}<br>{HOURS}</dd></div>
 <div><dt>Assurance</dt><dd>Responsabilité civile professionnelle et décennale : MMA IARD Assurances Mutuelles / MMA IARD, par le courtier SOPHIASSUR</dd></div>
 <div><dt>RCS</dt><dd>992 581 470 NICE – SIRET 992 581 470 00018</dd></div>
 </dl></div></section>
-<section class="section section-alt"><div class="wrap"><div class="sec-head rv"><h2>Quatre domaines d’intervention</h2></div>
+<section class="section"><div class="wrap"><div class="sec-head rv"><h2>Quatre domaines d’intervention</h2></div>
 <div class="cards cards-4">{''.join(card(f'{p["pages"][0]}.html', "Pôle", p["name"], variant=["dark","red","light","photo:riviera"][k]) for k, p in enumerate(PILLARS))}</div></div></section>
 {band("Parlons de votre projet", "Nous prenons le temps d’expliquer les enjeux.")}"""
     title = "Adrien Arnal, Géomètre-Expert à Nice | Le cabinet GE Metric"
@@ -773,7 +790,7 @@ def contact_page():
 <a class="link-phone contact-call" href="tel:{PHONE_INTL}" data-cta="contact-phone">{ICON_PHONE}{PHONE}</a></div>
 <div class="contact-form">{devis_form()}</div>
 <div class="contact-side"><aside class="contact-card" aria-label="Coordonnées">
-<div class="contact-who"><img src="assets/adrien-arnal-geometre-expert.jpg" alt="Adrien Arnal, géomètre-expert à Nice" width="300" height="300"><p><b>Adrien Arnal</b><span>Géomètre-expert, GE Metric</span></p></div>
+<div class="contact-who">{portrait("72px", "Adrien Arnal, géomètre-expert à Nice")}<p><b>Adrien Arnal</b><span>Géomètre-expert, GE Metric</span></p></div>
 <p class="contact-ask">Vous préférez en parler ?</p>
 <a class="btn btn-line" href="tel:{PHONE_INTL}" data-cta="contact-card-phone">{ICON_PHONE}{PHONE}</a>
 <dl><div><dt>E-mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
