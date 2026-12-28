@@ -570,25 +570,28 @@ body:not(:has(.mbar)) .foot-legal .wrap{padding-bottom:1.1rem}
 .hl-ring{fill:none;stroke:#FF3B41;stroke-width:1.2}
 .hl-lbl,.hl-cote{font:600 11px var(--f-body);fill:#F3F1EF}
 .hl-cote{fill:#FFB3B5;font-size:10px}
-.hl-status{position:absolute;right:18px;top:18px;display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:600;color:#F3F1EF;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);padding:.4rem .8rem;border-radius:var(--pill)}
-.hl-status i{width:7px;height:7px;border-radius:50%;background:#FF3B41}
 .hl-copy{position:relative;width:min(640px,100%);padding:clamp(2rem,5vw,3.75rem);display:grid;gap:1.3rem}
-.hl-copy .eyebrow{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:var(--hero-fg)}
+.hl-proof{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.1rem;margin-block:-.5rem;font-size:.92rem;line-height:1.4;color:var(--hero-fg-2)}
+.hl-proof a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;color:var(--hero-fg);text-decoration:none}
+.hl-proof a:hover span{text-decoration:underline;text-underline-offset:3px}
+.hl-proof svg{width:18px;height:18px;fill:#FFB400;flex:none}
 .hl-copy h1{color:var(--hero-fg);font-size:clamp(2.4rem,5vw,4.3rem)}
 .hl-copy h1 em{color:#FF3B41}
-.hl-sub{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--hero-fg);font-weight:500}
+.hl-sub{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--hero-fg);font-weight:500;max-width:30em;text-wrap:balance}
 .hl-sub span{display:block;color:var(--hero-fg-2);font-weight:400;margin-top:.15rem}
 .hp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hp-pill{display:flex;align-items:center;gap:.7rem;min-height:64px;padding:.45rem .5rem .45rem 1.1rem;border-radius:var(--pill);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:var(--hero-fg);text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .3s var(--ease),color .3s var(--ease),border-color .3s}
 .hp-txt{display:grid;flex:1;min-width:0;line-height:1.2}
 .hp-txt b{font-weight:600;font-size:.98rem}
-.hp-pill .ic{background:#FF3B41;color:#fff;width:40px;height:40px}
+.hp-txt small{font-size:.84rem;color:var(--hero-fg-2);margin-top:.15rem;transition:color .3s}
+.hp-pill .ic{background:rgba(255,255,255,.12);color:var(--hero-fg);width:40px;height:40px;transition:transform .35s var(--ease),background .3s,color .3s}
 .hp-pill:hover,.hp-pill:focus-visible{background:#fff;color:var(--hero-bg);border-color:#fff}
+.hp-pill:hover small,.hp-pill:focus-visible small{color:#5C5653}
+.hp-pill:hover .ic,.hp-pill:focus-visible .ic{background:var(--red-fill);color:#fff}
 .hp-pill:hover .ic{transform:rotate(45deg)}
 .hl-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.4rem;margin-top:.3rem}
 .hl-foot .link-phone{color:var(--hero-fg)}
-.hl-more{font-size:.88rem;color:var(--hero-fg-2);text-decoration:none}
-.hl-more:hover{color:var(--hero-fg)}
+.hl-delay{font-size:.88rem;color:var(--hero-fg-2)}
 .hl-copy>*{animation:rise .8s var(--ease) both}
 .hl-copy>*:nth-child(2){animation-delay:.1s}.hl-copy>*:nth-child(3){animation-delay:.2s}.hl-copy>*:nth-child(4){animation-delay:.3s}.hl-copy>*:nth-child(5){animation-delay:.4s}
 .hp-grid .hp-pill{animation:rise .7s var(--ease) both}
@@ -597,13 +600,14 @@ body:not(:has(.mbar)) .foot-legal .wrap{padding-bottom:1.1rem}
 @media (max-width:1100px){
   .hl-card{flex-direction:column;align-items:stretch;min-height:0}
   .hl-card::before{display:none}
-  /* photo cadrée sur la station et les bornes (moitié droite de la scène), étiquette dans la zone sombre en haut à gauche */
+  /* photo cadrée sur la station et les bornes (moitié droite de la scène) */
   .hl-scene{position:relative;width:auto;height:min(70vw,300px);aspect-ratio:1024/434;min-width:100%;align-self:flex-end;flex:none;z-index:0}
-  .hl-status{right:auto;top:12px;left:calc(100% - 100vw + 32px + 12px);font-size:.7rem;padding:.3rem .65rem}
   .hl-copy h1{font-size:clamp(1.95rem,9.4vw,2.6rem)}
   .hl-copy{width:100%;padding:1.5rem 1.25rem 1.75rem}
   .hp-grid{grid-template-columns:1fr}
 }
+/* téléphone : image plus basse, pour que titre, preuve et prestations tiennent au-dessus de la barre d'appel */
+@media (max-width:700px){.hl-scene{height:min(43vw,210px)}.hl-copy{padding-top:.9rem;gap:.85rem}.hl-long{display:none}.hl-proof{font-size:.88rem}.hp-grid{gap:8px}.hp-pill{min-height:52px;padding-block:.3rem}.hp-pill .ic{width:36px;height:36px}}
 @media (min-width:701px) and (max-width:1100px){.hl-scene{width:100%;height:auto}.hp-grid{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.hl-edge{stroke-dashoffset:0}}
 .nw{white-space:nowrap}

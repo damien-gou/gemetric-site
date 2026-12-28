@@ -604,16 +604,15 @@ def home_page():
              ("division-parcellaire-nice", "Je divise mon terrain", "Division parcellaire", "nice", "85% 45%"),
              ("plan-topographique-nice", "Je construis ou j’agrandis", "Plan topographique", "station", "75% 40%"),
              ("etat-descriptif-division-copropriete", "Je vends ou réunis des lots", "Copropriété", "port", "50% 70%")]
-    pill_html = "".join(f'<a class="hp-pill" href="{sl}.html" data-cta="hero-pill-{sl}"><span class="hp-txt"><b>{esc(t)}</b></span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>' for sl, t, sv, k, pos in pills)
+    pill_html = "".join(f'<a class="hp-pill" href="{sl}.html" data-cta="hero-pill-{sl}"><span class="hp-txt"><b>{esc(sv)}</b><small>{esc(t)}</small></span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>' for sl, t, sv, k, pos in pills)
     body = f"""<section class="hero hero-live"><div class="wrap"><div class="hl-card px-scene px-exit">
-<div class="hl-scene px"><picture><source type="image/avif" srcset="assets/station-totale-geometre-expert-960.avif 960w, assets/station-totale-geometre-expert-1440.avif 1440w, assets/station-totale-geometre-expert-1926.avif 1926w" sizes="(max-width: 900px) 100vw, 1700px"><source type="image/webp" srcset="assets/station-totale-geometre-expert-960.webp 960w, assets/station-totale-geometre-expert-1440.webp 1440w, assets/station-totale-geometre-expert-1926.webp 1926w" sizes="(max-width: 900px) 100vw, 1700px"><img src="assets/station-totale-geometre-expert-1440.jpg" srcset="assets/station-totale-geometre-expert-960.jpg 960w, assets/station-totale-geometre-expert-1440.jpg 1440w, assets/station-totale-geometre-expert-1926.jpg 1926w" sizes="(max-width: 900px) 100vw, 1700px" alt="Station totale de géomètre-expert en train de relever les bornes d’une parcelle" width="1926" height="816" fetchpriority="high" decoding="async"></picture>{scene}
-<span class="hl-status"><i></i>Relevé en cours</span></div>
+<div class="hl-scene px"><picture><source type="image/avif" srcset="assets/station-totale-geometre-expert-960.avif 960w, assets/station-totale-geometre-expert-1440.avif 1440w, assets/station-totale-geometre-expert-1926.avif 1926w" sizes="(max-width: 900px) 100vw, 1700px"><source type="image/webp" srcset="assets/station-totale-geometre-expert-960.webp 960w, assets/station-totale-geometre-expert-1440.webp 1440w, assets/station-totale-geometre-expert-1926.webp 1926w" sizes="(max-width: 900px) 100vw, 1700px"><img src="assets/station-totale-geometre-expert-1440.jpg" srcset="assets/station-totale-geometre-expert-960.jpg 960w, assets/station-totale-geometre-expert-1440.jpg 1440w, assets/station-totale-geometre-expert-1926.jpg 1926w" sizes="(max-width: 900px) 100vw, 1700px" alt="Station totale de géomètre-expert en train de relever les bornes d’une parcelle" width="1926" height="816" fetchpriority="high" decoding="async"></picture>{scene}</div>
 <div class="hl-copy">
-<span class="eyebrow">Géomètre-Expert · Nice &amp; Côte d'Azur</span>
+<p class="hl-proof"><a href="#avis-titre" data-cta="hero-avis">{STAR}<span><b>{GOOGLE["rating"]}/5</b> · {GOOGLE["count"]} avis Google</span></a><span>Inscrit à l’Ordre<span class="hl-long"> des Géomètres-Experts</span></span></p>
 <h1><span class="nw">Géomètre-expert</span> à <em>Nice</em> et sur la Côte d’Azur</h1>
-<p class="hl-sub">Vos limites, mesurées au centimètre. <span>Dites-nous votre projet :</span></p>
+<p class="hl-sub">Seul un géomètre-expert peut fixer légalement vos limites de propriété. <span>Quel est votre projet ?</span></p>
 <div class="hp-grid">{pill_html}</div>
-<div class="hl-foot"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="link-phone" href="tel:{PHONE_INTL}" data-cta="hero-phone">{ICON_PHONE}{PHONE}</a><a class="hl-more" href="#projet">Autre projet ↓</a></div>
+<div class="hl-foot"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="link-phone" href="tel:{PHONE_INTL}" data-cta="hero-phone">{ICON_PHONE}{PHONE}</a><span class="hl-delay">{DELAI_REPONSE}</span></div>
 </div>
 </div></div></section>
 
