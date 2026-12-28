@@ -136,7 +136,7 @@
   if (!('IntersectionObserver' in window) || reduce) return;
   root.classList.add('js');
   // Révélations : les éléments déjà visibles au chargement sont marqués tout de suite
-  var targets = document.querySelectorAll('.rv, .rv-group, .photo, .hero-home, .hero-city');
+  var targets = document.querySelectorAll('.rv, .rv-group, .photo, .hero-home, .hero-city, .carte-villes');
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
@@ -145,8 +145,8 @@
     if (r.top < innerHeight * 0.92) { requestAnimationFrame(function(){ el.classList.add('in'); }); }
     else io.observe(el);
   });
-  // Filet de sécurité : tout est révélé au bout de 4 s quoi qu'il arrive
-  setTimeout(function(){ targets.forEach(function(el){ el.classList.add('in'); }); }, 4000);
+  // Filet de sécurité : tout est révélé au bout de 4 s. Pas sur l'accueil, où il annulait les apparitions avant qu'on y arrive
+  if (!document.querySelector('.home')) setTimeout(function(){ targets.forEach(function(el){ el.classList.add('in'); }); }, 4000);
 
   // Nuage d'avis : chaque ligne est répétée jusqu'à couvrir l'écran, puis doublée pour boucler sans raccord visible
   var list = document.querySelector('.rev-list');
@@ -175,9 +175,31 @@
     }
   }
 
+  // Animations en boucle suspendues hors de l'écran (laser du hero, avis, halo du bandeau)
+  var loops = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      e.target.classList.toggle('is-off', !e.isIntersecting);
+      var sv = e.target.querySelector('.hl-svg');
+      if (sv && sv.pauseAnimations) { if (e.isIntersecting) sv.unpauseAnimations(); else sv.pauseAnimations(); }
+    });
+  });
+  document.querySelectorAll('.hl-card, .rev-list, .band').forEach(function(el){ loops.observe(el); });
+
+  // Parallax sans animation-timeline (Firefox, anciens Safari) : progression 0 → 1 de chaque scène dans --p
+  var scenes = [];
+  if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'))) scenes = Array.prototype.slice.call(document.querySelectorAll('.px-scene'));
+  function parallax(){
+    var h = innerHeight;
+    scenes.map(function(el){ return el.getBoundingClientRect(); }).forEach(function(r, i){
+      if (r.bottom < -100 || r.top > h + 100) return;
+      var p = scenes[i].classList.contains('px-exit') ? -r.top / r.height : (h - r.top) / (h + r.height);
+      scenes[i].style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
+    });
+  }
+
   // En-tête compact au scroll
   var ticking = false;
-  function onScroll(){ root.classList.toggle('is-scrolled', scrollY > 30); ticking = false; }
+  function onScroll(){ root.classList.toggle('is-scrolled', scrollY > 30); if (scenes.length) parallax(); ticking = false; }
   addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
   onScroll();
 })();

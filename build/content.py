@@ -476,7 +476,7 @@ PHOTOS = {
     "nice": dict(src="assets/nice-baie-des-anges-1600.jpg", srcset="assets/nice-baie-des-anges-900.jpg 900w, assets/nice-baie-des-anges-1600.jpg 1600w",
                  modern="nice-baie-des-anges", w=1600, h=1067, alt="Vue sur la baie des Anges et les collines de Nice depuis la colline du Château",
                  caption="Nice · la baie des Anges et les collines depuis la colline du Château"),
-    "port": dict(src="assets/nice-port-lympia.jpg", srcset=None, w=500, h=889,
+    "port": dict(src="assets/nice-port-lympia.jpg", srcset=None, modern="nice-port-lympia", widths=(500,), w=500, h=889,
                  alt="Le port Lympia de Nice et les immeubles anciens qui l’entourent",
                  caption="Nice · le port Lympia et ses immeubles anciens"),
     # Image d’illustration générée par IA (fournie par Damien) : ne pas la présenter comme une photo de chantier réelle,
@@ -492,7 +492,7 @@ PHOTOS = {
                  modern="scanner-laser-3d-villefranche-sur-mer", widths=(600, 1152), w=1152, h=864,
                  alt="Illustration : scanner laser 3D sur une terrasse de Villefranche-sur-Mer, la rade et Saint-Jean-Cap-Ferrat en arrière-plan",
                  caption="Villefranche-sur-Mer · la rade et Saint-Jean-Cap-Ferrat (image d’illustration)"),
-    "riviera": dict(src="assets/riviera-cote-azur.jpg", srcset=None, w=563, h=750,
+    "riviera": dict(src="assets/riviera-cote-azur.jpg", srcset=None, modern="riviera-cote-azur", widths=(563,), w=563, h=750,
                    alt="Immeubles en bord de mer sur la Côte d’Azur",
                    caption="Côte d’Azur · un bâti construit en hauteur"),
     # Image d’illustration générée par IA (fournie par Damien, métadonnées C2PA « Created by Google Generative AI ») : ne pas la présenter comme une photo de chantier du cabinet.

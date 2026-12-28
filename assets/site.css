@@ -2,7 +2,7 @@
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(plus-jakarta-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Layout concept : panneaux arrondis posés sur un papier clair — hero en deux cartes, cartes sombres / rouges / photo avec bouton d'angle encoché, pilules partout, motion discrète au scroll. Couleurs GE Metric conservées. */
 :root{
-  --paper:#F6F5F3; --paper-2:#ECEAE7; --panel:#EFEDEA; --surface:#FFFFFF;
+  --paper:#F6F5F3; --paper-2:#ECEAE7; --paper-3:#E6E3E0; --panel:#EFEDEA; --surface:#FFFFFF;
   --ink:#151414; --ink-2:#4A4644; --ink-3:#6B6563;
   --rule:#DEDAD7; --red:#E31E24; --red-fill:#E31E24; --red-ink:#B5141A; --red-soft:#FBE6E6;
   --on-red:#FFFFFF; --plate:#FFFFFF;
@@ -17,12 +17,12 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#111111; --paper-2:#1A1A1A; --panel:#1E1E1E; --surface:#232323;
+  --paper:#111111; --paper-2:#1A1A1A; --paper-3:#191919; --panel:#1E1E1E; --surface:#232323;
   --ink:#F1EEEC; --ink-2:#C2BCB9; --ink-3:#8F8986;
   --rule:#333131; --red:#FF4248; --red-ink:#FF6B70; --red-soft:#3A1A1B;
   --dark:#050505; --on-dark:#F3F1EF; --on-dark-2:#B9B4B1; color-scheme:dark;}}
 :root[data-theme="dark"]{
-  --paper:#111111; --paper-2:#1A1A1A; --panel:#1E1E1E; --surface:#232323;
+  --paper:#111111; --paper-2:#1A1A1A; --paper-3:#191919; --panel:#1E1E1E; --surface:#232323;
   --ink:#F1EEEC; --ink-2:#C2BCB9; --ink-3:#8F8986;
   --rule:#333131; --red:#FF4248; --red-ink:#FF6B70; --red-soft:#3A1A1B;
   --dark:#050505; --on-dark:#F3F1EF; --on-dark-2:#B9B4B1; color-scheme:dark;}
@@ -260,6 +260,7 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .card:not(:has(.card-sub)){min-height:140px}
 .card-photo{color:#fff;background:#222}
 .card-photo .card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s var(--ease)}
+.card-photo>picture{position:absolute;inset:0;z-index:-2} /* hors du flux : sinon <picture> compte comme un élément de la colonne et ajoute un espace */
 .card-photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.72))}
 .card-photo:hover .card-bg{transform:scale(1.06)}
 .card-ic{position:absolute;right:1.1rem;bottom:1.1rem;width:40px;height:40px;background:var(--red-fill);color:var(--on-red)}
@@ -566,7 +567,7 @@ body:not(:has(.mbar)) .foot-legal .wrap{padding-bottom:1.1rem}
 .hl-svg{position:absolute;inset:0;width:100%;height:100%}
 .hl-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,9,11,.94) 0%,rgba(7,9,11,.82) 34%,rgba(7,9,11,.15) 62%,rgba(7,9,11,0) 100%)}
 .hl-beam{stroke:#FF3B41;stroke-width:1.6}
-.hl-beam-glow{stroke:#FF2A30;stroke-width:6;opacity:.7}
+.hl-beam-glow{stroke:#FF2A30;stroke-width:9;opacity:.3;stroke-linecap:round}
 .hl-hit{fill:#fff}
 .hl-src{fill:#FF3B41}
 .hl-edge{stroke:#FF4A50;stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1}
@@ -714,3 +715,90 @@ body:not(:has(.mbar)) .foot-legal .wrap{padding-bottom:1.1rem}
 .form-split .trust{list-style:none;margin:.5rem 0;padding:0;display:grid;gap:.45rem;color:var(--ink-2)}
 .form-split .trust li::before{content:"✓";color:var(--red-ink);font-weight:700;margin-right:.6rem}
 @media (max-width:520px){.niv-t text{font-size:18px}}
+
+/* ================= ACCUEIL : rythme des sections et mouvement (main.home) =================
+   Chaque section est une feuille de couleur différente, aux coins arrondis, posée sur la précédente.
+   overflow:clip (hidden en repli) : hidden seul créerait un conteneur de défilement et figerait le parallax des cartes et du portrait.
+   --sec : marge intérieure unique, en haut et en bas de chaque section. */
+.home{--sec:clamp(2.75rem,5.6vw,5rem);--sheet:clamp(24px,3vw,40px);--block:clamp(1.5rem,2.6vw,2.25rem)}
+.home .hero-live{padding-bottom:14px}
+.home .reviews{padding-block:0 calc(var(--sec) + var(--sheet))}
+.home .section{padding-block:var(--sec) calc(var(--sec) + var(--sheet))}
+.sheet{position:relative;isolation:isolate;overflow:hidden;overflow:clip;margin-top:calc(-1*var(--sheet));border-radius:var(--sheet) var(--sheet) 0 0}
+/* gris un peu plus soutenu que --paper-2 : la limite avec le papier des avis se voit sans filet */
+.home .section-alt{background:var(--paper-3)}
+.sheet-white{background:var(--surface)}
+.sheet-paper{background:var(--paper)}
+.home .zone-nice-in{padding-block:var(--sec) calc(var(--sec) + var(--sheet))}
+.home .sheet-paper{padding-bottom:var(--sec)}
+.home .band-wrap{padding-block:0 14px}
+.home .sec-head{margin-bottom:var(--block)}
+@media (min-width:961px){.home .sec-head-row{max-width:none;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:end}.home .sec-head-row p{padding-bottom:.3rem}}
+@media (min-width:961px){.home .faq-split .sec-head{margin-bottom:0}}
+/* le quadrillage devient un calque à part pour glisser au scroll sans repeindre la section */
+.home .section-alt::before{display:none}
+.sec-grid{position:absolute;inset:-90px 0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px),
+    linear-gradient(color-mix(in srgb,var(--ink) 4%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--ink) 4%,transparent) 1px,transparent 1px);
+  background-size:160px 160px,160px 160px,32px 32px,32px 32px;
+  -webkit-mask-image:linear-gradient(100deg,#000,transparent 75%);mask-image:linear-gradient(100deg,#000,transparent 75%)}
+/* Adrien : portrait, présentation, parcours sur toute la largeur */
+.expert-home{display:grid;gap:1.5rem}
+.expert-home p,.expert-home figure{margin:0}
+.expert-intro{display:grid;gap:.9rem}
+.expert-photo{overflow:hidden;border-radius:var(--r-xl);aspect-ratio:1/1;background:var(--paper-2)}
+.expert-photo img{width:100%;height:107%;object-fit:cover}
+.expert-home figcaption{font-size:.8rem;color:var(--ink-3);margin-top:.6rem}
+.expert-act{display:grid;gap:1.1rem}
+.expert-act .btn svg{width:22px;height:22px}
+.expert-more a{font-weight:600;color:var(--red-ink)}
+@media (max-width:620px){.expert-photo{max-width:300px}.expert-act .btn{width:100%}}
+@media (min-width:621px){.expert-home{grid-template-columns:minmax(0,300px) minmax(0,1fr);column-gap:clamp(1.75rem,4vw,3.5rem);grid-template-areas:"photo intro" "photo parcours" "photo act";align-items:start}
+.expert-home figure{grid-area:photo}.expert-intro{grid-area:intro}.expert-home .parcours{grid-area:parcours}.expert-act{grid-area:act}}
+@media (min-width:1021px){.expert-home{grid-template-columns:minmax(0,300px) minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"photo intro parcours" "photo act parcours";grid-template-rows:auto 1fr}
+.expert-home .parcours{align-self:stretch;align-content:center;gap:0;border-left:1px solid var(--rule);padding-left:clamp(1.75rem,3vw,2.75rem)}
+.expert-home .parcours li{padding-block:1.15rem}
+.expert-home .parcours li+li{border-top:1px solid var(--rule)}}
+
+/* Parallax. .px-scene = repère (sa traversée de l'écran), .px = calque qui glisse de --px-a à --px-b.
+   Navigateurs récents : animation liée au scroll, calculée hors du fil principal, sans JavaScript.
+   Autres (Firefox, Safari avant 26) : site.js écrit la progression dans --p. Seule la propriété translate bouge. */
+@keyframes px{from{translate:0 var(--px-a,0)}to{translate:0 var(--px-b,0)}}
+.js .px{animation:px 1s linear both paused;animation-delay:calc(var(--p,0)*-1s)}
+@supports (animation-timeline:view()){
+  .js .px-scene{view-timeline:--scene block;view-timeline-inset:0} /* 0 : sans quoi scroll-padding-top décale le départ */
+  .js .px{animation:px linear both;animation-timeline:--scene;animation-range:cover}
+  .js .px-exit .px{animation-range:exit-crossing}
+}
+@media (min-width:1101px){.hl-scene.px{--px-b:90px}}
+.sec-grid.px{--px-a:70px;--px-b:-70px}
+.expert-photo img.px{--px-b:-6.5%}
+.home .zone-nice-bg img{height:130%;--px-b:-23%}
+.home .card-photo .card-bg{height:124%;--px-b:-19%}
+
+/* Apparitions : opacity et translate seulement, l'effet de survol (transform) garde sa propre transition */
+@keyframes up{from{opacity:0;translate:0 44px}to{opacity:1;translate:0 0}}
+.js .home .rv,.js .home .rv-group>*{transition:none}
+.js .home .rv:not(.in),.js .home .rv-group:not(.in)>*{opacity:0;transform:none}
+.js .home .rv.in,.js .home .rv-group.in>*{animation:up .85s var(--ease) var(--d,0s) backwards}
+.js .home .cards .card.rv:nth-child(n){transition:transform .45s var(--ease),box-shadow .45s var(--ease);transition-delay:0s}
+.home .cards .card:nth-child(4n+2),.home .rv-group>*:nth-child(2){--d:.09s}
+.home .cards .card:nth-child(4n+3),.home .rv-group>*:nth-child(3){--d:.18s}
+.home .cards .card:nth-child(4n){--d:.27s}
+.home .expert-home figure{--d:.08s}.home .expert-act{--d:.12s}
+/* Carte : elle s'ouvre en cercle depuis Nice, puis les villes s'allument */
+.js .home .carte-villes svg{clip-path:circle(125% at 57.6% 37.6%);transition:clip-path 1.6s cubic-bezier(.3,.1,.2,1)}
+.js .home .carte-villes:not(.in) svg{clip-path:circle(0% at 57.6% 37.6%)}
+.js .home .carte-villes li{transition:opacity .5s var(--ease) var(--d,.9s)}
+.js .home .carte-villes:not(.in) li{opacity:0}
+.home .carte-villes .cv-siege{--d:.1s}.home .carte-villes .cv-vf{--d:.35s}.home .carte-villes .cv-sl{--d:.45s}
+.home .carte-villes .cv-l{--d:.55s}.home .carte-villes li:nth-child(5){--d:.65s}.home .carte-villes li:nth-child(9){--d:.8s}
+/* Titre principal : visible dès le premier affichage, il ne fait que glisser */
+@keyframes slide{from{transform:translateY(22px)}to{transform:none}}
+.home .hl-copy>h1{animation-name:slide}
+/* Animations en boucle suspendues hors de l'écran */
+.is-off .rev-track,.band.is-off::after{animation-play-state:paused}
+@media print{.js .home *{opacity:1!important;clip-path:none!important}}

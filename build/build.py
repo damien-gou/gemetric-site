@@ -17,7 +17,6 @@ BUILD_DATE = os.environ.get("SITE_DATE") or datetime.date.today().isoformat()
 OG_IMAGE = (SITE + "/assets/nice-baie-des-anges-1600.jpg", 1600, 1067)
 PERSON_ID = SITE + "/#adrien-arnal"
 # Photo de fond en « cover » : sur mobile la section est haute, l'image déborde en largeur
-ZONE_SIZES = "(max-width: 960px) 250vw, 100vw"
 PILLAR = {p["key"]: p for p in PILLARS}
 
 ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
@@ -35,7 +34,7 @@ ICON_LINKEDIN = '<svg class="ic-li" viewBox="0 0 24 24" fill="currentColor" aria
 ICON_ARROW = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 CORNER = '<span class="ic card-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 
-PAGE_UPDATED = {"index": "2026-12-27", "contact": "2026-12-28"}  # pages hors SERVICES dont le contenu a changé après BUILD_DATE
+PAGE_UPDATED = {"index": "2026-12-28", "contact": "2026-12-28"}  # pages hors SERVICES dont le contenu a changé après BUILD_DATE
 
 def page_date(slug):
     """Date de la page : celle de la génération, ou sa date de publication si elle est plus récente (published)."""
@@ -336,9 +335,9 @@ def card(href, tag, title, sub="", variant="light", eager=False, pic=""):
     cls = variant
     if variant.startswith("photo:"):
         key = variant.split(":")[1]; cls = "photo"
-        bg = img_tag(key, cls="card-bg", sizes="(max-width: 760px) 100vw, 300px")
+        bg = img_tag(key, cls="card-bg px", sizes="(max-width: 760px) 100vw, 300px")
     sub_html = f'<span class="card-sub">{esc(sub)}</span>' if sub else ""
-    return f'<a class="card card-{cls} rv" href="{href}">{bg}{pic}<span class="card-body"><b class="card-title">{esc(title)}</b>{sub_html}</span>{CORNER}</a>'
+    return f'<a class="card card-{cls} rv{" px-scene" if bg else ""}" href="{href}">{bg}{pic}<span class="card-body"><b class="card-title">{esc(title)}</b>{sub_html}</span>{CORNER}</a>'
 
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
 def reviews_html():
@@ -401,7 +400,9 @@ def faq_with_prices(slug, faq):
 
 def doc(slug, title, desc, schema, body, artifact=False, short=None):
     head = head_tags(slug, title, desc, schema, short or title)
-    main = f'<a class="skip" href="#contenu">Aller au contenu</a>\n{nav_html(slug)}\n<main id="contenu">{body}</main>\n{footer_html(slug)}'
+    # .home : rythme des sections et parallax réservés à l’accueil (site.css, « ACCUEIL ») ; la page 404 passe aussi slug="index"
+    home = ' class="home"' if "hero-live" in body else ""
+    main = f'<a class="skip" href="#contenu">Aller au contenu</a>\n{nav_html(slug)}\n<main id="contenu"{home}>{body}</main>\n{footer_html(slug)}'
     if artifact and slug == "index":
         return head + "\n" + main + "\n"
     return f'<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n{head}\n</head>\n<body>\n{main}\n</body>\n</html>\n'
@@ -536,13 +537,12 @@ def home_page():
     kt = "0;.2;.25;.45;.5;.7;.75;.95;1"
     poly = " ".join(f"{x},{y}" for x, y in B)
     scene = f"""<svg class="hl-svg" viewBox="0 0 1024 434" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>
 <polygon class="hl-fill" points="{poly}" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="4.9s" dur=".8s" fill="freeze"/></polygon>
 {edges}
 <g opacity="0"><set attributeName="opacity" to="1" begin="5.1s"/>
 <text class="hl-cote" x="872" y="296" transform="rotate(-8 872 296)">11,84 m</text><text class="hl-cote" x="945" y="318" transform="rotate(74 945 318)">7,46 m</text></g>
 <g class="hl-laser" opacity="0"><set attributeName="opacity" to="1" begin=".8s"/>
-<line x1="735" y1="100" x2="{B[0][0]}" y2="{B[0][1]}" class="hl-beam-glow" filter="url(#glow)"><animate attributeName="x2" values="{xs}" keyTimes="{kt}" dur="4s" begin=".8s" repeatCount="indefinite"/><animate attributeName="y2" values="{ys}" keyTimes="{kt}" dur="4s" begin=".8s" repeatCount="indefinite"/></line>
+<line x1="735" y1="100" x2="{B[0][0]}" y2="{B[0][1]}" class="hl-beam-glow"><animate attributeName="x2" values="{xs}" keyTimes="{kt}" dur="4s" begin=".8s" repeatCount="indefinite"/><animate attributeName="y2" values="{ys}" keyTimes="{kt}" dur="4s" begin=".8s" repeatCount="indefinite"/></line>
 <line x1="735" y1="100" x2="{B[0][0]}" y2="{B[0][1]}" class="hl-beam"><animate attributeName="x2" values="{xs}" keyTimes="{kt}" dur="4s" begin=".8s" repeatCount="indefinite"/><animate attributeName="y2" values="{ys}" keyTimes="{kt}" dur="4s" begin=".8s" repeatCount="indefinite"/></line>
 <circle r="4" class="hl-hit" cx="{B[0][0]}" cy="{B[0][1]}"><animate attributeName="cx" values="{xs}" keyTimes="{kt}" dur="4s" begin=".8s" repeatCount="indefinite"/><animate attributeName="cy" values="{ys}" keyTimes="{kt}" dur="4s" begin=".8s" repeatCount="indefinite"/></circle>
 <circle cx="735" cy="100" r="5" class="hl-src"/></g>
@@ -553,8 +553,8 @@ def home_page():
              ("plan-topographique-nice", "Je construis ou j’agrandis", "Plan topographique", "station", "75% 40%"),
              ("etat-descriptif-division-copropriete", "Je vends ou réunis des lots", "Copropriété", "port", "50% 70%")]
     pill_html = "".join(f'<a class="hp-pill" href="{sl}.html" data-cta="hero-pill-{sl}"><span class="hp-txt"><b>{esc(t)}</b></span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>' for sl, t, sv, k, pos in pills)
-    body = f"""<section class="hero hero-live"><div class="wrap"><div class="hl-card">
-<div class="hl-scene"><picture><source type="image/avif" srcset="assets/station-totale-geometre-expert-960.avif 960w, assets/station-totale-geometre-expert-1440.avif 1440w, assets/station-totale-geometre-expert-1926.avif 1926w" sizes="(max-width: 900px) 100vw, 1700px"><source type="image/webp" srcset="assets/station-totale-geometre-expert-960.webp 960w, assets/station-totale-geometre-expert-1440.webp 1440w, assets/station-totale-geometre-expert-1926.webp 1926w" sizes="(max-width: 900px) 100vw, 1700px"><img src="assets/station-totale-geometre-expert-1440.jpg" srcset="assets/station-totale-geometre-expert-960.jpg 960w, assets/station-totale-geometre-expert-1440.jpg 1440w, assets/station-totale-geometre-expert-1926.jpg 1926w" sizes="(max-width: 900px) 100vw, 1700px" alt="Station totale de géomètre-expert en train de relever les bornes d’une parcelle" width="1926" height="816" fetchpriority="high" decoding="async"></picture>{scene}
+    body = f"""<section class="hero hero-live"><div class="wrap"><div class="hl-card px-scene px-exit">
+<div class="hl-scene px"><picture><source type="image/avif" srcset="assets/station-totale-geometre-expert-960.avif 960w, assets/station-totale-geometre-expert-1440.avif 1440w, assets/station-totale-geometre-expert-1926.avif 1926w" sizes="(max-width: 900px) 100vw, 1700px"><source type="image/webp" srcset="assets/station-totale-geometre-expert-960.webp 960w, assets/station-totale-geometre-expert-1440.webp 1440w, assets/station-totale-geometre-expert-1926.webp 1926w" sizes="(max-width: 900px) 100vw, 1700px"><img src="assets/station-totale-geometre-expert-1440.jpg" srcset="assets/station-totale-geometre-expert-960.jpg 960w, assets/station-totale-geometre-expert-1440.jpg 1440w, assets/station-totale-geometre-expert-1926.jpg 1926w" sizes="(max-width: 900px) 100vw, 1700px" alt="Station totale de géomètre-expert en train de relever les bornes d’une parcelle" width="1926" height="816" fetchpriority="high" decoding="async"></picture>{scene}
 <span class="hl-status"><i></i>Relevé en cours</span></div>
 <div class="hl-copy">
 <span class="eyebrow">Géomètre-Expert · Nice &amp; Côte d'Azur</span>
@@ -566,27 +566,24 @@ def home_page():
 </div></div></section>
 
 {reviews_html()}
-<section class="section" id="projet"><div class="wrap">
-<div class="sec-head rv"><h2>Nos prestations de géomètre-expert à Nice</h2><p>Bornage, division, topographie, copropriété, relevé : partez de votre situation.</p></div>
+<section class="section section-alt sheet px-scene" id="projet"><div class="sec-grid px" aria-hidden="true"></div><div class="wrap">
+<div class="sec-head sec-head-row rv"><h2>Nos prestations de géomètre-expert à Nice</h2><p>Bornage, division, topographie, copropriété, relevé : partez de votre situation.</p></div>
 <div class="cards cards-4">{router}</div>
 </div></section>
 
-<section class="section"><div class="wrap">
-<div class="sec-head rv"><h2>Votre géomètre-expert : Adrien Arnal</h2></div>
-<div class="expert rv">
-<figure><img src="assets/adrien-arnal-geometre-expert.jpg" alt="Adrien Arnal, géomètre-expert, fondateur de GE Metric à Nice" width="300" height="300" loading="lazy"><figcaption>Adrien Arnal · Géomètre-Expert · Fondateur</figcaption></figure>
-<div class="expert-body">
-<p class="lede">Rigueur, écoute et pédagogie : Adrien vous aide à comprendre les enjeux techniques, juridiques et réglementaires de votre projet.</p>
-<ul class="parcours">{parcours}</ul>
+<section class="section sheet sheet-white"><div class="wrap expert-home">
+<div class="expert-intro rv"><h2>Votre <span class="nw">géomètre-expert</span> : Adrien Arnal</h2>
+<p class="lede">Rigueur, écoute et pédagogie : Adrien vous aide à comprendre les enjeux techniques, juridiques et réglementaires de votre projet.</p></div>
+<figure class="rv"><div class="expert-photo px-scene">{picture("adrien-arnal-portrait", "360px", '<img class="px" src="assets/adrien-arnal-geometre-expert.jpg" alt="Adrien Arnal, géomètre-expert, fondateur de GE Metric à Nice" width="639" height="640" loading="lazy" decoding="async">', (640,))}</div><figcaption>Adrien Arnal · Géomètre-Expert · Fondateur</figcaption></figure>
+<ul class="parcours rv-group">{parcours}</ul>
+<div class="expert-act rv">
 <div class="cta-row"><a class="btn btn-white" href="{WHATSAPP}" target="_blank" rel="noopener" data-cta="expert-whatsapp">{ICON_WHATSAPP}<span>WhatsApp <span class="nw">{PHONE}</span></span></a><a class="btn btn-white" href="{LINKEDIN}" target="_blank" rel="noopener" data-cta="expert-linkedin">{ICON_LINKEDIN}<span>Profil LinkedIn</span></a></div>
 <p class="expert-more"><a href="cabinet-adrien-arnal.html">Découvrir le cabinet →</a></p>
 </div>
-</div>
 </div></section>
 
-
-<section class="zone-nice">
-<div class="zone-nice-bg">{picture("nice-baie-des-anges", ZONE_SIZES, f'<img src="assets/nice-baie-des-anges-1600.jpg" srcset="{PHOTOS["nice"]["srcset"]}" sizes="{ZONE_SIZES}" alt="" width="1600" height="1067" loading="lazy" decoding="async">')}</div>
+<section class="zone-nice sheet px-scene">
+<div class="zone-nice-bg"><picture><source media="(max-width: 620px)" type="image/avif" srcset="assets/nice-carte-fond-720.avif"><source media="(max-width: 620px)" type="image/webp" srcset="assets/nice-carte-fond-720.webp"><source media="(max-width: 620px)" srcset="assets/nice-carte-fond-720.jpg"><source type="image/avif" srcset="assets/nice-carte-fond-1600.avif"><source type="image/webp" srcset="assets/nice-carte-fond-1600.webp"><img class="px" src="assets/nice-carte-fond-1600.jpg" alt="" width="1600" height="1067" loading="lazy" decoding="async"></picture></div>
 <div class="wrap zone-nice-in">
 <div class="zone-nice-txt rv"><h2>Basé à Nice, sur toute la Côte d’Azur</h2>
 <a class="btn btn-white" href="geometre-expert-nice.html">Voir la zone d’intervention {ICON_ARROW}</a>
@@ -595,7 +592,7 @@ def home_page():
 {carte_villes(COMMUNES)}
 </div></section>
 
-<section class="section"><div class="wrap faq-split">
+<section class="section sheet sheet-paper"><div class="wrap faq-split">
 <div class="sec-head rv"><h2>Faire appel à un <span class="nw">géomètre-expert</span> : vos questions</h2>
 <p>Une autre question ? Appelez Adrien Arnal, du lundi au vendredi.</p>
 <a class="link-phone" href="tel:{PHONE_INTL}" data-cta="faq-phone">{ICON_PHONE}{PHONE}</a></div>
