@@ -22,6 +22,13 @@
   status = 301
   force = true
 
+# Page retirée : le cabinet ne réalise pas de DTG
+[[redirects]]
+  from = "/diagnostic-technique-global-nice.html"
+  to = "/etat-descriptif-division-copropriete.html"
+  status = 301
+  force = true
+
 # Pages sans extension → version .html canonique
 [[redirects]]
   from = "/contact"

@@ -47,6 +47,9 @@ RewriteRule ^(wp-login|xmlrpc|wp-cron|wp-signup|wp-trackback)\.php$ - [G,L]
 RewriteCond %{REQUEST_URI} !^/devis\.php$
 RewriteRule \.(php[0-9]?|phtml|phar)$ - [F,L]
 
+# Page retirée le 28/12/2026 : le cabinet ne réalise pas de diagnostic technique global (DTG) → page copropriété
+RewriteRule ^diagnostic-technique-global-nice(\.html)?/?$ /etat-descriptif-division-copropriete.html [R=301,L]
+
 # ---------------------------------------------------------------- 3. Adresses canoniques des nouvelles pages
 # /index.html → /
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
