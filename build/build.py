@@ -34,7 +34,8 @@ ICON_LINKEDIN = '<svg class="ic-li" viewBox="0 0 24 24" fill="currentColor" aria
 ICON_ARROW = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 CORNER = '<span class="ic card-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 
-PAGE_UPDATED = {"index": "2026-12-28", "contact": "2026-12-28", **dict.fromkeys(SERVICES, "2026-12-28")}  # pages dont le contenu a changé après BUILD_DATE
+PAGE_UPDATED = {"index": "2026-12-28", "contact": "2026-12-28", **dict.fromkeys(SERVICES, "2026-12-28"),
+                **dict.fromkeys(("geometre-expert-cagnes-sur-mer", "geometre-expert-villefranche-sur-mer", "geometre-expert-vence"), "2026-12-28")}  # pages dont le contenu a changé après BUILD_DATE
 
 def page_date(slug):
     """Date de la page : celle de la génération, ou sa date de publication si elle est plus récente (published)."""
@@ -108,8 +109,18 @@ def crumbs_schema(items):
 
 FAQ_LINK = re.compile(r"\[\[([^|\]]+)\|([^\]]+)\]\]")
 def faq_text(a):
-    """Réponse sans les liens [[page|texte]] : JSON-LD et llms.txt."""
-    return FAQ_LINK.sub(r"\2", a)
+    """Réponse sans liens ni puces, sur une ligne : JSON-LD et llms.txt."""
+    return FAQ_LINK.sub(r"\2", a).replace("\n- ", " ")
+
+def rich(t):
+    """Texte échappé, avec ses liens [[clé|texte]] : page du site, ou texte officiel de SOURCES (nouvel onglet)."""
+    def lien(m):
+        cle, texte = m.groups()
+        if cle in SOURCES:
+            return f'<a class="src" href="{SOURCES[cle]}" target="_blank" rel="noopener">{texte}<span class="sr-only"> (nouvel onglet)</span></a>'
+        assert cle in SERVICES or cle == "contact", f"lien inconnu dans une FAQ : {cle}"
+        return f'<a href="{cle}.html">{texte}</a>'
+    return FAQ_LINK.sub(lien, esc(t))
 
 def faq_entities(faq):
     return [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": faq_text(a)}} for q, a in faq]
@@ -387,10 +398,11 @@ def trust_html():
 def faq_html(faq):
     """faq : liste de (question, réponse) ou (question, réponse, à_confirmer)."""
     def item(q, a, tbc=False):
-        answer = FAQ_LINK.sub(r'<a href="\1.html">\2</a>', esc(a))
+        texte, *puces = a.split("\n- ")
+        liste = "<ul>" + "".join(f"<li>{rich(p)}</li>" for p in puces) + "</ul>" if puces else ""
         badge = '<span class="tbc" title="Chiffres en attente de validation par le cabinet">à confirmer</span> ' if tbc else ""
         question = re.sub(r'(?i)géomètre-(?:expert|topographe)', r'<span class="nw">\g<0></span>', esc(q))
-        return f'<details><summary><span>{question}</span></summary><div class="a"><p>{badge}{answer}</p></div></details>'
+        return f'<details><summary><span>{question}</span></summary><div class="a"><p>{badge}{rich(texte)}</p>{liste}</div></details>'
     return '<div class="faq rv">' + "".join(item(*e) for e in faq) + "</div>"
 
 def faq_with_prices(slug, faq):
@@ -475,10 +487,9 @@ def hero_proof():
             f'<span>{DELAI_REPONSE}</span></p>')
 
 def proof_section(s):
-    """Pages services : qui est Adrien, et ce qu’en disent ses clients. L’avis d’une copropriété passe en premier sur les pages copropriété."""
+    """Pages services : qui est Adrien, et ce qu’en disent ses clients (avis choisis par pôle dans GOOGLE["services"])."""
     avis = {r[0]: r for row in GOOGLE["rows"] for r in row}
-    choix = [avis[n] for n in GOOGLE["services"]]
-    choix.sort(key=lambda r: not (s["pillar"] == "copropriete" and r[1] == "Copropriété"))
+    choix = [avis[n] for n in GOOGLE["services"][s["pillar"]]]
     return f"""
 <section class="section" id="adrien"><div class="wrap proof">
 <div class="proof-who rv">{portrait("(max-width: 620px) 96px, 200px", "Adrien Arnal, géomètre-expert à Nice")}
@@ -549,7 +560,7 @@ def service_page(slug, s):
 <section class="section"><div class="wrap faq-split faq-legal">
 <div class="sec-head rv"><h2>{esc(s["nav"])}&nbsp;: vos questions</h2></div>
 {faq_html(faq_shown)}
-<div class="callout callout-inline rv"><h3>{esc(legal["title"])}</h3>{''.join(f"<p>{esc(x)}</p>" for x in legal["paras"])}</div>
+<div class="callout callout-inline rv"><h3>{esc(legal["title"])}</h3>{''.join(f"<p>{rich(x)}</p>" for x in legal["paras"])}</div>
 </div></section>
 
 <section class="section"><div class="wrap">

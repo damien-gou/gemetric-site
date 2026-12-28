@@ -447,17 +447,45 @@ HOME_ROUTER = [
     ("scan-3d-nuage-de-points", "Le bâtiment est complexe ou patrimonial", "Nuage de points, acquisition 3D"),
 ]
 
-# Dans une réponse, [[page|texte]] devient un lien ; le JSON-LD et llms.txt reçoivent le texte seul.
+# Textes officiels cités dans les FAQ et les encadrés juridiques : [[clé|texte]] y mène, dans un nouvel onglet.
+# Chaque page a été ouverte et relue le 28/12/2026. N’ajouter une source qu’après avoir vérifié qu’elle dit bien ce que le site affirme.
+SOURCES = {
+    "loi-1946": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000874428",
+    "cass-2022": "https://www.legifrance.gouv.fr/juri/id/JURITEXT000046013475",
+    "loi-1965": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000880200",
+    "loi-1965-art-5": "https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000039313521",
+    "cciv-646": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006429902",
+    "cciv-682": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006430276",
+    "cciv-701": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006430477",
+    "urba-l115-3": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031210395",
+    "urba-l115-4": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031210397",
+    "urba-l121-13": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033746340",
+    "patrimoine-l621-30": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032860394",
+    "sp-bornage": "https://www.service-public.gouv.fr/particuliers/vosdroits/F3037",
+    "sp-debroussaillement": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33298",
+}
+
+# Documents à préparer avant un devis (FAQ de l’accueil et de Contact). Le formulaire n’accepte pas de pièce jointe :
+# ne pas écrire « envoyez » ou « joignez ».
+DOCS_DEVIS = """L’adresse suffit pour commencer. Les autres documents, si vous les avez, aident à préciser le devis :
+- l’adresse du bien ;
+- le titre de propriété (l’acte notarié) ;
+- les plans existants : bornage, plan topographique, plans d’architecte ;
+- en copropriété, le règlement et l’état descriptif de division."""
+
+# Dans une réponse, [[page|texte]] devient un lien (page du site ou clé de SOURCES) et « \n- » une puce ;
+# le JSON-LD et llms.txt reçoivent le texte seul.
 HOME_FAQ = [
     ("Quand faire appel à un géomètre-expert ?", "Avant de [[bornage-terrain-nice|borner un terrain]], de [[division-parcellaire-nice|le diviser]], de [[plan-topographique-nice|préparer un permis de construire]] ou de [[etat-descriptif-division-copropriete|modifier un lot de copropriété]]."),
-    ("Un géomètre-expert est-il obligatoire ?", "Oui pour fixer les limites d’un terrain, et pour établir les plans annexés aux actes de copropriété qui délimitent les lots. Pour un simple relevé qui ne touche pas aux limites, la loi ne l’impose pas."),
+    ("Un géomètre-expert est-il obligatoire ?", "Oui pour fixer les limites d’un terrain ([[loi-1946|loi du 7 mai 1946]]), et pour établir les plans annexés aux actes de copropriété qui délimitent les lots ([[cass-2022|Cour de cassation, 29 juin 2022]]). Pour un simple relevé qui ne touche pas aux limites, la loi ne l’impose pas."),
     ("Quelle différence entre un géomètre-expert et un géomètre-topographe ?", "Les deux mesurent le terrain. Le géomètre-expert est inscrit à l’Ordre : lui seul peut fixer des limites de propriété."),
     ("De quoi dépend le prix d’un géomètre-expert ?", "De la localisation, du terrain (pente, végétation, surface, accès), du type de mission et des documents à produire. Chaque mission fait l’objet d’un [[contact|devis]]."),
+    ("Quels documents préparer avant de demander un devis ?", DOCS_DEVIS),
     ("Comment se déroule une mission ?", "Vous décrivez votre projet et l’adresse du bien, puis vous recevez un devis. La mission démarre au retour du devis signé, avec un acompte de 50 % et la copie de votre titre de propriété."),
 ]
 
 CONTACT_FAQ = [
-    ("Que faut-il envoyer pour obtenir un devis ?", "L’adresse du bien et votre projet suffisent pour commencer. Si vous les avez, ajoutez le titre de propriété, les plans existants et, en copropriété, le règlement."),
+    ("Quels documents préparer avant de demander un devis ?", DOCS_DEVIS),
     ("De quoi dépend le montant du devis ?", "Du type de mission, de la localisation, du terrain (surface, pente, végétation, accès) et des documents à produire."),
     ("Que se passe-t-il après ma demande ?", "Nous vous répondons en général sous 48 h ouvrées. La mission démarre au retour du devis signé, avec un acompte de 50 %."),
 ]
@@ -534,8 +562,10 @@ GOOGLE = dict(
     url="https://www.google.com/maps/place/?q=place_id:ChIJZTFscd3PzRIRuPmeCSSNZ4M",
     lat=43.7364497, lng=7.2402261,  # position de la fiche Google Maps, relevée le 2026-12-27
     write_url="https://search.google.com/local/writereview?placeid=ChIJZTFscd3PzRIRuPmeCSSNZ4M",
-    # Avis repris sur les pages services, sans défilement : ni proche d’Adrien, ni prestataire du site
-    services=["Thomas O.", "Sylvain M."],
+    # Avis repris sur les pages services, par pôle et sans défilement : ni proche d’Adrien, ni prestataire du site.
+    # Le second avis change d’un pôle à l’autre ; celui de Sylvain M. parle de copropriété et reste sur ces pages.
+    services={"copropriete": ["Sylvain M.", "Thomas O."], "foncier": ["Thomas O.", "Mathieu M."],
+              "topographie": ["Thomas O.", "Cedric R."], "releve": ["Thomas O.", "Mathieu M."]},
     rows=[
         [
             ("Thomas O.", "Projet urgent", "J’avais une urgence sur un projet et j’ai contacté Adrien. Il a été très réactif et très détaillé dans son travail. Merci beaucoup pour le temps que tu as passé chez moi."),
