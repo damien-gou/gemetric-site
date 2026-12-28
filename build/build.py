@@ -728,27 +728,28 @@ def choices(kind, name, legend, hint, options, cls=""):
 def devis_form(service=None, placeholder="Ex. : je souhaite vendre une partie de mon terrain à Nice, environ 1 200 m², accès par un chemin privé."):
     """Formulaire de devis (envoi : devis.php, comportement : site.js), partagé par Contact et les landing pages.
     service : mission imposée par la page (champ caché, formulaire raccourci) ; sinon boutons MISSIONS et ECHEANCES."""
+    facultatif = " (facultatif)" if service else ""  # sur Contact, c'est le titre du groupe qui le dit
     nom = '<div class="field"><label for="f-nom">Nom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>'
-    adresse = '<div class="field"><label for="f-adresse">Adresse du bien</label><input id="f-adresse" name="adresse" autocomplete="street-address"></div>'
+    adresse = f'<div class="field"><label for="f-adresse">Adresse du bien{facultatif}</label><input id="f-adresse" name="adresse" autocomplete="street-address"></div>'
     joindre = '''<div class="contact-duo"><div class="row"><div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" aria-describedby="f-duo"></div>
 <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-duo"></div></div>
 <p class="field-hint" id="f-duo">Téléphone ou e-mail : un seul des deux suffit.</p></div>'''
-    message = f'<div class="field"><label for="f-message">Message (facultatif)</label><textarea id="f-message" name="message" placeholder="{esc(placeholder)}"></textarea></div>'
+    message = f'<div class="field"><label for="f-message">Message{facultatif}</label><textarea id="f-message" name="message" placeholder="{esc(placeholder)}"></textarea></div>'
     if service:
         champs = f'''<input type="hidden" name="service" value="{esc(service)}"><div class="row">{nom}
 {adresse}</div>
 {joindre}
 {message}'''
     else:
-        besoin = choices("checkbox", "service[]", "Votre besoin", "plusieurs choix possibles", [(m["label"], m["pages"], m.get("solo")) for m in MISSIONS])
+        besoin = choices("checkbox", "service[]", "Votre besoin", "plusieurs choix possibles", [(m["label"], m["pages"], m.get("solo")) for m in MISSIONS], "choices-grid")
         echeance = choices("radio", "delai", "Échéance souhaitée", "", [(e, (), False) for e in ECHEANCES])
-        champs = f'''<div class="form-part" role="group" aria-labelledby="fp-vous"><h2 class="form-step" id="fp-vous"><span aria-hidden="true">1</span>Vos coordonnées</h2>
-{nom}
-{joindre}</div>
-<div class="form-part" role="group" aria-labelledby="fp-projet"><h2 class="form-step" id="fp-projet"><span aria-hidden="true">2</span>Votre projet</h2>
+        champs = f'''<div class="form-part" role="group" aria-labelledby="fp-projet"><h2 class="form-step" id="fp-projet"><span class="form-num" aria-hidden="true">1</span>Votre projet <small>facultatif</small></h2>
+{besoin}{echeance}
 {adresse}
-{message}
-{besoin}{echeance}</div>'''
+{message}</div>
+<div class="form-part" role="group" aria-labelledby="fp-vous"><h2 class="form-step" id="fp-vous"><span class="form-num" aria-hidden="true">2</span>Vos coordonnées</h2>
+{nom}
+{joindre}</div>'''
     return f"""<form class="form" id="devis-form" action="devis.php" method="post" novalidate>
 <div class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
 {champs}
@@ -777,7 +778,7 @@ def contact_page():
 <div class="contact-side"><aside class="contact-card" aria-label="Coordonnées">
 <div class="contact-who"><img src="assets/adrien-arnal-geometre-expert.jpg" alt="Adrien Arnal, géomètre-expert à Nice" width="300" height="300"><p><b>Adrien Arnal</b><span>Géomètre-expert, GE Metric</span></p></div>
 <p class="contact-ask">Vous préférez en parler ?</p>
-<a class="btn btn-white" href="tel:{PHONE_INTL}" data-cta="contact-card-phone">{ICON_PHONE}{PHONE}</a>
+<a class="btn btn-line" href="tel:{PHONE_INTL}" data-cta="contact-card-phone">{ICON_PHONE}{PHONE}</a>
 <dl><div><dt>E-mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
 <div><dt>Horaires</dt><dd>{HOURS_SHORT}</dd></div>
 <div><dt>Bureau</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2]}</dd></div></dl>
