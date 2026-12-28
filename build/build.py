@@ -35,7 +35,7 @@ ICON_LINKEDIN = '<svg class="ic-li" viewBox="0 0 24 24" fill="currentColor" aria
 ICON_ARROW = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 CORNER = '<span class="ic card-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 
-PAGE_UPDATED = {"index": "2026-12-27", "contact": "2026-12-27"}  # pages hors SERVICES dont le contenu a changé après BUILD_DATE
+PAGE_UPDATED = {"index": "2026-12-27", "contact": "2026-12-28"}  # pages hors SERVICES dont le contenu a changé après BUILD_DATE
 
 def page_date(slug):
     """Date de la page : celle de la génération, ou sa date de publication si elle est plus récente (published)."""
@@ -313,6 +313,8 @@ def nav_html(slug=""):
 
 def footer_html(slug=""):
     svc = "".join(f'<li><a href="{s}.html">{esc(SERVICES[s]["nav"])}</a></li>' for p in PILLARS for s in p["pages"])
+    # Barre fixe mobile, absente de Contact : le formulaire et le téléphone y sont déjà en haut de page
+    bar = "" if slug == "contact" else f"""<div class="mbar"><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="mbar-phone">{ICON_PHONE}Appeler</a><a class="btn btn-red" href="{'#devis' if SERVICES.get(slug, {}).get('form') else 'contact.html'}" data-cta="mbar-devis">Demander un devis</a></div>"""
     return f"""<footer class="site-footer"><div class="wrap"><div class="footer-card">
 <div><a class="logo" href="index.html" style="display:inline-block"><img src="assets/logo.svg" alt="GE Metric Géomètre-Expert" width="80" height="84"></a>
 <address><b>GE Metric</b><span>{ADDRESS[0]}</span><span>{ADDRESS[1]} {ADDRESS[2].upper()}</span><a href="tel:{PHONE_INTL}">{PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a><span>{HOURS_SHORT}</span></address></div>
@@ -321,7 +323,7 @@ def footer_html(slug=""):
 </div></div>
 <div class="foot-legal"><div class="wrap"><span>SASU GE METRIC · Société de Géomètres-Experts · Ordre des Géomètres-Experts n° STR_00000186 · RCS 992 581 470 NICE</span><span>Copyright © 2026 Gemetric</span></div></div>
 </footer>
-<div class="mbar"><a class="btn btn-light" href="tel:{PHONE_INTL}" data-cta="mbar-phone">{ICON_PHONE}Appeler</a><a class="btn btn-red" href="{'#devis-form' if slug == 'contact' else '#devis' if SERVICES.get(slug, {}).get('form') else 'contact.html'}" data-cta="mbar-devis">Demander un devis</a></div>
+{bar}
 <script src="assets/site.js?v={asset_v('site.js')}" defer></script>"""
 
 def crumbs_html(items):
@@ -726,20 +728,31 @@ def choices(kind, name, legend, hint, options, cls=""):
 def devis_form(service=None, placeholder="Ex. : je souhaite vendre une partie de mon terrain à Nice, environ 1 200 m², accès par un chemin privé."):
     """Formulaire de devis (envoi : devis.php, comportement : site.js), partagé par Contact et les landing pages.
     service : mission imposée par la page (champ caché, formulaire raccourci) ; sinon boutons MISSIONS et ECHEANCES."""
+    facultatif = " (facultatif)" if service else ""  # sur Contact, c'est le titre du groupe qui le dit
+    nom = '<div class="field"><label for="f-nom">Nom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>'
+    adresse = f'<div class="field"><label for="f-adresse">Adresse du bien{facultatif}</label><input id="f-adresse" name="adresse" autocomplete="street-address"></div>'
+    joindre = '''<div class="contact-duo"><div class="row"><div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" aria-describedby="f-duo"></div>
+<div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-duo"></div></div>
+<p class="field-hint" id="f-duo">Téléphone ou e-mail : un seul des deux suffit.</p></div>'''
+    message = f'<div class="field"><label for="f-message">Message{facultatif}</label><textarea id="f-message" name="message" placeholder="{esc(placeholder)}"></textarea></div>'
     if service:
-        choix = f'<input type="hidden" name="service" value="{esc(service)}">'
+        champs = f'''<input type="hidden" name="service" value="{esc(service)}"><div class="row">{nom}
+{adresse}</div>
+{joindre}
+{message}'''
     else:
-        choix = (choices("checkbox", "service[]", "Votre besoin", "plusieurs choix possibles", [(m["label"], m["pages"], m.get("solo")) for m in MISSIONS])
-                 + choices("radio", "delai", "Échéance souhaitée", "", [(e, (), False) for e in ECHEANCES]))
+        besoin = choices("checkbox", "service[]", "Votre besoin", "plusieurs choix possibles", [(m["label"], m["pages"], m.get("solo")) for m in MISSIONS], "choices-grid")
+        echeance = choices("radio", "delai", "Échéance souhaitée", "", [(e, (), False) for e in ECHEANCES])
+        champs = f'''<div class="form-part" role="group" aria-labelledby="fp-projet"><h2 class="form-step" id="fp-projet"><span class="form-num" aria-hidden="true">1</span>Votre projet <small>facultatif</small></h2>
+{besoin}{echeance}
+{adresse}
+{message}</div>
+<div class="form-part" role="group" aria-labelledby="fp-vous"><h2 class="form-step" id="fp-vous"><span class="form-num" aria-hidden="true">2</span>Vos coordonnées</h2>
+{nom}
+{joindre}</div>'''
     return f"""<form class="form" id="devis-form" action="devis.php" method="post" novalidate>
 <div class="form-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="site_web" tabindex="-1" autocomplete="off"></div><input type="hidden" name="t" id="f-t" value="">
-<div class="row"><div class="field"><label for="f-nom">Nom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
-<div class="field"><label for="f-adresse">Adresse du bien</label><input id="f-adresse" name="adresse" autocomplete="street-address"></div></div>
-<div class="contact-duo"><div class="row"><div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" aria-describedby="f-duo"></div>
-<div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-duo"></div></div>
-<p class="field-hint" id="f-duo">Téléphone ou e-mail : un seul des deux suffit.</p></div>
-<div class="field"><label for="f-message">Message (facultatif)</label><textarea id="f-message" name="message" placeholder="{esc(placeholder)}"></textarea></div>
-{choix}
+{champs}
 <p class="legal">Les informations recueillies par nos formulaires nous sont transmises par mail et sont destinées à un usage interne uniquement.</p>
 <div class="cta-row"><button class="btn btn-red" type="submit" data-cta="form-submit">Envoyer ma demande {ICON_ARROW}</button><span class="cta-note">* champ obligatoire</span></div>
 </form>
@@ -757,17 +770,21 @@ def devis_form(service=None, placeholder="Ex. : je souhaite vendre une partie de
 def contact_page():
     items = [("Accueil", "index"), ("Contactez-nous", "contact")]
     body = f"""{crumbs_html(items)}
-<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy contact-copy"><span class="eyebrow">Contact</span><h1>Devis de <span class="nw">géomètre-expert</span> <span class="nw">à Nice</span></h1>
+<section class="hero"><div class="wrap contact-grid">
+<div class="contact-head"><h1>Devis de <span class="nw">géomètre-expert</span> <span class="nw">à Nice</span></h1>
 <p class="lede">Décrivez votre projet et l’adresse du bien : nous revenons vers vous avec un devis.</p>
-{devis_form()}</div>
-<aside class="answer"><div class="answer-head"><span>Coordonnées</span><span>GE Metric</span></div>
-<div class="answer-body"><dl><dt>Téléphone</dt><dd><a href="tel:{PHONE_INTL}" style="user-select:all">{PHONE}</a></dd><dt>E-mail</dt><dd><a href="mailto:{EMAIL}" style="user-select:all">{EMAIL}</a></dd><dt>Adresse</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2].upper()}</dd><dt>Horaires</dt><dd>Du lundi au vendredi<br>8 h – 18 h</dd><dt>Zone</dt><dd>Nice &amp; Côte d'Azur</dd></dl>
-</div></aside>
-</div></section>
-<section class="section"><div class="wrap">
-<div class="sec-head rv"><h2>Votre devis : ce qu’il faut savoir</h2></div>
-{faq_html(CONTACT_FAQ)}
+<a class="link-phone contact-call" href="tel:{PHONE_INTL}" data-cta="contact-phone">{ICON_PHONE}{PHONE}</a></div>
+<div class="contact-form">{devis_form()}</div>
+<div class="contact-side"><aside class="contact-card" aria-label="Coordonnées">
+<div class="contact-who"><img src="assets/adrien-arnal-geometre-expert.jpg" alt="Adrien Arnal, géomètre-expert à Nice" width="300" height="300"><p><b>Adrien Arnal</b><span>Géomètre-expert, GE Metric</span></p></div>
+<p class="contact-ask">Vous préférez en parler ?</p>
+<a class="btn btn-line" href="tel:{PHONE_INTL}" data-cta="contact-card-phone">{ICON_PHONE}{PHONE}</a>
+<dl><div><dt>E-mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+<div><dt>Horaires</dt><dd>{HOURS_SHORT}</dd></div>
+<div><dt>Bureau</dt><dd>{ADDRESS[0]}<br>{ADDRESS[1]} {ADDRESS[2]}</dd></div></dl>
+</aside>
+<div class="contact-faq"><h2>Votre devis : ce qu’il faut savoir</h2>
+{faq_html(CONTACT_FAQ)}</div></div>
 </div></section>"""
     title = "Devis de géomètre-expert à Nice | Contact GE Metric"
     desc = "Demandez un devis à GE Metric, géomètre-expert à Nice : bornage, division, plan topographique, copropriété. Formulaire en ligne ou 06 32 23 33 44."
