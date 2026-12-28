@@ -43,6 +43,7 @@ La date `lastmod` du sitemap et `dateModified` des données structurées valent 
 |---|---|
 | `/contactez-nous/` | `/contact.html` |
 | `/mentions-legales/` | `/mentions-legales.html` |
+| `/diagnostic-technique-global-nice.html` (retirée le 28/12/2026) | `/etat-descriptif-division-copropriete.html` |
 | `/home/`, `/?p=…`, `/?page_id=…`, `/feed/` | `/` |
 | `/wp-sitemap.xml`, `/page-sitemap.xml`, `/sitemap_index.xml` | `/sitemap.xml` |
 | `/wp-admin/`, `/wp-content/…`, `/wp-login.php`, `/xmlrpc.php` | 410 (supprimé) |
@@ -54,4 +55,5 @@ La date `lastmod` du sitemap et `dateModified` des données structurées valent 
 - Prix et délais des FAQ (`build/chiffres.py`) : désactivés (`AFFICHER = False`), Damien ne veut aucun prix sur le site. Pour les réactiver un jour : `AFFICHER = True`, puis `ok=True` ligne par ligne après validation d’Adrien.
 - Pages par commune (`build/communes.py`) : contraintes locales à relire par Adrien. Chaque page doit rester réellement différente des autres.
 
+- Le cabinet ne réalise ni diagnostic technique global (DTG), ni DPE, ni suivi de chantier : ne jamais les lister comme prestations.
 - « 14 ans de métier », « mesurées au centimètre », horaires lun.–ven. 8 h–18 h (présents seulement dans les données structurées : à aligner sur la fiche Google). Ne jamais mentionner Monaco dans les textes (choix du cabinet, photos autorisées sans légende nommant le lieu). Téléphone unique : portable 06 32 23 33 44 (celui de la fiche Google).
