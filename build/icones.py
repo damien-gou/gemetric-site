@@ -1,4 +1,4 @@
-"""Pictogrammes des prestations (accueil), un par page service.
+"""Pictogrammes des prestations, un par page service (toutes les cartes, voir card() dans build.py).
 
 Dessin au trait sur une grille de 64 x 64. Le trait suit la couleur du texte de la
 carte ; la classe « a » (trait) ou « af » (aplat) porte l'accent, réglé par
@@ -25,6 +25,14 @@ _DESSINS = {
     "implantation-construction":
         '<path d="M18 42V25L32 12l14 13v17" stroke-dasharray="5 4.5"/>'
         '<path d="M8 34v22M56 34v22M4 56h56"/><path class="a" d="M8 42h48"/>',
+    # Niveau sur trépied, visée horizontale et mire sur le terrain plus haut
+    "nivellement-nice":
+        '<path d="M6 16h17v10H6zM14.5 26v7M14.5 33 7 56M14.5 33 22 56M46 6h11v42H46zM46 13h5M46 33h5M46 40h5M4 56h26l9-8h21"/>'
+        '<path class="a" d="M27 21h16" stroke-dasharray="5 5"/>' + _pts("af", 3.4, (51.5, 21)),
+    # Immeuble découpé en volumes superposés
+    "division-en-volumes":
+        '<path class="af" d="M32 6 54 17 32 28 10 17z"/><path class="fond" d="M10 32 32 43 54 32V47L32 58 10 47z"/>'
+        '<path d="M32 6 54 17v30L32 58 10 47V17zM10 17l22 11 22-11M32 28v30M10 32l22 11 22-11"/>',
     # Immeuble en coupe, un lot mis en évidence sous les combles
     "etat-descriptif-division-copropriete":
         '<path class="af" d="M32 8 52 25H12z"/><path d="M12 25v31h40V25M12 40.5h40M32 25v31M6 30 32 8l26 22"/>',
