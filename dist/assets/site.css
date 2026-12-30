@@ -276,6 +276,8 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .card-red .card-pic{--pic-accent:#151414}
 .card:has(.card-pic){gap:1.5rem}
 @media (max-width:760px){.card-pic{position:absolute;margin:0;top:1.1rem;right:1.1rem;width:40px;height:40px;stroke-width:3}.card-pic .a{stroke-width:3.5}}
+/* carte sans sous-titre sur mobile : pictogramme, titre et flèche sur une ligne (sinon les deux icônes se chevauchent) */
+@media (max-width:760px){main .card:has(.card-pic):not(:has(.card-sub)){flex-direction:row;align-items:center;justify-content:flex-start;gap:1rem;padding-block:1.25rem}.card:not(:has(.card-sub)) .card-pic{position:static}.card:not(:has(.card-sub)) .card-ic{bottom:calc(50% - 20px)}}
 
 
 

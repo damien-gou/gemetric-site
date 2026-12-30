@@ -350,7 +350,8 @@ def crumbs_html(items):
     return f'<nav class="crumbs wrap" aria-label="Fil d’Ariane"><ol>{lis}</ol></nav>'
 
 VARIANTS = ["dark", "red", "light", "photo:port", "light", "dark", "photo:riviera", "light"]
-def card(href, tag, title, sub="", variant="light", eager=False, pic=""):
+def card(href, tag, title, sub="", variant="light", eager=False):
+    pic = picto(href.removesuffix(".html"))
     bg = ""
     cls = variant
     if variant.startswith("photo:"):
@@ -619,7 +620,7 @@ def home_page():
         links = "".join(f'<li><a href="{s}.html">{esc(SERVICES[s]["nav"])}</a></li>' for s in p["pages"])
         svcs += f'<article class="svc"><div class="svc-top"><h3>{esc(p["name"])}</h3></div><p>{p["desc"].split(". ")[0].rstrip(".")}.</p><ul>{links}</ul></article>'
     parcours = "".join(f"<li>{ICONS_PARCOURS[k]}<div><b>{esc(t)}</b><p>{esc(d)}</p></div></li>" for k, t, d in PARCOURS)
-    router = "".join(card(f"{sl}.html", PILLAR[SERVICES[sl]["pillar"]]["name"], q, sub, VARIANTS[k % len(VARIANTS)], pic=picto(sl)) for k, (sl, q, sub) in enumerate(HOME_ROUTER))
+    router = "".join(card(f"{sl}.html", PILLAR[SERVICES[sl]["pillar"]]["name"], q, sub, VARIANTS[k % len(VARIANTS)]) for k, (sl, q, sub) in enumerate(HOME_ROUTER))
     B = [(842, 312), (950, 296), (968, 360), (854, 380)]
     edges = ""
     for k in range(4):
