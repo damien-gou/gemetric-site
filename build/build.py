@@ -35,7 +35,9 @@ ICON_ARROW = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill=
 CORNER = '<span class="ic card-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 
 PAGE_UPDATED = {"index": "2026-12-28", "contact": "2026-12-28", **dict.fromkeys(SERVICES, "2026-12-28"),
-                **dict.fromkeys(("geometre-expert-cagnes-sur-mer", "geometre-expert-villefranche-sur-mer", "geometre-expert-vence"), "2026-12-28")}  # pages dont le contenu a changé après BUILD_DATE
+                **dict.fromkeys(("geometre-expert-cagnes-sur-mer", "geometre-expert-villefranche-sur-mer", "geometre-expert-vence"), "2026-12-28"),
+                "geometre-expert-nice": "2026-12-28", "mentions-legales": "2026-12-28", "cabinet-adrien-arnal": "2026-12-27",
+                "geometre-expert-saint-laurent-du-var": "2026-12-27", "geometre-expert-menton": "2026-12-27"}  # pages dont le contenu a changé après BUILD_DATE
 
 def page_date(slug):
     """Date de la page : celle de la génération, ou sa date de publication si elle est plus récente (published)."""
