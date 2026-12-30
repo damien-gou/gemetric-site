@@ -823,3 +823,38 @@ main .hl-copy>h1,main .hero-copy>h1{animation-name:slide}
 /* Animations en boucle suspendues hors de l'écran */
 .is-off .rev-track,.band.is-off::after{animation-play-state:paused}
 @media print{.js main *{opacity:1!important;clip-path:none!important}}
+
+/* ---------- page EDD : tableau des opérations, exemple de modificatif, textes de référence ---------- */
+.cases{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);overflow:hidden;text-align:left}
+.sheet-white .cases{background:var(--paper)}
+.cases :is(th,td){padding:1.1rem 1.35rem;vertical-align:top;border-top:1px solid var(--rule)}
+.cases thead th{border-top:0;font-size:.85rem;font-weight:600;color:var(--ink-3)}
+.cases tbody th{width:27%;font-weight:600}
+.cases td{color:var(--ink-2);font-size:.97rem}
+.cases td:nth-child(2){width:33%}
+:is(.cases td,.ex-notes,.src-list) a{color:var(--ink);font-weight:600;text-decoration-color:var(--red);text-underline-offset:3px}
+:is(.cases td,.ex-notes,.src-list) a:hover{color:var(--red-ink)}
+.cases-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-top:1.5rem}
+.cases-cta p{font-weight:600}
+@media (max-width:760px){
+  .cases,.cases tbody,.cases tr,.cases :is(tbody th,td){display:block;width:auto}
+  .cases thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cases tr{padding:1.1rem 1.2rem;border-top:1px solid var(--rule)}.cases tbody tr:first-child{border-top:0}
+  .cases :is(tbody th,td),.cases td:nth-child(2){padding:0;border:0;width:auto}
+  .cases tbody th{font-size:1.08rem}
+  .cases td{margin-top:.75rem}
+  .cases td::before{content:attr(data-l);display:block;font-size:.82rem;font-weight:600;color:var(--ink-3)}
+}
+.ex-notes{margin:1.5rem 0 0;padding-left:1.1rem;display:grid;gap:.75rem;color:var(--ink-2)}
+.ex-lots{display:grid;gap:1rem;min-width:0}
+.lots{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-lg);text-align:left}
+.sheet-white .lots{background:var(--paper)}
+.lots caption{text-align:left;font-weight:600;padding-bottom:.5rem}
+.lots :is(td,tbody th){padding:1rem 1.1rem;border-top:1px solid var(--rule)}.lots tbody tr:first-child>*{border-top:0}
+.lots tbody th{white-space:nowrap}
+.lots td{color:var(--ink-2)}
+.lots .q{text-align:right;white-space:nowrap;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.lots-avant :is(tbody th,.q){color:var(--ink-3);text-decoration:line-through}
+.callout .src-t{margin-top:1rem}
+.src-list{margin:0;padding-left:1.1rem;display:grid;gap:.45rem;font-size:.95rem;color:var(--ink-2)}
+.callout .src-date{font-size:.85rem;color:var(--ink-3)}

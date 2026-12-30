@@ -27,7 +27,7 @@
 
 ### Copropriété / Volumétrie
 
-- [EDD et règlement de copropriété](https://gemetric.fr/etat-descriptif-division-copropriete.html) : L’état descriptif de division identifie chaque lot et sa quote-part de parties communes. Toute création, division ou réunion de lots impose un modificatif.
+- [EDD et règlement de copropriété](https://gemetric.fr/etat-descriptif-division-copropriete.html) : L’état descriptif de division (EDD) est le document qui divise un immeuble en lots, donne un numéro à chacun et indique sa quote-part de parties communes, les tantièmes. Toute modification des lots doit être constatée par un acte modificatif, publié au service de la publicité foncière.
 - [Division en volumes](https://gemetric.fr/division-en-volumes.html) : L’ensemble est découpé en volumes indépendants, définis en plan et en altitude, sans parties communes, liés par des servitudes.
 
 ### Relevé d’architecte / Acquisition 3D
