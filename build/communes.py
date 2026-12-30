@@ -37,7 +37,7 @@ COMMUNES["geometre-expert-cagnes-sur-mer"] = dict(
               ("bornage-terrain-nice", "Fixer une limite avant une vente ou une clôture"),
               ("division-parcellaire-nice", "Diviser une propriété dans les quartiers résidentiels")],
     faq=[("Mon projet est-il soumis à l’architecte des Bâtiments de France ?", "C’est le cas si votre bien se situe dans les [[patrimoine-l621-30|abords d’un monument historique]], nombreux autour du Haut-de-Cagnes. Nous le vérifions au début de la mission, car cela allonge le délai d’instruction."),
-         ("Travaillez-vous avec les syndics de Cagnes-sur-Mer ?", "Oui. Nous établissons les modificatifs d’état descriptif de division et les plans de copropriété, en lien avec le syndic et le notaire.")],
+         ("Travaillez-vous avec les syndics de Cagnes-sur-Mer ?", "Oui. Nous établissons les [[etat-descriptif-division-copropriete|modificatifs d’état descriptif de division]] et les plans de copropriété, en lien avec le syndic et le notaire.")],
 )
 
 COMMUNES["geometre-expert-villefranche-sur-mer"] = dict(
