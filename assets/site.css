@@ -860,3 +860,29 @@ main .hl-copy>h1,main .hero-copy>h1{animation-name:slide}
 .callout .src-t{margin-top:1rem}
 .src-list{margin:0;padding-left:1.1rem;display:grid;gap:.45rem;font-size:.95rem;color:var(--ink-2)}
 .callout .src-date{font-size:.85rem;color:var(--ink-3)}
+
+/* ===== Hero de l'accueil : titre sur deux lignes, contact sous le titre, prestations en rangée au pied ===== */
+.hl-l2{display:block;white-space:nowrap}
+.hl-card>.hp-grid{padding:0 1.25rem 1.5rem}
+@media (min-width:1101px){
+  .hl-card{flex-direction:column;align-items:stretch;justify-content:space-between;min-height:clamp(620px,82vh,720px)}
+  /* photo un peu moins haute : la parcelle et ses bornes restent au-dessus de la rangée */
+  .hl-scene{height:90%}
+  .hl-scene picture{position:absolute;inset:0;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+  .hl-copy{width:min(700px,60%);margin-block:auto;padding-block:2rem 1rem}
+  .hl-copy h1{font-size:clamp(2.6rem,4vw,3.25rem)}
+  .hl-sub{max-width:none;font-size:1.15rem}
+  .hl-delay{flex-basis:100%}
+  .hl-card>.hp-grid{grid-template-columns:repeat(4,1fr);padding:0 1.5rem 1.5rem}
+  .hl-card .hp-pill:not(:hover,:focus-visible){background:rgba(24,26,29,.82)}
+}
+@media (min-width:701px){.hl-sub span{display:inline}}
+@media (min-width:701px) and (max-width:1100px){.hl-sub{max-width:none}.hl-copy{padding-bottom:1.1rem}}
+/* téléphone : la barre fixe porte déjà « Appeler » et « Demander un devis », les prestations remontent */
+@media (max-width:700px){
+  .hl-card{padding-bottom:2.2rem}
+  .hl-copy{position:static;padding-bottom:1.1rem}
+  .hl-copy h1{font-size:min(2.6rem,calc((100vw - 74px)/11.9))}
+  .hl-foot :is(.btn,.link-phone){display:none}
+  .hl-foot{position:absolute;left:1.25rem;bottom:1.1rem;margin:0}
+}
