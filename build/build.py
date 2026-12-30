@@ -649,11 +649,11 @@ def home_page():
 <div class="hl-scene px"><picture><source type="image/avif" srcset="assets/station-totale-geometre-expert-960.avif 960w, assets/station-totale-geometre-expert-1440.avif 1440w, assets/station-totale-geometre-expert-1926.avif 1926w" sizes="(max-width: 900px) 100vw, 1700px"><source type="image/webp" srcset="assets/station-totale-geometre-expert-960.webp 960w, assets/station-totale-geometre-expert-1440.webp 1440w, assets/station-totale-geometre-expert-1926.webp 1926w" sizes="(max-width: 900px) 100vw, 1700px"><img src="assets/station-totale-geometre-expert-1440.jpg" srcset="assets/station-totale-geometre-expert-960.jpg 960w, assets/station-totale-geometre-expert-1440.jpg 1440w, assets/station-totale-geometre-expert-1926.jpg 1926w" sizes="(max-width: 900px) 100vw, 1700px" alt="Station totale de géomètre-expert en train de relever les bornes d’une parcelle" width="1926" height="816" fetchpriority="high" decoding="async"></picture>{scene}</div>
 <div class="hl-copy">
 <p class="hl-proof"><a href="#avis-titre" data-cta="hero-avis">{STAR}<span><b>{GOOGLE["rating"]}/5</b> · {GOOGLE["count"]} avis Google</span></a><span>Inscrit à l’Ordre<span class="hl-long"> des Géomètres-Experts</span></span></p>
-<h1><span class="nw">Géomètre-expert</span> à <em>Nice</em> et sur la Côte d’Azur</h1>
+<h1><span class="nw">Géomètre-expert</span> <span class="nw">à <em>Nice</em></span> <span class="hl-l2">et sur la Côte d’Azur</span></h1>
 <p class="hl-sub">Seul un géomètre-expert peut fixer légalement vos limites de propriété. <span>Quel est votre projet ?</span></p>
-<div class="hp-grid">{pill_html}</div>
 <div class="hl-foot"><a class="btn btn-red" href="contact.html" data-cta="hero-devis">Demander un devis {ICON_ARROW}</a><a class="link-phone" href="tel:{PHONE_INTL}" data-cta="hero-phone">{ICON_PHONE}{PHONE}</a><span class="hl-delay">{DELAI_REPONSE}</span></div>
 </div>
+<div class="hp-grid">{pill_html}</div>
 </div></div></section>
 
 {reviews_html()}
