@@ -5,7 +5,7 @@ Refonte du site de GE Metric, géomètre-expert à Nice (Nice et Côte d'Azur). 
 ## Structure
 
 - `dist/` — le site prêt à déployer (HTML statique, `sitemap.xml`, `robots.txt`, `llms.txt`).
-- `build/` — le générateur : `content.py` (infos du cabinet, reprises du site d'origine), `services_short.py` (contenu des 10 landing pages), `mentions.html` (mentions légales et CGV), `build.py` (gabarits).
+- `build/` — le générateur : `content.py` (infos du cabinet, reprises du site d'origine), `services_short.py` (contenu des 11 landing pages), `mentions.html` (mentions légales et CGV), `build.py` (gabarits).
 - `build/carte.py` — carte des villes de l'accueil (liste `VILLES`) ; son fond `carte_data.py` est généré par `carte_gen.py`.
 - `assets/` — styles, script, logo et photos (copiés dans `dist/assets/` à la génération).
 - `static/` — fichiers serveur copiés à la racine de `dist/` : `.htaccess` (HTTPS, domaines, redirections 301 de l'ancien WordPress, cache) et `devis.php` (envoi du formulaire de devis).
@@ -34,6 +34,7 @@ La date `lastmod` du sitemap et `dateModified` des données structurées valent 
 - Donc : modifier les sources, regénérer `dist/`, committer sur `main` ; GitHub met à jour `hostinger`, puis Hostinger redéploie.
 - Boutons du formulaire : listes `MISSIONS` et `ECHEANCES` dans `build/content.py`. Un lien `contact.html#<page>` pré-coche la mission de cette page.
 - Pages services : formulaire court dans la page (`#devis`, mission déjà remplie, exemple de message dans `form_placeholder`), bloc Adrien et avis (`proof_section`, avis choisis par pôle dans `GOOGLE["services"]`), délai de réponse `DELAI_REPONSE` dans `build/content.py`.
+- Page EDD : champs facultatifs `cases` (tableau opération, document, vote), `example` (lots avant et après) et `legal["sources"]` (textes de référence, repris en `citation` dans le JSON-LD), réutilisables sur les autres pages services. Mettre `sources_date` à jour seulement après avoir relu les textes.
 - Textes juridiques des FAQ : `[[clé|texte]]` renvoie vers une source officielle de `SOURCES` (`build/content.py`). Ouvrir la source et vérifier qu’elle dit bien la même chose avant de l’ajouter.
 - Formulaire : `devis.php` envoie à `contact@gemetric.fr` (expéditeur `site@gemetric.fr`, réponse au client via Reply-To). Anti-spam : champ piège, délai minimal, contrôle d'origine, 5 envois/heure/IP. Chaque demande est aussi journalisée hors du dossier public dans `../devis-demandes/`. Si le serveur ne répond pas (préversion Netlify, panne), le site affiche le téléphone et le texte de la demande à copier.
 - Adresse e-mail : jamais en clair dans les fichiers publiés (robots à spam). Seule la page mentions légales la donne, en toutes lettres (`EMAIL_LISIBLE` dans `build/content.py`) ; l'adresse de réception est dans `devis.php`, exécuté côté serveur.

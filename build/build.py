@@ -134,13 +134,14 @@ def service_schema(slug, s):
 def website_schema():
     return {"@type": "WebSite", "@id": SITE_ID, "url": SITE + "/", "name": "GE Metric", "inLanguage": "fr-FR", "publisher": {"@id": ORG_ID}}
 
-def webpage_schema(slug, title, desc, kind="WebPage", crumbs=True, main=None, faq=None):
+def webpage_schema(slug, title, desc, kind="WebPage", crumbs=True, main=None, faq=None, cite=None):
     """Nœud WebPage : relie chaque page au site, au cabinet et à son fil d’Ariane (lecture par les moteurs et les IA)."""
     o = {"@type": kind, "@id": url(slug) + "#webpage", "url": url(slug), "name": title, "description": desc,
          "inLanguage": "fr-FR", "isPartOf": {"@id": SITE_ID}, "about": {"@id": main or ORG_ID},
          "publisher": {"@id": ORG_ID}, "dateModified": page_date(slug),
          "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMAGE[0], "width": OG_IMAGE[1], "height": OG_IMAGE[2]}}
     if crumbs: o["breadcrumb"] = {"@id": url(slug) + "#breadcrumb"}
+    if cite: o["citation"] = cite  # textes officiels cités dans la page
     if faq:  # page de questions-réponses : FAQPage est un sous-type de WebPage
         o["@type"] = "FAQPage"; o["mainEntity"] = faq_entities(faq)
     return o
@@ -480,6 +481,42 @@ def explain_section(s):
 </div></section>
 """
 
+def cases_section(s):
+    """Tableau « opération → document → vote » (cases) : remplace les cartes « pains ». Lignes empilées sur mobile (data-l)."""
+    c = s["cases"]
+    head = "".join(f'<th scope="col">{esc(h)}</th>' for h in c["head"])
+    rows = "".join(f'<tr><th scope="row">{esc(op)}</th><td data-l="{esc(c["head"][1])}">{rich(doc_)}</td><td data-l="{esc(c["head"][2])}">{rich(vote)}</td></tr>'
+                   for op, doc_, vote in c["rows"])
+    return f"""
+<section class="section"><div class="wrap">
+<div class="sec-head sec-head-row rv"><h2>{esc(c["title"])}</h2><p>{esc(c["intro"])}</p></div>
+<table class="cases rv"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>
+<div class="cases-cta rv"><p>{esc(c["cta"])}</p><a class="btn btn-line" href="#devis" data-cta="cas-devis">{esc(c["cta_btn"])}</a></div>
+</div></section>
+"""
+
+def example_section(s):
+    """Exemple chiffré facultatif (example) : lots avant et après l’acte modificatif."""
+    e = s.get("example")
+    if not e: return ""
+    def tableau(cls, nom, lots):
+        rows = "".join(f'<tr><th scope="row">{esc(n)}</th><td>{esc(d)}</td><td class="q">{esc(q)}</td></tr>' for n, d, q in lots)
+        return (f'<table class="lots {cls}"><caption>{esc(nom)}</caption><thead class="sr-only"><tr><th scope="col">Lot</th><th scope="col">Désignation</th>'
+                f'<th scope="col">Tantièmes</th></tr></thead><tbody>{rows}</tbody></table>')
+    notes = "".join(f"<li>{rich(n)}</li>" for n in e["notes"])
+    return f"""
+<section class="section"><div class="wrap split split-center">
+<div class="rv"><div class="sec-head"><h2>{esc(e["title"])}</h2><p>{esc(e["text"])}</p></div><ul class="ex-notes">{notes}</ul></div>
+<div class="ex-lots rv">{tableau("lots-avant", *e["before"])}{tableau("lots-apres", *e["after"])}</div>
+</div></section>
+"""
+
+def sources_html(legal):
+    """Liste des textes de référence sous l’encadré juridique (legal["sources"]), avec leur date de consultation."""
+    if not legal.get("sources"): return ""
+    li = "".join(f"<li>{rich(f'[[{cle}|{nom}]]')} : {esc(sujet)}</li>" for cle, nom, sujet in legal["sources"])
+    return f'<h3 class="src-t">Textes de référence</h3><ul class="src-list">{li}</ul><p class="src-date">Textes consultés le {esc(legal["sources_date"])}.</p>'
+
 def hero_proof():
     """Sous le bouton du hero : note Google (lien vers les avis de la page) et délai de réponse."""
     return (f'<p class="hero-proof"><a href="#adrien">{STAR}<span><b>{GOOGLE["rating"]}/5</b> · {GOOGLE["count"]} avis Google</span></a>'
@@ -530,6 +567,11 @@ def service_page(slug, s):
     for k, (h, x, recv) in enumerate(FLOW[slug]):
         chips = "".join(f'<li>{esc(r)}</li>' for r in recv)
         flow += f'<li class="{"has-recv" if recv else ""}"><span class="flow-n">{k+1}</span><h3>{esc(h)}</h3><p>{esc(x)}</p>' + (f'<ul class="recv" aria-label="Vous recevez">{chips}</ul>' if recv else "") + "</li>"
+    situations = cases_section(s) if s.get("cases") else f"""<section class="section"><div class="wrap">
+<div class="sec-head{" sec-head-row" if pains_intro else ""} rv"><h2>{esc(s["pains_title"])}</h2>{pains_intro}</div>
+<div class="pain-grid rv-group pains-{3 if len(s["pains"])==3 else 2}">{pains}</div>
+</div></section>
+"""
     body = f"""{crumbs_html(items)}
 <section class="hero hero-lp"><div class="wrap hero-split">
 <div class="panel hero-copy">
@@ -546,11 +588,7 @@ def service_page(slug, s):
 <dl class="brief-dl">{dlrow}</dl>
 </div></div></section>
 {explain_section(s)}
-<section class="section"><div class="wrap">
-<div class="sec-head{" sec-head-row" if pains_intro else ""} rv"><h2>{esc(s["pains_title"])}</h2>{pains_intro}</div>
-<div class="pain-grid rv-group pains-{3 if len(s["pains"])==3 else 2}">{pains}</div>
-</div></section>
-{proof_section(s)}{terrain_section(slug)}
+{situations}{example_section(s)}{proof_section(s)}{terrain_section(slug)}
 <section class="section"><div class="wrap">
 <div class="sec-head{" sec-head-row" if s.get("steps_title") else ""} rv">{steps_head}</div>
 <ol class="flow rv-group">{flow}</ol>
@@ -559,7 +597,7 @@ def service_page(slug, s):
 <section class="section"><div class="wrap faq-split faq-legal">
 <div class="sec-head rv"><h2>{esc(s["nav"])}&nbsp;: vos questions</h2></div>
 {faq_html(faq_shown)}
-<div class="callout callout-inline rv"><h3>{esc(legal["title"])}</h3>{''.join(f"<p>{rich(x)}</p>" for x in legal["paras"])}</div>
+<div class="callout callout-inline rv"><h3>{esc(legal["title"])}</h3>{''.join(f"<p>{rich(x)}</p>" for x in legal["paras"])}{sources_html(legal)}</div>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -567,7 +605,8 @@ def service_page(slug, s):
 <div class="cards cards-3">{rel}</div>
 </div></section>
 {form_section(s)}"""
-    schema = ld(org_schema(), person_schema(), website_schema(), webpage_schema(slug, s["title"], s["desc"], main=url(slug) + "#service", faq=faq_schema),
+    schema = ld(org_schema(), person_schema(), website_schema(), webpage_schema(slug, s["title"], s["desc"], main=url(slug) + "#service", faq=faq_schema,
+                                                                              cite=[SOURCES[c] for c, _, _ in legal.get("sources", [])]),
                 service_schema(slug, s), crumbs_schema(items))
     return s["title"], s["desc"], schema, body
 
