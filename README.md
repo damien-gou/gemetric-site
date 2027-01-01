@@ -20,6 +20,8 @@ Le script génère les pages, la page `404.html`, `sitemap.xml`, `robots.txt`, `
 `site.css` et `site.js` sont appelés avec une empreinte (`?v=…`) calculée à la génération : comme ces fichiers sont mis en cache longtemps, c'est elle qui force les navigateurs à recharger la nouvelle version. Toujours regénérer `dist/` après avoir modifié `assets/`.
 La date `lastmod` du sitemap et `dateModified` des données structurées valent la date du jour ; pour la fixer : `SITE_DATE=2026-12-10 python3 build/build.py dist artifact`.
 
+L'année du copyright (pied de page) est automatique : `build.py` écrit l'année de génération, puis `site.js` affiche l'année en cours à chaque visite. Rien à modifier en janvier.
+
 ## SEO / GEO (rappel)
 
 - Chaque page porte un seul bloc JSON-LD (`@graph`) : cabinet (`LocalBusiness`), site, page (`FAQPage`, `AboutPage`, `ContactPage` ou `WebPage`), service et fil d’Ariane.

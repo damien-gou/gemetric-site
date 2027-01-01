@@ -1,4 +1,6 @@
 (function(){
+  // Copyright : année en cours, sans regénérer le site (jamais antérieure à celle écrite dans la page)
+  document.querySelectorAll('[data-year]').forEach(function(el){ el.textContent=Math.max(new Date().getFullYear(), +el.textContent); });
   // Ferme le menu déroulant quand on clique ailleurs
   document.addEventListener('click',function(e){
     document.querySelectorAll('details.dd[open],details.menu-btn[open]').forEach(function(d){ if(!d.contains(e.target)) d.removeAttribute('open'); });
