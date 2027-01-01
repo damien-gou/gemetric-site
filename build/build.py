@@ -14,6 +14,7 @@ OUT_ART = sys.argv[2] if len(sys.argv) > 2 else "/home/claude/site/artifact"
 ORG_ID = SITE + "/#cabinet"
 SITE_ID = SITE + "/#site"
 BUILD_DATE = os.environ.get("SITE_DATE") or datetime.date.today().isoformat()
+YEAR = datetime.date.today().year  # année du copyright sans JavaScript ; site.js affiche l’année en cours (data-year)
 OG_IMAGE = (SITE + "/assets/nice-baie-des-anges-1600.jpg", 1600, 1067)
 PERSON_ID = SITE + "/#adrien-arnal"
 # Photo de fond en « cover » : sur mobile la section est haute, l'image déborde en largeur
@@ -34,7 +35,7 @@ ICON_LINKEDIN = '<svg class="ic-li" viewBox="0 0 24 24" fill="currentColor" aria
 ICON_ARROW = '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 CORNER = '<span class="ic card-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 
-PAGE_UPDATED = {"index": "2026-12-28", "contact": "2026-12-28", **dict.fromkeys(SERVICES, "2026-12-28"),
+PAGE_UPDATED = {"index": "2026-12-30", "contact": "2026-12-28", **dict.fromkeys(SERVICES, "2026-12-28"),
                 **dict.fromkeys(("geometre-expert-cagnes-sur-mer", "geometre-expert-villefranche-sur-mer", "geometre-expert-vence"), "2026-12-28")}  # pages dont le contenu a changé après BUILD_DATE
 
 def page_date(slug):
@@ -338,7 +339,7 @@ def footer_html(slug=""):
 <div><p class="nav-h">Services</p><ul>{svc}</ul></div>
 <div><p class="nav-h">Cabinet</p><ul><li><a href="cabinet-adrien-arnal.html">Adrien Arnal</a></li><li><a href="geometre-expert-nice.html">Zone d’intervention</a></li><li><a href="contact.html">Contactez-nous</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a></li></ul></div>
 </div></div>
-<div class="foot-legal"><div class="wrap"><span>SASU GE METRIC · Société de Géomètres-Experts · Ordre des Géomètres-Experts n° STR_00000186 · RCS 992 581 470 NICE</span><span>Copyright © 2026 Gemetric</span></div></div>
+<div class="foot-legal"><div class="wrap"><span>SASU GE METRIC · Société de Géomètres-Experts · Ordre des Géomètres-Experts n° STR_00000186 · RCS 992 581 470 NICE</span><span>Copyright © <span data-year>{YEAR}</span> Gemetric</span></div></div>
 </footer>
 {bar}
 <script src="assets/site.js?v={asset_v('site.js')}" defer></script>"""
